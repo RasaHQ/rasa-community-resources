@@ -3,7 +3,7 @@
 This directory is a **Rasa Mantle** agent built for one casebook case,
 `retail-loyalty`. Willow Shop is a fictional retailer.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gpt-5.5-2026-04-23` through the `openai`
+Pin: `rasa-pro==3.22.3`. LLM: `gpt-5.5-2026-04-23` through the `openai`
 provider, `reasoning_effort: low`. Channels: `rest`, `socketio`, `inspector`.
 The matrix channel for this case is Telegram; with no bot token yet, the
 build runs in web chat, and `integrations.yml` shows the `telegram` block.

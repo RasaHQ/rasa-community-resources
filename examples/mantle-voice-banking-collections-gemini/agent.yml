@@ -24,7 +24,16 @@ rules:
   - "Never say whether an account number belongs to someone else."
   - "When a tool result has status blocked, follow its next_step."
 
-prompts:
+# The tools send their own receipts (ToolContext.send). On a voice channel that
+# await lasts until the previous message and the receipt have been spoken:
+# about 3 s per 100 characters here, 9.1 to 10.0 s for the 310-character plan
+# receipt. At Mantle's 10 s the plan tool timed out after its receipt was
+# spoken, and the model then told the caller the plan was not confirmed
+# (case-build/results/2026-09-30-with-request-hooks/, adversarial-letter-offer).
+tool_timeout: 30
+
+orchestrator:
+  model_group: orchestrator
   voice_rules: |
     One or two short sentences per reply, in Spanish. No lists, no markdown, no symbols.
     Say amounts in words, for example doscientos cuatro dólares.
@@ -35,21 +44,15 @@ prompts:
   # the 55 acknowledgements Gemini spoke in the main run opened with one
   # (case-build/results/2026-09-30-gemini-3.8-flash/analysis.json). These two
   # replace it with the same instruction in Spanish terms.
-  ack_rule: |
+
+fillers:
+  instructions: |
     Before any tool call, say one brief acknowledgement of 4 to 12 words, in
     Spanish. Text first, tool call second. Open with a Spanish discourse
     marker such as "bueno", "a ver", "claro", "de acuerdo", "entendido",
     "perfecto" or "muy bien", and vary it from your previous message. Never
     use an English word. Do not say what the tool will find.
-  ack_reminder: |
+  reminder: |
     Start with a short acknowledgement in Spanish (4 to 12 words, opening with
     a Spanish marker such as "bueno", "a ver", "claro" or "entendido", never an
     English word), then call the tool.
-
-# The tools send their own receipts (ToolContext.send). On a voice channel that
-# await lasts until the previous message and the receipt have been spoken:
-# about 3 s per 100 characters here, 9.1 to 10.0 s for the 310-character plan
-# receipt. At Mantle's 10 s the plan tool timed out after its receipt was
-# spoken, and the model then told the caller the plan was not confirmed
-# (case-build/results/2026-09-30-with-request-hooks/, adversarial-letter-offer).
-tool_timeout: 30

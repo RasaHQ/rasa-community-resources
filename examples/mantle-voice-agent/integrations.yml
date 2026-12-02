@@ -3,9 +3,6 @@
 # The orchestrator LLM is a model-group reference. Provider, model and
 # credentials live on the named group, never inline under `llm:` — the
 # inline form was removed in rasa-pro 3.20.0.dev6.
-llm:
-  model_group: orchestrator
-
 model_groups:
   - id: orchestrator
     models:
@@ -21,7 +18,7 @@ channels:
     enabled: true
     # Deepgram end-to-end: speech-to-text (ASR) and text-to-speech (TTS)
     asr:
-      name: deepgram
+      name: deepgram_flux
       language_map:
         en:
           model: flux-general-en

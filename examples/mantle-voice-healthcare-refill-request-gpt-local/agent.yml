@@ -21,10 +21,11 @@ rules:
   - "A request is recorded only when send_refill_request or check_request_status says so. When it is pending, say it is not confirmed and follow its next_step."
   - "Say references using the spoken_reference a tool returns."
 
-prompts:
+tool_timeout: 10
+
+orchestrator:
+  model_group: orchestrator
   voice_rules: |
     One or two short sentences per reply. No lists, no markdown, no symbols,
     no abbreviations such as mg. Say references exactly as spoken_reference
     gives them.
-
-tool_timeout: 10

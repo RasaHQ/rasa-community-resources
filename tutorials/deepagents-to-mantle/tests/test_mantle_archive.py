@@ -1,6 +1,7 @@
 """Cold native archive load; optional only when the Rasa SDK is not installed."""
 import importlib.util
 import os
+from shutil import copyfile
 from pathlib import Path
 import subprocess
 import sys
@@ -17,9 +18,10 @@ class ColdMantleArchive(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             result = package_model_archive(str(PROJECT / "agent.yml"), temp, fixed_model_name="cold-chat", validate=True)
             self.assertEqual(result.code, 0)
+            copyfile(PROJECT / "integrations.yml", Path(temp) / "integrations.yml")
             env = {k: v for k, v in os.environ.items() if not k.endswith("_API_KEY") and k not in {"RASA_PRO_LICENSE", "RASA_LICENSE", "PYTHONPATH"}}
             env.update(RASA_TELEMETRY_ENABLED="false", LITELLM_LOCAL_MODEL_COST_MAP="True")
-            code = "import asyncio; from rasa.core.agent import Agent; from rasa.core.config.configuration import Configuration; Configuration.initialise_endpoints(None); a=Agent.load(__import__('sys').argv[1]); asyncio.run(a.close()); print('cold archive load: ok')"
+            code = "import asyncio; from rasa.core.agent import Agent; from pathlib import Path; from rasa.core.config.configuration import Configuration; model=Path(__import__('sys').argv[1]); Configuration.initialise_endpoints(None, model_path=model); a=Agent.load(model); asyncio.run(a.close()); print('cold archive load: ok')"
             process = subprocess.run([sys.executable, "-B", "-c", code, result.model], cwd=temp, env=env, capture_output=True, text=True, timeout=90)
             self.assertEqual(process.returncode, 0, process.stderr)
             self.assertIn("cold archive load: ok", process.stdout)
@@ -29,6 +31,7 @@ class ColdMantleArchive(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             result = package_model_archive(str(PROJECT / "agent.yml"), temp, fixed_model_name="mantle-only", validate=True)
             self.assertEqual(result.code, 0)
+            copyfile(PROJECT / "integrations.yml", Path(temp) / "integrations.yml")
             env = {k: v for k, v in os.environ.items() if not k.endswith("_API_KEY") and k not in {"RASA_PRO_LICENSE", "RASA_LICENSE", "PYTHONPATH"}}
             env.update(RASA_TELEMETRY_ENABLED="false", LITELLM_LOCAL_MODEL_COST_MAP="True")
             code = r"""
@@ -51,7 +54,7 @@ else:
 from rasa.core.agent import Agent
 from rasa.core.config.configuration import Configuration
 from rasa.mantle.orchestration.tool_execution.invoker import ToolInvoker
-Configuration.initialise_endpoints(None)
+Configuration.initialise_endpoints(None, model_path=sys.argv[1])
 agent = Agent.load(sys.argv[1])
 path = Path("sample.sqlite")
 with closing(sqlite3.connect(path)) as db:
@@ -81,6 +84,7 @@ print("Mantle-only cold load and native query: ok; Deep Agents imports blocked")
         with tempfile.TemporaryDirectory() as temp:
             result = package_model_archive(str(PROJECT / 'agent.yml'), temp, fixed_model_name='dependency-check', validate=True)
             self.assertEqual(result.code, 0)
+            copyfile(PROJECT / "integrations.yml", Path(temp) / "integrations.yml")
             env = {k: v for k, v in os.environ.items() if not k.endswith('_API_KEY') and k not in {'RASA_PRO_LICENSE', 'RASA_LICENSE', 'PYTHONPATH'}}
             env.update(RASA_TELEMETRY_ENABLED='false', LITELLM_LOCAL_MODEL_COST_MAP='True')
             code = """
@@ -89,7 +93,7 @@ from rasa.core.agent import Agent
 from rasa.core.config.configuration import Configuration
 from rasa.exceptions import ValidationError
 from rasa.mantle.tools.loader import ToolLoadingError
-Configuration.initialise_endpoints(None)
+Configuration.initialise_endpoints(None, model_path=sys.argv[1])
 mode = sys.argv[2]
 if mode == 'warm':
     from shared import database

@@ -34,8 +34,8 @@ def inventory(root):
 
     root = Path(root).resolve()
     version = importlib.metadata.version("rasa-pro")
-    if version != "3.21.0.dev5":
-        raise ValueError("This example requires the qualified 3.21.0.dev5 interfaces")
+    if version != "3.22.3":
+        raise ValueError("This example requires the qualified 3.22.3 interfaces")
 
     catalog = load_skill_catalog(root)
     for skill in catalog.skills.values():

@@ -35,8 +35,8 @@ from typing import Any, List, Optional
 
 import structlog
 
-from rasa.core.channels.voice_stream.asr.asr_event import NewTranscript, UserIsSpeaking
-from rasa.core.channels.voice_stream.asr.deepgram import DeepgramASR
+from rasa.api.voice.asr.v1.events import NewTranscript, UserIsSpeaking
+from rasa.api.voice.asr.v1.deepgram import DeepgramFluxASR
 
 from lib.pci import redact
 from lib.payments import REDACTION_FLAG, REDACTION_VALUE
@@ -44,8 +44,8 @@ from lib.payments import REDACTION_FLAG, REDACTION_VALUE
 structlogger = structlog.get_logger()
 
 
-class DeepgramRedactingCardDetails(DeepgramASR):
-    """``DeepgramASR`` whose transcripts never carry card numbers, security codes or expiry dates."""
+class DeepgramRedactingCardDetails(DeepgramFluxASR):
+    """``DeepgramFluxASR`` whose transcripts never carry card numbers, security codes or expiry dates."""
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)

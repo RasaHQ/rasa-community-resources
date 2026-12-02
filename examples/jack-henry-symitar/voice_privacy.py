@@ -7,9 +7,9 @@ import json
 import logging
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from rasa.core.channels.voice_stream.asr.asr_event import NewTranscript
-from rasa.core.channels.voice_stream.asr.deepgram.engine import DeepgramASR
-from rasa.core.channels.voice_stream.tts.deepgram import DeepgramTTS
+from rasa.api.voice.asr.v1.events import NewTranscript
+from rasa.api.voice.asr.v1.deepgram import DeepgramFluxASR
+from rasa.api.voice.tts.v1.deepgram import DeepgramTTS
 
 
 def _approved(url):
@@ -24,13 +24,13 @@ def _approved(url):
 _log=logging.getLogger(__name__)
 
 
-class OptOutASR(DeepgramASR):
+class OptOutASR(DeepgramFluxASR):
     def engine_event_to_asr_event(self, event):
         # Flux EndOfTurn owns the final transcript. SDK 3.21 otherwise drops a
         # short reply with no Update, or commits an older interim hypothesis.
         # This is the custom ASREngine interface; installed SDK bytes stay intact.
         data=json.loads(event) if isinstance(event,(str,bytes)) else event
-        if (self._handler.api_version!='v2' or not isinstance(data,dict)
+        if (not isinstance(data,dict)
                 or data.get('type')!='TurnInfo' or data.get('event')!='EndOfTurn'):
             return super().engine_event_to_asr_event(event)
         request=data.get('request_id');turn=data.get('turn_index')

@@ -8,10 +8,10 @@ requires-python = ">=3.11"
 dependencies = [
     "voice-vendor-router",
     # The asyncio client with additional_headers, as Rasa's engines use it.
-    "websockets>=15",
+    "websockets>=13.1",
     "aiohttp>=3.9",
     # audioop left the standard library in 3.13; this is the same module.
-    "audioop-lts>=0.2.1; python_version >= '3.13'",
+    "audioop-lts==0.2.2; python_version >= '3.13'",
 ]
 
 [build-system]
@@ -20,6 +20,10 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["cedar_speech"]
+
+[tool.uv]
+# Pin this library's standalone environment. The framework projects have separate locks.
+constraint-dependencies = ["websockets==17.1", "aiohttp==3.14.3"]
 
 [tool.uv.sources]
 voice-vendor-router = { path = "../../../../patterns/voice-vendor-router", editable = true }

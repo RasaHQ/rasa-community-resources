@@ -1,4 +1,4 @@
-"""Run committed SilverLake source with this separate locked Deepgram rc1 profile.
+"""Run committed SilverLake source with this separate locked Deepgram profile.
 
 Only source/config files enter the temporary project. The bank host, SOAP client,
 journal, adapter, hooks and policy are imported unchanged from the same checkout.

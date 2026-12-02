@@ -2395,51 +2395,28 @@ class TestCaseBuildCatalog(unittest.TestCase):
             self.assertIn("[`examples/shared-bank`]", dependencies)
             self.assertIn("[`examples/existing-example`]", assistants)
 
-    def test_main_run_is_read_from_either_readme_layout(self):
-        bold = "**Main run at default settings** (`2026-09-29-gpt-5.5-default/`, 24 calls,\n48 turns):"
-        table = "| Run | Calls |\n|---|---|\n| `2026-09-30-gpt-5.5-reasoning-low` (main) | 23 |"
-        self.assertEqual(self.cat.main_run_dir(bold), "2026-09-29-gpt-5.5-default")
-        self.assertEqual(self.cat.main_run_dir(table), "2026-09-30-gpt-5.5-reasoning-low")
-        self.assertIsNone(self.cat.main_run_dir("No runs were recorded."))
+    def test_public_entry_uses_source_config_and_omits_run_measurements(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            build = root / "examples" / "mantle-text-demo-case-gpt"
+            case_build = build / "case-build"
+            run = case_build / "results" / "first"
+            run.mkdir(parents=True)
+            (build / "README.md").write_text(
+                "# Demo\n\n**Main run** (`first/`, one call).\n\n"
+                "## What we found\n\n1. **Captured finding.**\n")
+            (case_build / "conversations.json").write_text(json.dumps({"model": "gpt-5.2"}))
+            (run / "results.json").write_text(json.dumps({
+                "model": "gpt-5.5",
+                "finished_at": "2026-09-30T00:00:00Z",
+                "summary": {"passed": 1, "conversations_run": 1},
+            }))
+            (run.parent / "spend-ledger.json").write_text(json.dumps({"total_cost_usd": 0.12}))
 
-    def test_completion_runs_combine_at_each_conversation_latest_outcome(self):
-        import json
-        import tempfile
-        from pathlib import Path
-
-        readme = ("**Main run** (`first/`, stopped).\n\n"
-                  "**Completion run** (`second/`, the rest).\n")
-        self.assertEqual(self.cat.main_run_dir(readme), "first")
-        self.assertEqual(self.cat.completion_run_dirs(readme), ["second"])
-        with tempfile.TemporaryDirectory() as tmp:
-            project = Path(tmp)
-            runs = {
-                "first": [("a", "pass"), ("b", "provider_error"), ("c", "fail")],
-                "second": [("b", "pass"), ("c", "pass")],
-            }
-            for run, convs in runs.items():
-                folder = project / "case-build" / "results" / run
-                folder.mkdir(parents=True)
-                (folder / "results.json").write_text(json.dumps(
-                    {"conversations": [{"id": i, "outcome": o} for i, o in convs]}))
-            result = self.cat.combined_result(project, ["first", "second"], ["a", "b", "c", "d"])
-        self.assertEqual((result["passed"], result["total"], result["failed"],
-                          result["providerErrors"], result["notRun"]), (3, 3, 0, 0, 1))
-
-    def test_findings_are_bold_leads_and_absent_section_is_empty(self):
-        readme = (
-            "## What we found\n\n"
-            "1. **Rasa drops some one-word replies.** A 0.33 s reply...\n"
-            "2. **GPT-5.5 chained hold and redeem 10 times in\n   12,** so the member saw one question.\n"
-            "3. **Fact discovery worked**: 23 calls.\n"
-            "4. **A fourth finding.** Not listed.\n\n## Layout\n"
-        )
-        self.assertEqual(self.cat.readme_findings(readme), [
-            "Rasa drops some one-word replies.",
-            "GPT-5.5 chained hold and redeem 10 times in 12.",
-            "Fact discovery worked.",
-        ])
-        self.assertEqual(self.cat.readme_findings("## What the live runs recorded\n\n1. **x**\n"), [])
+            entry = self.cat.build_entry(root, build, None, {})
+            self.assertEqual(entry["model"]["id"], "gpt-5.2")
+            for field in ("result", "spendUsd", "recordedAt", "findings"):
+                self.assertIsNone(entry[field], field)
 
     def test_only_an_approved_and_due_article_gets_a_url(self):
         site = {"source": {"checkedAt": "2026-09-30T12:00:00Z"}, "cases": {
@@ -2476,7 +2453,7 @@ class TestCaseBuildCatalog(unittest.TestCase):
         for field in ("slug", "organisation", "industry", "summary", "model", "channel",
                       "result", "spendUsd", "recordedAt", "casebookUrl", "language"):
             self.assertIsNone(entry[field], field)
-        self.assertEqual(entry["findings"], [])
+        self.assertIsNone(entry["findings"])
 
 
 class CompatibilityWorkerInputs(unittest.TestCase):

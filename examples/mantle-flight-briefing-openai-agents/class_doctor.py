@@ -14,10 +14,10 @@ KEYS = {'openai': 'OPENAI_API_KEY', 'anthropic': 'ANTHROPIC_API_KEY'}
 
 
 def selected_provider(project=ROOT / 'project'):
-    text = (project / 'integrations.yml').read_text()
-    match = re.search(r'^llm:\s*\n\s+model_group:\s*(openai|anthropic)\s*$', text, re.M)
+    text = (project / 'agent.yml').read_text()
+    match = re.search(r'^orchestrator:\s*\n\s+model_group:\s*(openai|anthropic)\s*$', text, re.M)
     if not match:
-        raise ValueError('Select openai or anthropic in llm.model_group.')
+        raise ValueError('Select openai or anthropic in orchestrator.model_group.')
     return match[1]
 
 
@@ -26,7 +26,12 @@ async def probe_mantle(project):
     from rasa.core.agent import Agent
     from rasa.mantle.llm.client import LLMClient
     from rasa.mantle.model_archive.bootstrap import ModelBootstrap, resolve_integration_llm_config
-    client = LLMClient.from_bootstrap(ModelBootstrap(llm=dict(resolve_integration_llm_config(project))))
+    from rasa.mantle.config.agent_spec import agent_spec_from_config
+    from rasa.shared.utils.yaml import read_config_file
+
+    spec = agent_spec_from_config(read_config_file(project / 'agent.yml'))
+    config = resolve_integration_llm_config(spec, project)
+    client = LLMClient.from_bootstrap(ModelBootstrap(llm=dict(config), agent=spec))
     reply = await asyncio.wait_for(client.acompletion(
         [{'role': 'user', 'content': 'Reply with READY only.'}]), timeout=60)
     return bool(reply.response_text())
@@ -43,6 +48,7 @@ def probe_agents():
 
 
 def main(argv=None):
+    os.environ['PYTHON_DOTENV_DISABLED'] = '1'
     os.environ['LITELLM_MODE'] = 'PRODUCTION'
     class SafeParser(argparse.ArgumentParser):
         def error(self, message):
@@ -82,7 +88,7 @@ def main(argv=None):
     try:
         provider = 'openai' if args.probe_agents else selected_provider()
     except (ValueError, OSError):
-        print('Refused: select openai or anthropic in project/integrations.yml llm.model_group.')
+        print('Refused: select openai or anthropic in project/agent.yml orchestrator.model_group.')
         return 2
     key_name = KEYS[provider]
     if not os.environ.get(key_name, '').strip():

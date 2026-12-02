@@ -96,7 +96,7 @@ def _run(cmd: list[str], *, cwd: Path) -> None:
 
 
 # Validation-only embedder swap. Mantle builds its references index with the
-# model group named in agent.yml references.embeddings, or the built-in OpenAI
+# model group named by the embedding settings in agent.yml, or the built-in OpenAI
 # default when that is empty. Setting this trains a temporary copy whose
 # references point at a local model instead, so a runner without an OpenAI key
 # still proves the project trains. Project files are never modified; readers
@@ -108,7 +108,10 @@ provider, model = sys.argv[1].split('/', 1)
 base = sys.argv[2]
 with open('agent.yml') as f:
     agent = yaml.safe_load(f) or {}
-(agent.get('references') or agent.setdefault('references', {}))['embeddings'] = sys.argv[3]
+from importlib.metadata import version
+from packaging.version import Version
+key = 'knowledge_answering' if Version(version('rasa-pro')) >= Version('3.22.0') else 'references'
+agent.setdefault(key, {})['embeddings'] = sys.argv[3]
 with open('agent.yml', 'w') as f:
     yaml.safe_dump(agent, f, sort_keys=False)
 with open('integrations.yml') as f:
@@ -127,7 +130,7 @@ def _uses_references(project: Path) -> bool:
     if not agent.is_file():
         return False
     return (project / "references").is_dir() or any(
-        line.startswith("references:") for line in agent.read_text().splitlines()
+        line.startswith(("knowledge_answering:", "references:")) for line in agent.read_text().splitlines()
     )
 
 
@@ -312,6 +315,10 @@ def check_project(
             if local and _uses_references(project):
                 info(f"rasa train (references embedded locally with {local})")
                 _train_with_local_embeddings(uv, project, local)
+            elif rel == "tutorials/speech-week/silverlake-deepgram":
+                info("rasa train (assembled SilverLake profile)")
+                _run([uv, "run", "--locked", "python", "train_profile.py", "train", "--licensed"],
+                     cwd=project)
             else:
                 info("rasa train")
                 _run([uv, "run", "--locked", "rasa", "train"], cwd=project)

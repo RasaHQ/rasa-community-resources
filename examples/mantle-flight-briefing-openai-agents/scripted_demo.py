@@ -9,6 +9,7 @@ import unittest
 
 
 def main() -> int:
+    os.environ['PYTHON_DOTENV_DISABLED'] = '1'
     os.environ['LITELLM_MODE'] = 'PRODUCTION'
     transcript = []
     diagnostics = io.StringIO()

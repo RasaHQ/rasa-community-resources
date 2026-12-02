@@ -4,7 +4,7 @@ One of three builds of the same agent (see [`../README.md`](../README.md)
 and [`../README.md`](../README.md)). Cedar Clinic is a
 fictional clinic.
 
-Pin: `rasa-pro==3.21.0.dev5`. Model: `gpt-5.5-2026-04-23` through the
+Pin: `rasa-pro==3.22.3`. Model: `gpt-5.5-2026-04-23` through the
 `openai` provider, `reasoning_effort: low`. Speech: Speechmatics realtime in,
 Speechmatics preview TTS out, through the custom engine classes in
 `engines/speechmatics.py`. Channels: `browser_audio` (24 kHz) and

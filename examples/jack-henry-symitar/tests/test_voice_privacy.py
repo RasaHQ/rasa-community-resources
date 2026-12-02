@@ -2,17 +2,18 @@
 import json
 import unittest
 
-from rasa.core.channels.voice_stream.asr.asr_event import NewTranscript
-from rasa.core.channels.voice_stream.asr.deepgram.config import DeepgramV2ASRConfig
-from rasa.core.channels.voice_stream.asr.deepgram.engine import _DeepgramV2
+from rasa.api.voice.asr.v1.deepgram import DeepgramFluxASRConfig
+from rasa.api.voice.asr.v1.events import NewTranscript
+from rasa.api.voice.v1.audio import AudioEncoding, AudioFormat
 from voice_privacy import OptOutASR
 
 
 class FinalTranscriptTests(unittest.TestCase):
     def engine(self):
-        engine=OptOutASR.__new__(OptOutASR)
-        engine._handler=_DeepgramV2(DeepgramV2ASRConfig())
-        return engine
+        config = DeepgramFluxASRConfig(
+            language_map={"en": {"model": "flux-general-en"}},
+        )
+        return OptOutASR("en", AudioFormat(AudioEncoding.LINEAR, 16, 16000), config)
 
     def frame(self,event,text='',turn=0):
         return {'type':'TurnInfo','request_id':'fictional-request','turn_index':turn,

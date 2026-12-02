@@ -11,7 +11,7 @@
 Author: Rod Rivera
 Assessed on: 2026-10-15
 Assessed by: Rasa Community
-Verified with: rasa-pro 3.21.0.dev5, Python 3.12, uv
+Verified with: rasa-pro 3.22.3, Python 3.12, uv
 Audience: Engineers reviewing the tools exposed by a trusted Mantle project
 Time: 30–45 minutes
 Industry: General

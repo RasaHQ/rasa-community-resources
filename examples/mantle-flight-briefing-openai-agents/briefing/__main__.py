@@ -11,6 +11,7 @@ from briefing.replay import ReplayRunner
 
 
 def main():
+    os.environ['PYTHON_DOTENV_DISABLED'] = '1'
     os.environ['LITELLM_MODE'] = 'PRODUCTION'
     class SafeParser(argparse.ArgumentParser):
         def error(self, message):

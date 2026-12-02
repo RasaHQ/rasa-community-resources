@@ -13,7 +13,7 @@ Author:        Rod Rivera
 Assessed on:   2026-09-02
 Assessed by:   Rod Rivera
 Verified with: rasa-pro 3.20.0.dev6, Python 3.11+, uv  # rasa-version-ignore: historical assessment; current checks in COMPATIBILITY.json
-Installation:  rasa-pro 3.21.0.dev5 (automated check scope in COMPATIBILITY.json)
+Installation:  rasa-pro 3.22.3 (automated check scope in COMPATIBILITY.json)
 Audience:      Practitioners running voice agents who cannot afford one vendor to be single points of failure
 Time:          30–45 minutes
 Industry:      General
@@ -71,7 +71,8 @@ delegates to Rasa's own factories. `voicerouter/providers/` adds the rest.
 
 | Vendor | Role | Dotted path | Key | Status |
 |---|---|---|---|---|
-| Deepgram | ASR + TTS | `deepgram` *(built-in)* | `DEEPGRAM_API_KEY` | **live-verified** |
+| Deepgram | Nova ASR + TTS | `deepgram` *(built-in)* | `DEEPGRAM_API_KEY` | **live-verified** |
+| Deepgram | Flux ASR | `deepgram_flux` *(built-in)* | `DEEPGRAM_API_KEY` | Built in to Rasa Pro 3.22.3 |
 | Rime | TTS | `rime` *(built-in)* | `RIME_API_KEY` | **live-verified** |
 | OpenAI | TTS | `voicerouter.providers.openai.OpenAITTS` | `OPENAI_API_KEY` | **live-verified** |
 | Speechmatics | TTS | `voicerouter.providers.speechmatics.SpeechmaticsTTS` | `SPEECHMATICS_API_KEY` | **live-verified** |
@@ -95,8 +96,8 @@ delegates to Rasa's own factories. `voicerouter/providers/` adds the rest.
 on 2026-09-29:
 
 - The first version opened its socket with the legacy
-  `websockets.connect(..., extra_headers=...)`. rasa-pro 3.21.0.dev5 resolves
-  websockets 15.0.1, where that raises `TypeError` on every call, so the agent
+  `websockets.connect(..., extra_headers=...)`. The recorded Rasa Pro 3.21.0.dev5
+  run resolved websockets 15.0.1. That raised `TypeError` on every call, so the agent
   never heard the caller. It now uses `websockets.asyncio.client.connect` with
   `additional_headers`, as Rasa's own engines do. The AssemblyAI adapter
   still has the legacy call (it is config-only, never run).
@@ -229,9 +230,9 @@ Both install through one extra, which — unlike NeuTTS — resolves cleanly aga
 Rasa's numpy pin:
 
 ```bash
-uv sync --prerelease=allow --extra local-asr   # vosk + faster-whisper
-uv sync --prerelease=allow --extra aws         # boto3 + amazon-transcribe
-uv sync --prerelease=allow --extra google      # google-cloud-{texttospeech,speech}
+uv sync --extra local-asr   # vosk + faster-whisper
+uv sync --extra aws         # boto3 + amazon-transcribe
+uv sync --extra google      # google-cloud-{texttospeech,speech}
 ```
 
 Each extra was checked with `uv pip compile` against Python 3.12 *before* being
@@ -587,7 +588,7 @@ what this machine can reach.
 To get a credential-free comparison you need two local adapters:
 
 ```bash
-uv sync --prerelease=allow --extra local-asr   # vosk + faster-whisper
+uv sync --extra local-asr   # vosk + faster-whisper
 # Vosk also needs a model; unpack one from https://alphacephei.com/vosk/models
 # into models/ and bench will find it.
 ```
@@ -699,7 +700,7 @@ surface Rasa actually uses is simpler and less fragile.
 The risk in that trade is a Rasa release using something new and the router
 failing mid-call. So the surface is **derived from the installed Rasa** rather
 than written down. It covers four kinds of use, because method calls alone are
-not enough: on rasa-pro 3.21.0.dev5 a check of calls alone passed while every
+not enough: on rasa-pro 3.21.0.dev5 a check of calls alone passed while every  <!-- rasa-version-ignore: measured on this release -->
 routed call died, first on `async with asr_engine, tts_engine:` (no
 `__aenter__`) and then on `asr_engine.config` (no attribute).
 
@@ -794,7 +795,7 @@ pinned Rasa dependency in the default `rasa` dependency group. Library consumers
 do not install that group. For a standalone installation in this directory:
 
 ```bash
-uv sync --prerelease=allow --locked --no-default-groups
+uv sync --locked --no-default-groups
 ```
 
 A versioned JSON profile selects ASR and TTS independently. The Cedar Clinic

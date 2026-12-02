@@ -13,7 +13,7 @@ Author:        Rod Rivera
 Assessed on:   2026-09-02
 Assessed by:   Rod Rivera
 Verified with: rasa-pro 3.20.0.dev6, Python 3.11+, uv  # rasa-version-ignore: historical assessment; current checks in COMPATIBILITY.json
-Installation:  rasa-pro 3.21.0.dev5 (automated check scope in COMPATIBILITY.json)
+Installation:  rasa-pro 3.22.3 (automated check scope in COMPATIBILITY.json)
 Audience:      Practitioners building voice insurance agents with Rasa Skills
 Time:          75–90 minutes
 Industry:      Insurance
@@ -75,7 +75,7 @@ Run `make` alone for the full grouped help screen.
 
 ## Stack
 
-- `rasa-pro==3.21.0.dev5` via `uv`, Python 3.10–3.13
+- `rasa-pro==3.22.3` via `uv`, Python 3.10–3.13
 - LLM: OpenAI `gpt-5.2` in `integrations.yml` and `endpoints.yml` — **no temperature**
 - Voice: Deepgram Flux ASR + Aura TTS under `channels.inspector`
 - Tools: local-first (`skills/<id>/tools.py`) + shared (`tools/insurance.py`)
@@ -152,7 +152,7 @@ make tutorial
 
 | Target | Purpose |
 | --- | --- |
-| `make install` | `uv sync --prerelease=allow` |
+| `make install` | `uv sync` |
 | `make env` | Create `.env` from `.env.example` (never overwrites) |
 | `make verify` | Full pre-flight diagnostics |
 | `make validate` | Fast skill/memory/tool validation |

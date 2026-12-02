@@ -22,10 +22,11 @@ rules:
   - "When a tool result has status blocked, follow its next_step. Do not retry the same order hoping for a different answer."
   - "Never say whether an order number belongs to someone else."
 
-prompts:
+tool_timeout: 10
+
+orchestrator:
+  model_group: orchestrator
   voice_rules: |
     One or two short sentences per reply. No lists, no markdown, no symbols.
     Say order numbers digit by digit, for example one zero four eight two.
     Say times as a day and a clock time, for example Tuesday at 4:05 PM.
-
-tool_timeout: 10

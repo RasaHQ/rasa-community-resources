@@ -7,7 +7,7 @@ from rasa.mantle.hooks import (
     IncomingMessagePayload, ModelResponsePayload, ToolResultPayload,
     modify_model_response, modify_tool_result, on_incoming_message,
 )
-from scripted import gate_record
+from gate_response import gate_record
 
 _pending = {}
 _UNAVAILABLE = 'Factory tool result: NOT_READY. No validated verdict was returned; no acceptance or deployment is established.'

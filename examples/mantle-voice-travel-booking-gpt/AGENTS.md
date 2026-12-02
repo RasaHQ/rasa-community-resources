@@ -4,7 +4,7 @@ This directory is a **Rasa Mantle** voice agent built for one casebook case,
 `travel-booking`. Horizon Travel is a fictional travel company; its partners,
 traveller, bookings, flights and references are invented.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gpt-5.5-2026-04-23` through the `openai`
+Pin: `rasa-pro==3.22.3`. LLM: `gpt-5.5-2026-04-23` through the `openai`
 provider (LiteLLM), `reasoning_effort: low`. Speech: Deepgram Flux
 (`flux-general-en`) in, through Rasa's built-in `deepgram` engine; Rime
 Mist v3 (speaker `peak`) out, through `engines/rime_idle.py`. Channels:

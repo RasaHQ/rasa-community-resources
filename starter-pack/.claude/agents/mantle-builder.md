@@ -16,8 +16,8 @@ engine package name.
 
 Non-negotiables:
 
-1. **Pin doctrine.** `rasa-pro==3.21.0.dev5`-style dev pins only;
-   `prerelease = "allow"`; Python `>=3.11`. Never "upgrade to latest stable".
+1. **Pin doctrine.** Exact `==` pins only, never a range: `rasa-pro==3.22.3`;
+   Python `>=3.11`. Commit the `uv.lock`.
 2. **Engine imports only via `lib/engine.py`.** Never `from rasa.mantle...`
    in a tool file.
 3. **Gate before claiming done.** `python3 scripts/lint_mantle.py` after

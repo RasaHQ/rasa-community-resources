@@ -148,7 +148,7 @@ Each `good` request in LIVE builder mode starts a new funded build, including a 
 
 ## Requalify the voice repair after changing pins
 
-`voice_patch.py` patches private engine names and remains the proven v1. `voice_compat.py` permits only the recorded Rasa Pro/Core pairs: 3.21.0.dev5 with Core 0.35.6 or 0.36.3. A different Rasa Pro or Core version refuses voice startup; the text path remains available. Do not add a pair merely to silence the check.
+Rasa Pro 3.22.3 handles Flux final transcripts and reconnects. The patch in `voice_patch.py` sends a short silence frame when Flux is idle. The file-audio check on Python 3.12.13 and Core 0.35.6 returned the protected SCRIPTED acceptance result. Mantle used scripted tool selection and there was no evaluator model. A different Rasa Pro or Core version requires a new file-audio check.
 
 After either pin moves, run the offline voice-patch regressions in the example's project environment, including EndOfTurn-only text, reconnect and idle silence. Then run real Deepgram file inputs through the Inspector: flight search, “yes that one”, and “six pm tomorrow” for travel; a factory request and its actual protected result for the factory. Record the exact versions, source head, transcripts and result before adding a qualified pair. This proves file speech only; physical microphone/browser permission needs a separate check. No provider call is part of the offline tests.
 

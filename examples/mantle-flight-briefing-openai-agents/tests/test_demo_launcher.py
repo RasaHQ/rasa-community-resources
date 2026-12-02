@@ -265,7 +265,7 @@ class ScriptedRouting(unittest.IsolatedAsyncioTestCase):
             {'role': 'user', 'content': 'weather'},
             {'role': 'tool', 'content': json.dumps({'briefing_id': 'test-only-capability', 'status': 'started'})},
         ], ['briefing'])
-        self.assertEqual(reply.tool_calls[0].tool_args, {'action': 'get', 'briefing_id': 'test-only-capability'})
+        self.assertEqual(reply.tool_calls[0].tool_args, {'action': 'get', 'briefing_id': 'test-only-capability', 'wait_for_result': True})
 
     async def test_revision_reuses_same_capability_not_a_new_start(self):
         reply = await self.call([
@@ -464,14 +464,14 @@ class ActualMCPResponseShapes(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(response.tool_calls)
         self.assertIn('validated source cards', response.response_text())
 
-    async def test_running_get_reuses_the_capability_from_start(self):
+    async def test_running_get_does_not_repeat_the_same_tool_call(self):
         response = await demo.ScriptedClient().acompletion([
             {'role': 'user', 'content': 'callsign=TEST123'},
             {'role': 'tool', 'content': json.dumps({'briefing_id': 'actual-start-capability', 'status': 'started'})},
             {'role': 'tool', 'content': json.dumps({'status': 'running', 'progress': ['Checking sources']})},
         ], tools=[{'function': {'name': 'briefing'}}])
-        self.assertEqual(response.tool_calls[0].tool_args,
-                         {'action': 'get', 'briefing_id': 'actual-start-capability'})
+        self.assertFalse(response.tool_calls)
+        self.assertIn('still checking the sources', response.response_text())
 
     async def test_status_after_terminal_get_does_not_launch_another_source_read(self):
         response = await demo.ScriptedClient().acompletion([
@@ -486,7 +486,7 @@ class ActualMCPResponseShapes(unittest.IsolatedAsyncioTestCase):
 class MantleVoiceConfig(unittest.TestCase):
     def test_real_mantle_parser_accepts_flux_aura_without_enabled_keyword(self):
         voice = {'inspector': {'enabled': True,
-            'asr': {'name': 'deepgram', 'language_map': {'en': {'model': 'flux-general-en'}}},
+            'asr': {'name': 'deepgram_flux', 'language_map': {'en': {'model': 'flux-general-en'}}},
             'tts': {'name': 'deepgram', 'language_map': {'en': {'model': 'aura-2-andromeda-en'}}}}}
         result = demo.merge_voice_channels({'rest': {}}, voice)
         self.assertEqual(result['inspector']['asr'], voice['inspector']['asr'])
@@ -504,7 +504,7 @@ class InspectorVoiceSeam(unittest.TestCase):
         from rasa.core.config.channel_loading import resolve_channels_config
         from rasa.mantle.config import channels
         voice = {'inspector': {'enabled': True,
-            'asr': {'name': 'deepgram', 'language_map': {'en': {'model': 'flux-general-en'}}},
+            'asr': {'name': 'deepgram_flux', 'language_map': {'en': {'model': 'flux-general-en'}}},
             'tts': {'name': 'deepgram', 'language_map': {'en': {'model': 'aura-2-andromeda-en'}}}}}
         with tempfile.TemporaryDirectory(dir=ROOT / '.demo-cache') as directory:
             root = Path(directory)
@@ -516,7 +516,7 @@ class InspectorVoiceSeam(unittest.TestCase):
                 demo.install_voice_channels(voice)
                 config = resolve_channels_config(project_root=root)
             inspector = config.channels['inspector']
-            self.assertEqual(inspector['asr']['name'], 'deepgram')
+            self.assertEqual(inspector['asr']['name'], 'deepgram_flux')
             self.assertEqual(inspector['asr']['language_map']['en']['model'], 'flux-general-en')
             self.assertEqual(inspector['tts']['name'], 'deepgram')
             self.assertEqual(inspector['tts']['language_map']['en']['model'], 'aura-2-andromeda-en')
@@ -539,13 +539,14 @@ class ActualVoiceLoaderSeam(unittest.TestCase):
         original = channels.load_integration_channels
         with patch.object(channels, 'load_integration_channels', original), \
                 patch.object(LLMClient, 'from_bootstrap'), \
+                patch('voice_compat.require_qualified_voice_pins'), \
                 patch('rasa.__main__.main', side_effect=normal_entrypoint), \
                 patch.object(sys, 'argv', []), \
                 patch.dict(os.environ, {'DEEPGRAM_API_KEY': 'synthetic-voice-config-only', 'BRIEFING_MCP_TOKEN': 'synthetic-voice-loader-token-only', 'LITELLM_MODE': 'PRODUCTION'}, clear=True):
             demo.inspector('scripted')
         self.assertEqual(len(observed), 1)
         actual = observed[0].channels['inspector']
-        self.assertEqual(actual['asr']['name'], 'deepgram')
+        self.assertEqual(actual['asr']['name'], 'deepgram_flux')
         self.assertEqual(actual['asr']['language_map']['en']['model'], 'flux-general-en')
         self.assertEqual(actual['tts']['name'], 'deepgram')
         self.assertEqual(actual['tts']['language_map']['en']['model'], 'aura-2-andromeda-en')

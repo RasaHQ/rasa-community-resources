@@ -7,9 +7,6 @@
 # `gemini/<model>`. No reasoning setting is given, and Rasa adds none for
 # Gemini (its default reasoning_effort covers OpenAI-family models only), so
 # the model runs at its own API default.
-llm:
-  model_group: orchestrator
-
 model_groups:
   - id: orchestrator
     models:
@@ -37,7 +34,7 @@ channels:
     # Deepgram Flux, a Rasa built-in, with the settings of the Northgate
     # block-card build (mantle-voice-banking-block-card-gpt).
     asr:
-      name: deepgram
+      name: deepgram_flux
       language_map:
         en:
           model: flux-general-en
@@ -58,7 +55,7 @@ channels:
     interruptions:
       enabled: false
     asr:
-      name: deepgram
+      name: deepgram_flux
       language_map:
         en:
           model: flux-general-en

@@ -3,7 +3,7 @@
     asr:
       name: voicerouter.RoutedASR
       providers:
-        - name: deepgram
+        - name: deepgram_flux
           language_map: { en: { model: flux-general-en } }
         - name: engines.speechmatics.SpeechmaticsASR
           language_map: { en: { language: en } }
@@ -116,6 +116,10 @@ class RoutedASR:
     @classmethod
     def name(cls) -> str:
         return "voicerouter"
+
+    def vendor_metadata(self) -> dict[str, Any]:
+        metadata = getattr(self._active.engine, "vendor_metadata", None)
+        return metadata() if metadata is not None else {}
 
     @property
     def current_language_config(self) -> Any:

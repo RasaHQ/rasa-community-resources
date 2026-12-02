@@ -20,6 +20,7 @@ class ReplyPolicyTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_actual_sdk_ends_silently_after_one_delivered_host_reply(self):
         from rasa.mantle.orchestration.orchestrator import Orchestrator
+        from rasa.mantle.orchestration.tool_execution.batch_identity import PreviousToolBatch
         from rasa.shared.providers.llm.llm_response import LLMToolCall
         policy.remember_delivery()
         reply=await policy.keep_host_reply_once(self.payload())
@@ -29,7 +30,8 @@ class ReplyPolicyTests(unittest.IsolatedAsyncioTestCase):
             _completed_or_cancelled=lambda result,**kw:result)
         with patch("rasa.mantle.orchestration.orchestrator.current_turn_context",return_value=self.native):
             result=await Orchestrator._handle_llm_response(consumer,reply.text,
-                [LLMToolCall(**call) for call in reply.tool_calls],None,None,None,0,None,True,streamed=False)
+                [LLMToolCall(**call) for call in reply.tool_calls],None,None,None,0,None,True,
+                streamed=False,previous_batch=PreviousToolBatch())
         self.assertEqual(result.iteration_count,1)
         self.assertEqual(consumer._dispatch_tool_calls.await_count,1)
         self.assertEqual(consumer._dispatch_tool_calls.call_args.args[0][0].tool_name,"listen")

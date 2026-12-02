@@ -3,7 +3,7 @@ RASA := .venv/bin/rasa
 
 .PHONY: install test demo demo-local demo-confirmation score-demo worker worker-live worker-local validate train run
 install:
-	uv sync --prerelease=allow --locked
+	uv sync --locked
 test:
 	$(PYTHON) -B -m unittest discover -s ../tests -v
 demo:

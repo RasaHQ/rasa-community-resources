@@ -79,7 +79,7 @@ shared logs.
 Install the locked dependencies into this project's environment:
 
 ```bash
-uv sync --prerelease=allow --locked
+uv sync --locked
 ```
 
 Check the interpreter and installed pins before continuing:

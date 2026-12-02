@@ -12,7 +12,7 @@ help: ## Show targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
 
 install: ## Install rasa-pro and the shared cedar_clinic package into .venv
-	uv sync --prerelease=allow --locked
+	uv sync --locked
 
 env: ## Create .env from .env.example (never overwrites)
 	@test -f .env && echo ".env exists; left untouched" || (cp .env.example .env && echo "created .env; fill the three keys")

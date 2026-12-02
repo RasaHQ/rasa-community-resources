@@ -1,6 +1,7 @@
 """Actual verification tool plus native memory manager, with a controlled tracker."""
 import importlib.util
 import os
+from shutil import copyfile
 import subprocess
 import tempfile
 import tomllib
@@ -94,11 +95,12 @@ class ColdArchive(unittest.TestCase):
             result = package_model_archive(str(PROJECT / 'agent.yml'), temp,
                                            fixed_model_name='sterling-memory', validate=True)
             self.assertEqual(result.code, 0)
+            copyfile(PROJECT / "integrations.yml", Path(temp) / "integrations.yml")
             env = {key: value for key, value in os.environ.items()
                    if not key.endswith('_API_KEY') and key not in {'RASA_LICENSE', 'RASA_PRO_LICENSE', 'PYTHONPATH'}}
             env.update(RASA_TELEMETRY_ENABLED='false', LITELLM_LOCAL_MODEL_COST_MAP='True',
                        PYTHON_DOTENV_DISABLED='true', LLM_API_HEALTH_CHECK='false')
-            code = "import asyncio, sys; from rasa.core.agent import Agent; from rasa.core.config.configuration import Configuration; Configuration.initialise_endpoints(None); agent=Agent.load(sys.argv[1]); asyncio.run(agent.close()); print('cold archive load: ok')"
+            code = "import asyncio, sys; from rasa.core.agent import Agent; from rasa.core.config.configuration import Configuration; Configuration.initialise_endpoints(None, model_path=sys.argv[1]); agent=Agent.load(sys.argv[1]); asyncio.run(agent.close()); print('cold archive load: ok')"
             child = subprocess.run([sys.executable, '-B', '-c', code, result.model],
                                    cwd=temp, env=env, capture_output=True, text=True, timeout=90)
             self.assertEqual(child.returncode, 0, child.stderr)

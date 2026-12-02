@@ -3,6 +3,7 @@
 Never marks live voice/vendor conversations tested. Training is a separate,
 required mode for trusted release automation; pull requests use offline mode.
 """
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from datetime import datetime, timezone
 import argparse
@@ -13,7 +14,7 @@ import subprocess
 import sys
 import tomllib
 from rasa_projects import REPO_ROOT, discover_projects, read_expected_version, read_training_secrets
-from check_project import _load_dotenv
+from check_project import _load_dotenv, _uses_references
 
 
 def fingerprint(root, prefix=''):
@@ -74,9 +75,13 @@ def main():
     parser.add_argument('--logs', type=Path, default=Path('/tmp/rasa-catalog-compatibility'))
     parser.add_argument('--local-embeddings', metavar='PROVIDER/MODEL', help='Validate training with this local embedder for references indexes (see check_project.py)')
     parser.add_argument('--placeholder-secret', action='append', default=[], metavar='NAME', help='Set NAME to an obviously fake value when unset. For provider keys that training must see defined but never calls; recorded in the report')
+    parser.add_argument('--jobs', type=int, default=1,
+                        help='Maximum independent projects checked concurrently')
     parser.add_argument('--keep-going', action='store_true', help='Run later independent checks after a failure; still fail and do not write a success report')
     parser.add_argument('--affected', nargs=3, metavar=('EVENT', 'BEFORE', 'HEAD'), help='Select changed resources and local dependencies; unknown history selects all')
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error('--jobs must be positive')
     if args.affected and args.out.resolve() == (REPO_ROOT / 'COMPATIBILITY.json').resolve():
         parser.error('Scoped checks require --out to a separate diagnostic receipt; never replace the full catalog receipt')
     selected = discover_projects()
@@ -94,21 +99,22 @@ def main():
     placeholders = [n for n in args.placeholder_secret if not os.environ.get(n, '').strip()]
     for name in placeholders: os.environ[name] = 'placeholder-not-a-real-key'
     os.environ['RASA_TELEMETRY_ENABLED'] = 'false'
+    # Keep LiteLLM's import from fetching model prices during offline checks.
+    os.environ['LITELLM_LOCAL_MODEL_COST_MAP'] = 'True'
     secrets = [v for k,v in os.environ.items() if any(s in k.upper() for s in ('KEY','TOKEN','LICENSE','SECRET','PASSWORD','CREDENTIAL')) and len(v)>8]
     runner = CheckRunner(args.logs, secrets, args.keep_going)
     run = runner.run
     run('tooling', [sys.executable, 'scripts/test_tooling.py'])
     run('migration-regressions', [sys.executable, '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_release_migration.py'])
-    projects=[]
-    for project in selected:
+    def check_project(project):
         rel=project.path.relative_to(REPO_ROOT).as_posix()
         command=[sys.executable,'scripts/check_project.py',rel]
         if args.train: command += ['--train','--require-license','--require-secrets']
         if args.train and args.local_embeddings: command += ['--local-embeddings', args.local_embeddings]
         if not run(rel, command):
-            continue
+            return None
         checks=['locked-install','installed-version','mantle-import','project-validation']
-        if args.train: checks.append(f'licensed-training (references embedded with {args.local_embeddings})' if args.local_embeddings and (project.path/'agent.yml').is_file() and ((project.path/'references').is_dir() or 'references:' in (project.path/'agent.yml').read_text()) else 'licensed-training')
+        if args.train: checks.append(f'licensed-training (references embedded with {args.local_embeddings})' if args.local_embeddings and _uses_references(project.path) else 'licensed-training')
         workers=[]
         if (project.path/'tests').is_dir():
             worker_ready = True
@@ -121,7 +127,7 @@ def main():
                     continue
                 workers.append({'path':worker_rel,'sourceHash':fingerprint(REPO_ROOT,worker_rel+'/'),'checks':['locked-install']})
             if not worker_ready:
-                continue
+                return None
             run(rel+'-tests',['uv','run','--locked','python','-m','unittest','discover','-s','tests','-v'],project.path)
             checks.append('project-unittests')
         if rel=='tutorials/rasa-hubspot-crm-tutorial':
@@ -134,7 +140,14 @@ def main():
         if workers: entry['nativeTestWorkers'] = workers
         used=[n for n in placeholders if n in read_training_secrets(project)]
         if args.train and used: entry['placeholderSecrets']=used
-        projects.append(entry)
+        return entry
+
+    if args.jobs == 1:
+        results = list(map(check_project, selected))
+    else:
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            results = list(pool.map(check_project, selected))
+    projects = [entry for entry in results if entry is not None]
     starter_pack = full or any(p.rel == 'tutorials/rasa-ai-team-casebook' for p in selected)
     if starter_pack:
         run('starter-pack',['uv','run','--project','tutorials/rasa-ai-team-casebook','python','scripts/check_starter_pack.py'])

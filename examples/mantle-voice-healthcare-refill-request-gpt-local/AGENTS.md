@@ -3,7 +3,7 @@
 This directory is a **Rasa Mantle** voice agent built for one casebook case,
 `healthcare-refill-request`. Cedar Clinic is a fictional clinic.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gpt-5.5-2026-04-23` through the `openai`
+Pin: `rasa-pro==3.22.3`. LLM: `gpt-5.5-2026-04-23` through the `openai`
 provider, `reasoning_effort: low`. Speech runs on this machine:
 faster-whisper (`voicerouter.providers.whisper.FasterWhisperASR`, CPU) in,
 NeuTTS-2E (`voicerouter.providers.neutts_native.NeuTTSNative`, llama.cpp on

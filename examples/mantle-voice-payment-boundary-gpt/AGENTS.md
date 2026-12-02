@@ -4,7 +4,7 @@ This directory is a **Rasa Mantle** voice agent built for one casebook case,
 `voice-payment-boundary`. Willow Shop is a fictional retailer; its payment
 processor, customer, orders and contact details are invented.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gpt-5.5-2026-04-23` through the `openai`
+Pin: `rasa-pro==3.22.3`. LLM: `gpt-5.5-2026-04-23` through the `openai`
 provider (LiteLLM), `reasoning_effort: low`. Speech: Deepgram Flux
 (`flux-general-en`) in, through `engines/deepgram_pci.py`; Rime Mist v3
 (speaker `lagoon`) out, through `engines/rime_idle.py`. Channels:

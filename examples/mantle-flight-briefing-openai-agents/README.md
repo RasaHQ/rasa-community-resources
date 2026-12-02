@@ -114,11 +114,11 @@ Use `make run-voice` for the patched Deepgram path described below. Earlier unpa
 
 Only the facilitator or participant supplies keys in the ignored example-root
 `.env` or their shell. Never paste values into chat, committed files, URLs or logs. The local voice command uses scripted selection; the separate live-model path uses the selected model group
-in `project/integrations.yml`; choose `openai` or `anthropic` there before a live
-run with the matching environment key. A key for the other group alone does
+in `project/agent.yml`. Set `orchestrator.model_group` to `openai` or `anthropic` and export
+the matching provider key. A key for the other group alone does
 not establish readiness.
 
-This example folder is pinned to and tested on Rasa Pro 3.21.0.dev5. The current Mantle docs describe 3.21.0.dev12, where the model is set in agent.yml under orchestrator.model_group. Use this pack's files today. The workshop's Chapter 0 runs on Rasa Pro 3.21.0.
+This example pins Rasa Pro 3.22.3. The file-audio check completed flight search, flight confirmation and meeting time on that pin. The workshop's Chapter 0 runs on Rasa Pro 3.21.0.
 
 Voice uses Deepgram Flux and Aura-2 through the maintained project integration.
 Voice is opt-in: supply `DEEPGRAM_API_KEY` and run `make run-voice`. Ordinary `make run` leaves voice off.
@@ -215,7 +215,7 @@ Timezone mappings and conservative airport-to-city allowances are class-authored
 OurAirports is not claimed as their source. No runtime airport lookup occurs.
 
 The managed specialist uses `gpt-6-astra`, as in the [official Agents session example](https://developers.openai.com/api/docs/guides/agents-api/sessions).
-Mantle's conversation model is configured separately in `project/integrations.yml`.
+The Mantle agent selects its model group in `project/agent.yml`. The group definitions live in `project/integrations.yml`.
 `gpt-4.1-mini` works for that conversation but the live Agents API refused it in
 our qualification. To use another compatible specialist model, set
 `BRIEFING_AGENTS_MODEL` in your shell; it is not another key in `.env`.
@@ -268,7 +268,7 @@ Use the printed page address. Stop the processes with Ctrl-C. Voice includes the
 
 ## Requalify the voice repair after changing pins
 
-`voice_patch.py` patches private engine names and remains the proven v1. `voice_compat.py` permits only the recorded Rasa Pro/Core pairs: 3.21.0.dev5 with Core 0.35.6 or 0.36.3. A different Rasa Pro or Core version refuses voice startup; the text path remains available. Do not add a pair merely to silence the check.
+Rasa Pro 3.22.3 handles Flux final transcripts and reconnects. The patch in `voice_patch.py` sends a short silence frame when Flux is idle. The three-turn file-audio check used Python 3.12.13, Core 0.36.3, Flux and Aura-2. Mantle used scripted tool selection and there was no evaluator model. A different Rasa Pro or Core version requires a new file-audio check.
 
 After either pin moves, run the offline voice-patch regressions in the example's project environment, including EndOfTurn-only text, reconnect and idle silence. Then run real Deepgram file inputs through the Inspector: flight search, “yes that one”, and “six pm tomorrow” for travel; a factory request and its actual protected result for the factory. Record the exact versions, source head, transcripts and result before adding a qualified pair. This proves file speech only; physical microphone/browser permission needs a separate check. No provider call is part of the offline tests.
 

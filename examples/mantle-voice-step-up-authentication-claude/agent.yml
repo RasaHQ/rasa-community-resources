@@ -20,10 +20,11 @@ rules:
   - "If the caller cancels, stop, cancel any open verification and change nothing."
   - "Say references digit by digit."
 
-prompts:
+tool_timeout: 10
+
+orchestrator:
+  model_group: orchestrator
   voice_rules: |
     One or two short sentences per reply. No lists, no markdown, no symbols.
     Say reference numbers digit by digit, for example four eight two one
     seven three.
-
-tool_timeout: 10

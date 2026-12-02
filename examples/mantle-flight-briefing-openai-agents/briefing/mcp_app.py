@@ -152,9 +152,11 @@ def create_app(jobs: Jobs, *, transport_token: str, host="127.0.0.1"):
     async def briefing(action: Literal["start", "get", "revise"], ctx: Context,
                        request: str | None = None, briefing_id: str | None = None,
                        change: str | None = None, discovery_id: str | None = None,
-                       choice: Annotated[int, Field(ge=1, le=5)] | None = None) -> BriefingResponse:
+                       choice: Annotated[int, Field(ge=1, le=5)] | None = None,
+                       wait_for_result: bool = False) -> BriefingResponse:
         return await dispatch(ctx, action=action, request=request, job_id=briefing_id,
-                              change=change, discovery_id=discovery_id, choice=choice)
+                              change=change, discovery_id=discovery_id, choice=choice,
+                              wait_for_result=wait_for_result)
 
     async def find_flights(destination: Annotated[str, Field(min_length=1, max_length=120)],
                            ctx: Context) -> BriefingResponse:

@@ -9,9 +9,6 @@
 # failing the call, so this file can name more vendors than any one deployment
 # has keys for. Run `make probe` to see which ones your environment can reach.
 
-llm:
-  model_group: orchestrator
-
 model_groups:
   - id: orchestrator
     models:
@@ -31,7 +28,7 @@ channels:
         cooldown_seconds: 30
       providers:
         # Built-in.
-        - name: deepgram
+        - name: deepgram_flux
           language_map:
             en: { model: flux-general-en }
         # Not a vendor Rasa ships — reached by dotted path, same as any other.

@@ -23,7 +23,7 @@ description = "<one line>"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
-    "rasa-pro==3.21.0.dev5",
+    "rasa-pro==3.22.3",
     "python-dotenv>=1.0.0",
 ]
 
@@ -92,6 +92,9 @@ agent:
 name: <Name>
 description: <one line, shown to the model>
 
+orchestrator:
+  model_group: orchestrator
+
 rules:
   - "Be polite, clear, and brief."
   - "Never state data that did not come from a tool."
@@ -102,15 +105,10 @@ For a **voice** agent, set the engines on the channel in `integrations.yml`
 (section 4), not in agent.yml. A nested `agent.voice` block is ignored by Rasa
 Pro 3.21 and rejected by 3.22.
 
-## 4. integrations.yml — llm is a model-group reference
+## 4. integrations.yml — define the named model group
 
 ```yaml
-# The orchestrator LLM is a model-group reference. Provider, model and
-# credentials live on the named group, never inline under `llm:` — the
-# inline form was removed in 3.20.0.dev6.
-llm:
-  model_group: orchestrator
-
+# Match the id selected by orchestrator.model_group in agent.yml.
 model_groups:
   - id: orchestrator
     models:

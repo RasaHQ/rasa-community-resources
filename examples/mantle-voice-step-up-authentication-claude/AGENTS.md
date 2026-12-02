@@ -3,7 +3,7 @@
 This directory is a **Rasa Mantle** voice agent built for one casebook case,
 `step-up-authentication`. Orchard Works is a fictional company.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `claude-sonnet-5-5` through the
+Pin: `rasa-pro==3.22.3`. LLM: `claude-sonnet-5-5` through the
 `anthropic` provider (LiteLLM). Speech: Deepgram Flux (`flux-general-en`) in,
 Deepgram Aura-2 (`aura-2-andromeda-en`) out. Channels: `browser_audio` (raw
 WebSocket) and `inspector`.

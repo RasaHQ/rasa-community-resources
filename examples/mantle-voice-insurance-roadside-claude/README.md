@@ -12,7 +12,7 @@
 Author:        Rasa Community
 Assessed on:   2026-09-30
 Assessed by:   Claude Code (casebook case builds; live runs recorded in case-build/results/)
-Verified with: rasa-pro 3.21.0.dev5, Python 3.12, uv
+Verified with: rasa-pro 3.22.3, Python 3.12, uv
 Audience:      Engineers putting Claude behind a Rasa voice agent that dispatches a real-world service
 Time:          15 minutes to run the agent; about 25 minutes and 2.40 USD for the live call suite
 Industry:      Insurance

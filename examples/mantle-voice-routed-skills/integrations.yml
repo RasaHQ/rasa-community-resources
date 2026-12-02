@@ -14,9 +14,6 @@
 # With only OPENAI_API_KEY and DEEPGRAM_API_KEY set it still runs — on Deepgram
 # for both halves. Add RIME_API_KEY and Vela gets her own voice back.
 
-llm:
-  model_group: orchestrator
-
 model_groups:
   - id: orchestrator
     models:
@@ -42,7 +39,7 @@ channels:
         health_scope: process
       providers:
         # Primary. Flux is the low-latency listener.
-        - name: deepgram
+        - name: deepgram_flux
           language_map:
             en: { model: flux-general-en }
         # Second opinion from a different company on different infrastructure.

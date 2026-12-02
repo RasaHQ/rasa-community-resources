@@ -52,10 +52,16 @@ _FLOOR = {
         "calls": {"connect", "close_connection", "name", "from_config_dict"},
         "reads": set(),
         "writes": set(),
-        "protocols": set(),
+        "protocols": {ASYNC_CONTEXT_MANAGER},
     }
     for kind in KINDS
 }
+
+# The wheel can ship the channel implementation as compiled modules. Keep
+# checking the attributes exercised by the older source-visible channel.
+_FLOOR["asr"]["reads"].add("config")
+_FLOOR["tts"]["reads"].update({"streaming_input", "current_language_config"})
+_FLOOR["tts"]["writes"].update({"stream_state", "stop_streaming_output_audio_chunks"})
 
 _NAME = r"([a-z_][A-Za-z0-9_]*)"
 

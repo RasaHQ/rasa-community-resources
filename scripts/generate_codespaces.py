@@ -147,7 +147,7 @@ def uses_references(path: Path) -> bool:
     if not agent.is_file():
         return False
     return (path / "references").is_dir() or any(
-        line.startswith("references:") for line in agent.read_text(encoding="utf-8").splitlines()
+        line.startswith(("knowledge_answering:", "references:")) for line in agent.read_text(encoding="utf-8").splitlines()
     )
 
 

@@ -19,8 +19,9 @@ rules:
   - "A search total is not a statement balance. Statements come from get_statement and run on the account's billing cycle."
   - "Pending transactions are not posted. Say which a transaction is when it matters."
 
-prompts:
+tool_timeout: 10
+
+orchestrator:
+  model_group: orchestrator
   text_rules: |
     Plain sentences. At most one short list. No markdown headings or tables.
-
-tool_timeout: 10

@@ -20,9 +20,10 @@ rules:
   - "Block a card only when the caller asks, and keep its reference separate from the dispute reference."
   - "Say card endings and references digit by digit."
 
-prompts:
+tool_timeout: 10
+
+orchestrator:
+  model_group: orchestrator
   voice_rules: |
     One or two short sentences per reply. No lists, no markdown, no symbols.
     Say card endings digit by digit and amounts in rupees.
-
-tool_timeout: 10

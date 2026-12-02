@@ -9,26 +9,19 @@ description: >
 
 # integrations.yml — model groups, channels, credentials
 
-## The breaking change everyone hits
+## Select the group in agent.yml
 
-Since rasa-pro **3.20.0.dev6**, the orchestrator LLM config is
-`extra="forbid"` with a **required `model_group`**. The old inline form —
-`provider:`/`model:`/`api_key:` directly under `llm:` — fails validate with:
-
-```
-'provider': Extra inputs are not permitted
-```
-
-and a missing reference fails with `'model_group': Field required`. The
-inline form is easy to reintroduce by copying any pre-dev6 example from a
-blog or older repo — assume every example you find online has this wrong.
-
-## Correct shape
+Rasa Pro 3.22.3 reads the orchestrator model group from `agent.yml`.
 
 ```yaml
-llm:
+orchestrator:
   model_group: orchestrator
+```
 
+Define that group in `integrations.yml`. Remove any old `llm:` block from the
+integration file before validating the project.
+
+```yaml
 model_groups:
   - id: orchestrator
     models:
@@ -48,7 +41,7 @@ channels:
 - `temperature: 0.0` for orchestration — routing wants determinism.
 - Alternative providers slot in at the group level (e.g.
   `provider: gemini`, `model: gemini-2.0-flash`,
-  `api_key: ${GEMINI_API_KEY}`) — the `llm:` reference never changes.
+  `api_key: ${GEMINI_API_KEY}`) — keep the same `orchestrator.model_group` reference.
 
 ## Credentials: `api_key: ${NAME}`, never `api_key_env`
 
@@ -72,18 +65,11 @@ On 3.20 both `api_key: ${VAR}` and `api_key_env: VAR` worked; 3.21 removed
 the variable name and changing only the key. The lint's `api-key-env` check
 catches both the removed key and a malformed value.
 
-## ASR / TTS credentials are not config at all
+## Speech credentials
 
-Voice engines do **not** take a key from `integrations.yml`. Deepgram's ASR and
-TTS both read `os.environ["DEEPGRAM_API_KEY"]` directly
-(`voice_stream/asr/deepgram/engine.py`, `voice_stream/tts/deepgram.py`); Rime,
-Cartesia and Azure do the same with their own fixed variable names. Adding a
-key there is worse than useless:
-
-- ASR configs are `extra="forbid"` — `api_key` *and* `api_key_env` both raise
-  `Extra inputs are not permitted`.
-- TTS configs are `extra="allow"` but warn
-  `Unknown TTS config field(s) 'api_key' will be ignored`.
+For the built-in Deepgram engines below, export `DEEPGRAM_API_KEY`. Use
+`deepgram_flux` for Flux recognition and `deepgram` for Nova recognition or
+Aura speech synthesis.
 
 Select the vendor by `name:` under the audio-carrying channel and set the
 environment variable:
@@ -93,7 +79,7 @@ channels:
   inspector:
     enabled: true
     asr:
-      name: deepgram
+      name: deepgram_flux
       language_map: {en: {model: flux-general-en}}
     tts:
       name: deepgram

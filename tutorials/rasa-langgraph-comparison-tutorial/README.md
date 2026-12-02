@@ -13,7 +13,7 @@ Author:        Rod Rivera
 Assessed on:   2026-09-02
 Assessed by:   Rod Rivera
 Verified with: rasa-pro 3.20.0.dev6, Python 3.11+, uv  # rasa-version-ignore: historical assessment; current checks in COMPATIBILITY.json
-Installation:  rasa-pro 3.21.0.dev5 (automated check scope in COMPATIBILITY.json)
+Installation:  rasa-pro 3.22.3 (automated check scope in COMPATIBILITY.json)
 Audience:      Anyone comparing agent frameworks, or porting a CALM v1 agent
 Time:          60–90 minutes
 Industry:      General
@@ -155,7 +155,7 @@ memory.yml                 PROJECT memory: the trip
 ## Commands
 
 ```bash
-make install    # uv sync --prerelease=allow
+make install    # uv sync
 make db         # build travel.sqlite from the fixture
 make db-check   # query the database directly, without the agent
 make train      # rasa train
