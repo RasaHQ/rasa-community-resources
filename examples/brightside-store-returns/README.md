@@ -1,15 +1,26 @@
 # Brightside Store returns
 
+<!-- codespaces:start -->
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/RasaHQ/rasa-community-resources?ref=main&devcontainer_path=.devcontainer/examples-brightside-store-returns/devcontainer.json)
+
+- **You need:** the free Rasa Developer Edition license and the keys it names: required `RASA_LICENSE`, `OPENAI_API_KEY`, saved once as personal Codespaces secrets ([how](../../README.md#run-any-resource-in-a-github-codespace)). Use this button rather than the Codespaces picker, so you get this resource's setup.
+- **First command:** `make train && make inspect`. The terminal opens in this folder, and the creation log ends with `READY`.
+- **You should see:** training finishes, then the Inspector starts. In a second terminal, `bash "$(git rev-parse --show-toplevel)/.devcontainer/resource-base/print-inspector-url.sh"` prints its address.
+<!-- codespaces:end -->
+
     Author:        Rasa Community
     Assessed on:   2026-12-02
     Assessed by:   Rasa Community
     Verified with: rasa-pro 3.21.0.dev5, Python 3.12, uv (provider-free)
     Audience:      Developers building support agents with Mantle
     Time:          15–25 minutes after installation
+    Industry:      Retail
+    You learn:     How a Mantle assistant checks the order date and asks before booking a return.
+    Catalog name:  Brightside Store returns
 
-A Mantle example for a fictional shop. It checks a fixed 30-day return window,
-asks the customer to confirm before recording a return, and can record a
-simulated staff review when the order is outside the window.
+Run a Mantle returns assistant for a fictional shop. The assistant checks the
+order date against a 30-day window and asks for confirmation before booking a
+return. For an order outside the window, it offers staff review.
 
 > This demo uses fictional orders dated relative to November 30, 2026. Booking
 > and staff review are recorded in the chat session. No email, label, refund
@@ -26,8 +37,8 @@ make validate
 ```
 
 The tests and validation run without a model provider. For interactive chat,
-configure a valid `RASA_LICENSE` and `OPENAI_API_KEY` in your environment, then
-build the model and open the Inspector:
+export `RASA_LICENSE` and `OPENAI_API_KEY` in your shell. Codespaces sets them
+from your saved secrets. Then build the model and open the Inspector.
 
 ```sh
 make train
@@ -35,7 +46,9 @@ make inspect
 ```
 
 The Inspector uses the model configured in [integrations.yml](integrations.yml).
-Chat sends requests to the provider and can incur charges.
+Chat sends requests to the provider and can incur charges. The provider-free
+checks cover the local tools and project structure. Use the walkthrough
+below to check the three conversations with your configured model.
 
 ## Try three conversations
 

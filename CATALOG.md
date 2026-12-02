@@ -195,6 +195,7 @@ Tutorials ([catalog](tutorials/README.md)):
 
 Finished example agents that are not case builds ([catalog](examples/README.md)):
 
+- [`examples/brightside-store-returns`](examples/brightside-store-returns/): Brightside Store returns
 - [`examples/fiserv-banking-hub-11.0.0.2026.4.1`](examples/fiserv-banking-hub-11.0.0.2026.4.1/): Fiserv Banking Hub release 11.0.0.2026.4.1 demo (voice)
 - [`examples/fiserv-premier-11.0.0-prm`](examples/fiserv-premier-11.0.0-prm/): Talk to a fictional bank: A Rasa voice demo for Premier 11.0.0_PRM
 - [`examples/jack-henry-silverlake`](examples/jack-henry-silverlake/): Talk to a fictional bank: a Rasa voice demo with a SilverLake mock
