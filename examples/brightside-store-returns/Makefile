@@ -3,7 +3,7 @@ RASA := uv run --locked rasa
 .PHONY: install test validate train inspect run
 
 install:
-	uv sync --prerelease=allow --locked --python 3.12
+	uv sync --locked --python 3.12
 
 test:
 	uv run --locked python -B -m unittest discover -s tests -v

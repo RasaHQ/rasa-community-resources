@@ -11,7 +11,7 @@ from rasa.shared.core.events import UserUttered
 
 from lib.returns import DEMO_DATE, check_window
 from skills.return_order.tools import book_return, check_return
-from skills.staff_handoff.tools import record_handoff
+from skills.staff_handoff.tools import record_staff_review
 
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -99,7 +99,7 @@ class ReturnsToolsTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.memory["checked_order"], "")
         blocked = await book_return("48001", self.context)
         self.assertEqual(blocked.llm_response["status"], "fresh_check_required")
-        handoff = await record_handoff(self.context)
+        handoff = await record_staff_review(self.context)
         self.assertEqual(handoff.llm_response["status"], "simulated_staff_review_recorded")
         self.assertEqual(self.memory["review_status"], "requested")
         self.assertNotIn("booked_orders", self.memory)

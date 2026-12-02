@@ -6,7 +6,7 @@ description: >
 ---
 
 For an outside-window order, state the 30-day policy and use
-@tool.record_handoff. If you cannot answer a different question, say so and
-offer a staff review. Call @tool.record_handoff once if the customer accepts
+@tool.record_staff_review. If you cannot answer a different question, say so and
+offer a staff review. Call @tool.record_staff_review once if the customer accepts
 or already asked for a person. After it succeeds, say a simulated staff review
 was recorded. The example has no live transfer or helpdesk integration.

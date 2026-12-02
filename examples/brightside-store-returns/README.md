@@ -3,6 +3,8 @@
 <!-- codespaces:start -->
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/RasaHQ/rasa-community-resources?ref=main&devcontainer_path=.devcontainer/examples-brightside-store-returns/devcontainer.json)
 
+This release-candidate profile uses its own locked Rasa version; the rest of the catalog is unchanged.
+
 - **You need:** the free Rasa Developer Edition license and the keys it names: required `RASA_LICENSE`, `OPENAI_API_KEY`, saved once as personal Codespaces secrets ([how](../../README.md#run-any-resource-in-a-github-codespace)). Use this button rather than the Codespaces picker, so you get this resource's setup.
 - **First command:** `make train && make inspect`. The terminal opens in this folder, and the creation log ends with `READY`.
 - **You should see:** training finishes, then the Inspector starts. In a second terminal, `bash "$(git rev-parse --show-toplevel)/.devcontainer/resource-base/print-inspector-url.sh"` prints its address.
@@ -11,7 +13,7 @@
     Author:        Rasa Community
     Assessed on:   2026-12-02
     Assessed by:   Rasa Community
-    Verified with: rasa-pro 3.21.0.dev5, Python 3.12, uv (provider-free)
+    Verified with: rasa-pro 3.22.3, Python 3.12, uv (provider-free)
     Audience:      Developers building support agents with Mantle
     Time:          15–25 minutes after installation
     Industry:      Retail
