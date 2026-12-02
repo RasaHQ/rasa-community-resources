@@ -99,6 +99,8 @@ def main():
     placeholders = [n for n in args.placeholder_secret if not os.environ.get(n, '').strip()]
     for name in placeholders: os.environ[name] = 'placeholder-not-a-real-key'
     os.environ['RASA_TELEMETRY_ENABLED'] = 'false'
+    # Keep LiteLLM's import from fetching model prices during offline checks.
+    os.environ['LITELLM_LOCAL_MODEL_COST_MAP'] = 'True'
     secrets = [v for k,v in os.environ.items() if any(s in k.upper() for s in ('KEY','TOKEN','LICENSE','SECRET','PASSWORD','CREDENTIAL')) and len(v)>8]
     runner = CheckRunner(args.logs, secrets, args.keep_going)
     run = runner.run
