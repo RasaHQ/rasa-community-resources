@@ -315,6 +315,10 @@ def check_project(
             if local and _uses_references(project):
                 info(f"rasa train (references embedded locally with {local})")
                 _train_with_local_embeddings(uv, project, local)
+            elif rel == "tutorials/speech-week/silverlake-deepgram":
+                info("rasa train (assembled SilverLake profile)")
+                _run([uv, "run", "--locked", "python", "train_profile.py", "train", "--licensed"],
+                     cwd=project)
             else:
                 info("rasa train")
                 _run([uv, "run", "--locked", "rasa", "train"], cwd=project)

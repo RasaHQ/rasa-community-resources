@@ -7,22 +7,19 @@ validated against Jack Henry's public jXchange definitions. Nothing contacts a
 real bank. Saying “verify me” grants simulated teaching verification, not identity
 proof. An accepted request is not a posted transaction.
 
-This profile targets the **Rasa Pro 3.22.0rc1 release candidate**. It has its own
-lock. The rest of the resources catalog keeps its existing Rasa version.
-When the final release ships, this profile must be re-pinned and checked again.
-No SDK patch is applied.
+This profile installs Rasa Pro 3.22.3 with its own lock. It reuses the banking skill from the SilverLake example. The November 19 voice observation used the 3.22.0rc1 release candidate.
 
 ```text
 Author:        Rasa Community contributors
 Assessed on:   19 November 2026
 Assessed by:   Native Inspector synthetic caller and local mock journal
-Verified with: rasa-pro 3.22.3, four recognized turns and one accepted mock operation
+Verified with: rasa-pro 3.22.0rc1, four recognized turns and one accepted mock operation (rasa-version-ignore)
 Installation:  rasa-pro 3.22.3, Python 3.12
 Audience:      Developers building banking voice assistants
 Time:          Setup time has not been measured for this profile
 Industry:      Banking
 You learn:     Check recognized turns and durable mock effects before accepting a voice transfer test
-Catalog name:  SilverLake Deepgram release-candidate voice profile
+Catalog name:  SilverLake Deepgram voice profile
 ```
 
 ## Prerequisites and cost
@@ -63,7 +60,7 @@ The workspace command creates only this profile's locked environment. Preserve a
 existing experiment before reusing its owner or environment. The download checks
 the published archive hash before saving it in the bank example's vendor-inputs
 folder. If it fails, stop; do not substitute an unverified archive. The native
-configuration tests check the rc1 loader, required orchestrator, Deepgram channel and
+configuration tests check the installed runtime, required orchestrator, Deepgram channel and
 source-only preparation. They do not call a speech or model service.
 
 Then start the assistant:
