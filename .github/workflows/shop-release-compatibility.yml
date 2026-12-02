@@ -21,9 +21,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        release: ['current', '3.21.4']
+        include:
+          - release: current
+          - release: '3.21.4'
+            pydantic: '2.13.5'
     env:
       TARGET_RELEASE: ${{ matrix.release }}
+      TARGET_PYDANTIC: ${{ matrix.pydantic }}
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONFAULTHANDLER: '1'
       RASA_TELEMETRY_ENABLED: 'false'
@@ -58,10 +62,10 @@ jobs:
           test "${native_status[*]}" = '23 23 0'
           test "${timeout_status[*]}" = '124 124 0'
           test "${logger_status[*]}" = '1 0 1'
-      - name: Apply the stock migration to the selected shop only
+      - name: Pin the selected SDK dependency and apply the stock migration
         run: |
           python - <<'PY'
-          import json, os, sys
+          import json, os, sys, tomllib
           sys.path.insert(0, 'scripts')
           from rasa_projects import discover_projects, read_expected_version
           from migrate_rasa_pro import migrate_project
@@ -69,6 +73,14 @@ jobs:
           if target == 'current':
               target = read_expected_version()
           project = next(p for p in discover_projects('catalog') if p.rel == 'examples/shop-assistant')
+          if pydantic := os.environ.get('TARGET_PYDANTIC'):
+              manifest = project.pyproject.read_text(encoding='utf-8')
+              dependencies = tomllib.loads(manifest)['project']['dependencies']
+              current_pin, = (dep for dep in dependencies if dep.startswith('pydantic=='))
+              project.pyproject.write_text(
+                  manifest.replace(f'"{current_pin}"', f'"pydantic=={pydantic}"', 1),
+                  encoding='utf-8',
+              )
           result = migrate_project(project, target, skip_lock=False, touch_assessed_on=False, dry_run=False)
           print(json.dumps(result, indent=2))
           if result['error']:

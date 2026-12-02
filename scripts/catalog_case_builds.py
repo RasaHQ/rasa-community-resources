@@ -3,11 +3,11 @@
 
 A case build is an `examples/mantle-<mode>-<case>-<model>[-local]` project with
 a `case-build/` folder. Every field in the index is read from the build itself
-(README, agent.yml, integrations.yml, case-build/ results and spend ledger),
+(README, agent.yml, integrations.yml, case-build/conversations.json),
 from the casebook contract in tutorials/rasa-ai-team-casebook/examples/, from
 the voice vendor router's vendor table, or from a recorded snapshot of the
 rasa.community casebook (catalog/casebook-site.json). A field that cannot be
-read is null. Nothing is estimated.
+read is null. Run measurements are excluded from the public index.
 
 Stdlib only, no network, deterministic: the same tree always produces the
 same bytes, so `make validate` can fail when the committed files are stale.
@@ -232,85 +232,6 @@ def readme_summary(readme: str | None) -> str | None:
         return None
     task = _plain(m.group(1))
     return task[0].upper() + task[1:]
-
-
-def main_run_dir(readme: str | None) -> str | None:
-    """The results folder the README names as its main run, or None.
-
-    Two layouts are in use: a bold lead, "**Main run** (`<dir>/`, ...)", and a
-    runs table whose main row reads "| `<dir>` (main) | ...".
-    """
-    if not readme:
-        return None
-    m = re.search(r"\*\*Main run[^*]*\*\*\s*\(\s*`([^`]+?)/?`", readme)
-    if m:
-        return m.group(1)
-    m = re.search(r"^\|\s*`([^`]+?)/?`\s*\(main\)", readme, re.M)
-    return m.group(1) if m else None
-
-
-def completion_run_dirs(readme: str | None) -> list[str]:
-    """Results folders the README names as completion runs, in README order.
-
-    A completion run reruns the conversations a main run lost to provider errors
-    or never reached, e.g. after an API credit outage:
-    "**Completion run** (`<dir>/`, ...)".
-    """
-    if not readme:
-        return []
-    return [m.group(1) for m in re.finditer(r"\*\*Completion run[^*]*\*\*\s*\(\s*`([^`]+?)/?`", readme)]
-
-
-def combined_result(project: Path, runs: list[str], spec_ids: list[str] | None) -> dict | None:
-    """Each conversation's latest pass or fail across the runs, in order.
-
-    A provider error counts only when no run gave that conversation a real
-    outcome; conversations no run reached are "not run".
-    """
-    final: dict[str, str] = {}
-    for run in runs:
-        results = _json(project / "case-build" / "results" / run / "results.json")
-        convs = results.get("conversations") if isinstance(results, dict) else None
-        if not isinstance(convs, list):
-            return None
-        for conv in convs:
-            cid, outcome = conv.get("id"), conv.get("outcome")
-            if not cid or outcome not in ("pass", "fail", "provider_error"):
-                continue
-            if outcome == "provider_error" and final.get(cid) in ("pass", "fail"):
-                continue
-            final[cid] = outcome
-    counts = {o: sum(1 for v in final.values() if v == o) for o in ("pass", "fail", "provider_error")}
-    not_run = len([c for c in spec_ids if c not in final]) if spec_ids else None
-    return {
-        "run": f"case-build/results/{runs[0]}/",
-        "passed": counts["pass"],
-        "total": len(final),
-        "failed": counts["fail"],
-        "providerErrors": counts["provider_error"],
-        "notRun": not_run,
-    }
-
-
-def readme_findings(readme: str | None, limit: int = 3) -> list[str]:
-    """The bold lead of the first `limit` items under '## What we found'."""
-    if not readme:
-        return []
-    m = re.search(r"^## What we found\s*\n(.*?)(?=^## |\Z)", readme, re.S | re.M)
-    if not m:
-        return []
-    findings = []
-    for item in re.findall(r"^\d+\.\s+(.*?)(?=^\d+\.\s|^\S|\Z)", m.group(1), re.S | re.M):
-        lead = re.match(r"\*\*(.+?)\*\*", " ".join(item.split()))
-        if not lead:
-            continue
-        text = lead.group(1).strip().rstrip(",;:").strip()
-        if text and text[-1] not in ".!?":
-            text += "."
-        findings.append(text)
-        if len(findings) == limit:
-            break
-    return findings
 
 
 def target_channel(readme: str | None) -> str | None:
@@ -574,24 +495,6 @@ def build_entry(root: Path, project: Path, site: dict | None, vendors: dict) -> 
     integrations = _yaml_file(project / "integrations.yml")
     title = readme_title(readme)
 
-    run = main_run_dir(readme)
-    results = _json(project / "case-build" / "results" / run / "results.json") if run else None
-    summary = results.get("summary") if isinstance(results, dict) else None
-    result = None
-    completions = completion_run_dirs(readme)
-    if run and completions:
-        spec_ids = [c.get("id") for c in spec.get("conversations") or [] if isinstance(c, dict)]
-        result = combined_result(project, [run, *completions], spec_ids or None)
-    elif isinstance(summary, dict) and isinstance(summary.get("passed"), int):
-        result = {
-            "run": f"case-build/results/{run}/",
-            "passed": summary.get("passed"),
-            "total": summary.get("conversations_run"),
-            "failed": summary.get("failed"),
-            "providerErrors": summary.get("provider_errors"),
-            "notRun": len(summary["skipped"]) if isinstance(summary.get("skipped"), list) else None,
-        }
-
     language = _get(agent, "agent", "language")
     asr = tts = None
     stack = "cloud"
@@ -607,8 +510,7 @@ def build_entry(root: Path, project: Path, site: dict | None, vendors: dict) -> 
         elif any(local):
             stack = "mixed"
 
-    ledger = _json(project / "case-build" / "results" / "spend-ledger.json")
-    channel_id = results.get("channel") if isinstance(results, dict) else spec.get("driver")
+    channel_id = spec.get("driver")
     case_site = (site or {}).get("cases", {}).get(slug) if slug else None
     return {
         "slug": slug,
@@ -618,7 +520,7 @@ def build_entry(root: Path, project: Path, site: dict | None, vendors: dict) -> 
         "organisation": contract.get("organisation") or spec.get("organisation"),
         "industry": industry_label(case_site.get("industry")) if case_site else None,
         "summary": readme_summary(readme),
-        "model": model_info((results or {}).get("model") or spec.get("model")),
+        "model": model_info(spec.get("model")),
         "mode": mode,
         "channel": CHANNELS.get(channel_id or ""),
         "targetChannel": target_channel(readme),
@@ -626,10 +528,10 @@ def build_entry(root: Path, project: Path, site: dict | None, vendors: dict) -> 
         "asr": asr,
         "tts": tts,
         "language": {"code": language, "variant": language_variant(title)} if language else None,
-        "result": result,
-        "spendUsd": ledger.get("total_cost_usd") if isinstance(ledger, dict) else None,
-        "recordedAt": (results or {}).get("finished_at"),
-        "findings": readme_findings(readme),
+        "result": None,
+        "spendUsd": None,
+        "recordedAt": None,
+        "findings": None,
         "casebookUrl": casebook_url(slug, site) if slug else None,
     }
 
@@ -654,19 +556,6 @@ def render_json(catalog: dict) -> str:
 # --------------------------------------------------------------------------
 # CATALOG.md
 # --------------------------------------------------------------------------
-
-def _result_text(result: dict | None) -> str:
-    if not result or result.get("total") is None:
-        return "not recorded"
-    text = f"{result['passed']}/{result['total']}"
-    extra = []
-    if result.get("providerErrors"):
-        n = result["providerErrors"]
-        extra.append(f"{n} provider error{'s' if n != 1 else ''}")
-    if result.get("notRun"):
-        extra.append(f"{result['notRun']} not run")
-    return text + (f" ({', '.join(extra)})" if extra else "")
-
 
 def _voice_stack(build: dict) -> str:
     if build["mode"] != "voice":
@@ -722,13 +611,9 @@ def render_markdown(catalog: dict, root: Path = REPO_ROOT) -> str:
     w(f"This page indexes the {len(builds)} casebook case builds in [`examples/`](examples/) "
       f"({text_n} text, {voice_n} voice), the patterns they reuse, and the rest of the repository. "
       "Each case build is one live Rasa Mantle agent for one scenario from the "
-      "[AI team casebook](tutorials/rasa-ai-team-casebook/), run through scripted conversations "
-      "whose outcomes are read from the tracker. The same data is in "
+      "[AI team casebook](tutorials/rasa-ai-team-casebook/). The same index is in "
       "[`catalog/case-builds.json`](catalog/case-builds.json).")
     w("")
-    w("- **Result** is the build's main run as its README names it, plus any completion runs it "
-      "names for conversations the main run lost or never reached: conversations passed over "
-      "conversations run, each counted once at its latest outcome, from those runs' `results.json`.")
     w("- **Article** links the build's case on rasa.community once that article is published"
       + (f" (publication state read from `{snapshot.get('repository')}` at "
          f"`{(snapshot.get('revision') or '')[:7]}`, {str(snapshot.get('checkedAt', ''))[:10]})."
@@ -749,14 +634,14 @@ def render_markdown(catalog: dict, root: Path = REPO_ROOT) -> str:
     for industry in sorted(by_industry):
         w(f"### {industry}")
         w("")
-        w("| Case | Organisation | Model | Mode | Voice stack | Result | Build | Article |")
-        w("|---|---|---|---|---|---|---|---|")
+        w("| Case | Organisation | Model | Mode | Voice stack | Build | Article |")
+        w("|---|---|---|---|---|---|---|")
         for b in sorted(by_industry[industry], key=lambda b: (b["slug"] or "", b["path"])):
             article = f"[read]({b['casebookUrl']})" if b["casebookUrl"] else "not published yet"
             mode = b["mode"] + (f" ({b['targetChannel']} target)" if b["targetChannel"] else "")
             w(f"| {b['caseTitle'] or b['slug']} | {b['organisation'] or '?'} | "
               f"{(b['model'] or {}).get('name') or '?'} | {mode} | {_voice_stack(b)} | "
-              f"{_result_text(b['result'])} | {_link(b)} | {article} |")
+              f"{_link(b)} | {article} |")
         w("")
 
     w("## By vendor stack")
@@ -768,9 +653,7 @@ def render_markdown(catalog: dict, root: Path = REPO_ROOT) -> str:
         w(f"### {heading}")
         w("")
         for b in sorted(by_stack[heading], key=lambda b: b["path"]):
-            recorded = f", recorded {b['recordedAt'][:10]}" if b["recordedAt"] else ""
-            w(f"- {_link(b)}: {b['caseTitle'] or b['slug']}, {b['organisation'] or '?'}. "
-              f"Main run {_result_text(b['result'])}{recorded}.")
+            w(f"- {_link(b)}: {b['caseTitle'] or b['slug']}, {b['organisation'] or '?'}.")
         w("")
 
     w("## Patterns and reusable parts")
