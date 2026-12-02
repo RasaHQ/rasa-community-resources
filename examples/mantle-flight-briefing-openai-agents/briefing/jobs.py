@@ -207,9 +207,12 @@ class Jobs:
 
     async def briefing(self, owner: Owner, *, action: str, request: str | None = None,
                        job_id: str | None = None, change: str | None = None,
-                       discovery_id: str | None = None, choice: int | None = None) -> dict:
+                       discovery_id: str | None = None, choice: int | None = None,
+                       wait_for_result: bool = False) -> dict:
         if not isinstance(owner, Owner):
             raise BriefingRefused("conversation_identity_required")
+        if wait_for_result and action != "get":
+            raise BriefingRefused("invalid_action_arguments")
         if action != "start" and (discovery_id is not None or choice is not None):
             raise BriefingRefused("invalid_action_arguments")
         if action == "find_flights" and request is not None and job_id is None and change is None:
@@ -266,6 +269,11 @@ class Jobs:
             return {"job_id": job_id, "status": "started"}
         if action == "get" and job_id is not None and request is None and change is None:
             job = self._owned(owner, job_id)
+            if wait_for_result and job.task is not None and not job.task.done():
+                try:
+                    await asyncio.wait_for(asyncio.shield(job.task), timeout=6)
+                except TimeoutError:
+                    pass
             # Polling an older job in this conversation must not roll the
             # shared display back past a newer discovery/start/revision.
             if self._display_owner != owner:

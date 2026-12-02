@@ -413,10 +413,10 @@ def _wrapped_builtin(project: Path, engine: str) -> str | None:
         if isinstance(node, ast.ClassDef) and node.name == cls:
             for base in node.bases:
                 if isinstance(base, ast.Name) and base.id in imports:
-                    m = re.fullmatch(r"rasa\.core\.channels\.voice_stream\.(?:asr|tts)\.(\w+)(?:\.\w+)*",
+                    m = re.fullmatch(r"rasa\.(?:core\.channels\.voice_stream\.(?:asr|tts)|api\.voice\.(?:asr|tts)\.v1)\.(\w+)(?:\.\w+)*",
                                      imports[base.id])
                     if m:
-                        return m.group(1)
+                        return "deepgram_flux" if base.id == "DeepgramFluxASR" else m.group(1)
     return None
 
 

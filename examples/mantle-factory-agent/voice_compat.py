@@ -3,7 +3,7 @@ The private engine repair itself remains byte-equal to the qualified v1.
 """
 from importlib.metadata import PackageNotFoundError, version
 
-QUALIFIED_PINS = frozenset({('3.21.0.dev5', '0.35.6'), ('3.21.0.dev5', '0.36.3')})
+QUALIFIED_PINS = frozenset({('3.22.3', '0.35.6')})
 
 
 def require_qualified_voice_pins(version_lookup=None):

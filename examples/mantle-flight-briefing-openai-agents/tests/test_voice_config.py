@@ -25,7 +25,7 @@ class VoiceConfig(unittest.TestCase):
         self.assertNotIn('api_key', text)
         self.assertIn('flux-general-en', text)
         self.assertIn('aura-2-andromeda-en', text)
-        self.assertEqual(channels['inspector']['asr']['name'], 'deepgram')
+        self.assertEqual(channels['inspector']['asr']['name'], 'deepgram_flux')
         self.assertEqual(channels['inspector']['tts']['name'], 'deepgram')
 
     @unittest.skipUnless(find_spec('rasa') is not None, 'Mantle project interpreter required')

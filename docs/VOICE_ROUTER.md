@@ -20,7 +20,7 @@ references, so it can be re-checked when the version moves.
 
 | | Today |
 |---|---|
-| Built-in ASR | `azure`, `deepgram` — `BUILT_IN_ASR_ENGINES` |
+| Built-in ASR | `azure`, `deepgram` for Nova, `deepgram_flux` for Flux |
 | Built-in TTS | `azure`, `cartesia`, `deepgram`, `rime` — `BUILT_IN_TTS_ENGINES` |
 | Third-party providers | one extension point: an unrecognised `name` is loaded as a dotted path via `class_from_module_path`, marked beta (`voice_channel.py:205`, `:249`) |
 | Engines per call | exactly one each — `_get_asr_and_tts_engines() -> Tuple[ASREngine, TTSEngine]` (`voice_channel.py:1479`) |

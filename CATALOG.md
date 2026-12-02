@@ -71,7 +71,7 @@ Industries follow the rasa.community casebook.
 | Payment-plan offer authority | Amber Grid | GPT-5.5 | text | — | 19/19 | [`mantle-text-payment-plan-authority-gpt`](examples/mantle-text-payment-plan-authority-gpt/) | not published yet |
 | Reminders without duplicate calls | Cedar Clinic | GPT-5.5 | text (Twilio SMS target) | — | 21/21 | [`mantle-text-reminder-deduplication-gpt`](examples/mantle-text-reminder-deduplication-gpt/) | not published yet |
 | Step-up authentication | Orchard Works | Claude Sonnet 5.5 | voice | Deepgram Flux + Deepgram Aura-2 | 15/18 | [`mantle-voice-step-up-authentication-claude`](examples/mantle-voice-step-up-authentication-claude/) | not published yet |
-| Payment capture boundaries | Willow Shop | GPT-5.5 | voice | unknown + Rime | not recorded | [`mantle-voice-payment-boundary-gpt`](examples/mantle-voice-payment-boundary-gpt/) | not published yet |
+| Payment capture boundaries | Willow Shop | GPT-5.5 | voice | Deepgram Flux + Rime | not recorded | [`mantle-voice-payment-boundary-gpt`](examples/mantle-voice-payment-boundary-gpt/) | not published yet |
 
 ### Telco & ISP
 
@@ -147,15 +147,12 @@ Industries follow the rasa.community casebook.
 
 ### GPT-5.5 + Deepgram Flux + Rime (voice)
 
+- [`mantle-voice-payment-boundary-gpt`](examples/mantle-voice-payment-boundary-gpt/): Payment capture boundaries, Willow Shop. Main run not recorded.
 - [`mantle-voice-travel-booking-gpt`](examples/mantle-voice-travel-booking-gpt/): Journey changes with linked services, Horizon Travel. Main run not recorded.
 
 ### GPT-5.5 + faster-whisper + Neuphonic NeuTTS-2E (voice)
 
 - [`mantle-voice-healthcare-refill-request-gpt-local`](examples/mantle-voice-healthcare-refill-request-gpt-local/): Refill requests without prescribing, Cedar Clinic. Main run 17/23, recorded 2026-09-30.
-
-### GPT-5.5 + unknown + Rime (voice)
-
-- [`mantle-voice-payment-boundary-gpt`](examples/mantle-voice-payment-boundary-gpt/): Payment capture boundaries, Willow Shop. Main run not recorded.
 
 ### Gemini 3.8 Flash + Deepgram Flux + Rime (voice)
 
@@ -168,7 +165,7 @@ Industries follow the rasa.community casebook.
 ## Patterns and reusable parts
 
 - [`patterns/mcp-confirmation-gate`](patterns/mcp-confirmation-gate/): Test pending, cancelled and confirmed tool requests with an MCP service and scripted model responses.
-- [`patterns/voice-vendor-router`](patterns/voice-vendor-router/): **the voice vendor router.** Swap and fail over between ASR/TTS vendors so one provider outage cannot mute or deafen a live call. Its README lists 17 ASR and TTS engines; live-verified: Deepgram, Rime, OpenAI, Speechmatics, Vosk, faster-whisper, Neuphonic NeuTTS-2E. Case builds that load its adapters directly: [`mantle-voice-banking-dispute-claude`](examples/mantle-voice-banking-dispute-claude/), [`mantle-voice-healthcare-refill-request-gpt-local`](examples/mantle-voice-healthcare-refill-request-gpt-local/).
+- [`patterns/voice-vendor-router`](patterns/voice-vendor-router/): **the voice vendor router.** Swap and fail over between ASR/TTS vendors so one provider outage cannot mute or deafen a live call. Its README lists 18 ASR and TTS engines; live-verified: Deepgram, Rime, OpenAI, Speechmatics, Vosk, faster-whisper, Neuphonic NeuTTS-2E. Case builds that load its adapters directly: [`mantle-voice-banking-dispute-claude`](examples/mantle-voice-banking-dispute-claude/), [`mantle-voice-healthcare-refill-request-gpt-local`](examples/mantle-voice-healthcare-refill-request-gpt-local/).
 - [`patterns/voice-auth-stepup`](patterns/voice-auth-stepup/): Risk-tiered authentication step-up: low/medium/high driven by the action attempted, not by the caller.
 - [`patterns/voice-handoff-context`](patterns/voice-handoff-context/): Hand a caller to a human as a state transfer: a structured context package with a derived summary, an allowlist governing what crosses, and a fixture agent desk that reconstructs the caller.
 - [`patterns/session-start-personalization`](patterns/session-start-personalization/): Personalize every conversation by resolving identity once, at session start, into shared project memory.

@@ -505,7 +505,6 @@ class ScriptedClient:
         self.count = 0
 
     async def acompletion(self, messages, **kwargs):
-        import asyncio
         from rasa.shared.providers.llm.llm_response import LLMResponse, LLMToolCall
         self.count += 1
         users = [i for i, m in enumerate(messages) if m.get('role') == 'user']
@@ -528,12 +527,15 @@ class ScriptedClient:
             return LLMResponse(id='scripted', choices=['SCRIPTED: the briefing skill is unavailable; check the class release.'], created=0)
         if current:
             result = current[-1]
-            if result.get('status') in ('started', 'running', 'queued'):
-                await asyncio.sleep(0.2)
+            pending = {'started', 'running', 'queued'}
+            if result.get('status') in pending:
+                if sum(value.get('status') in pending for value in current) > 1:
+                    return LLMResponse(id='scripted',
+                        choices=['I’m still checking the sources. Ask me to check again in a moment.'], created=0)
                 capability = next((v['briefing_id'] for v in reversed(previous + current) if isinstance(v.get('briefing_id'), str)), None)
                 if capability is None:
                     return LLMResponse(id='scripted', choices=['SCRIPTED: the source check has no usable private job state.'], created=0)
-                return reply(briefing, {'action': 'get', 'briefing_id': capability})
+                return reply(briefing, {'action': 'get', 'briefing_id': capability, 'wait_for_result': True})
             return LLMResponse(id='scripted', choices=['SCRIPTED: read the validated source cards and any missing-input question.'], created=0)
         text = str(messages[latest].get('content', '')) if users else ''
         capability = next((v['briefing_id'] for v in reversed(previous) if isinstance(v.get('briefing_id'), str)), None)
@@ -666,6 +668,12 @@ def install_mcp_host(host):
 
 
 def inspector(mode):
+    if mode == 'scripted':
+        # Inspect expands the whole integrations file before constructing the
+        # scripted client. These values satisfy the parser and never authenticate
+        # a provider request.
+        for key in ('OPENAI_API_KEY', 'ANTHROPIC_API_KEY'):
+            os.environ.setdefault(key, 'scripted-runtime-unused')
     # Import the normal entrypoint before touching the pinned factory seam.
     sys.path[:0] = [str(ROOT), str(PROJECT)]
     from project.lib.capability_logging import install

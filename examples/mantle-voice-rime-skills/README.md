@@ -43,7 +43,7 @@ when Rime is down" is a question you have to answer.
 channels:
   inspector:
     asr:
-      name: deepgram
+      name: deepgram_flux
       language_map: { en: { model: flux-general-en } }
     tts:
       name: rime

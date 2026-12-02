@@ -3,7 +3,7 @@
     asr:
       name: voicerouter.RoutedASR
       providers:
-        - name: deepgram
+        - name: deepgram_flux
           language_map: { en: { model: flux-general-en } }
         - name: engines.speechmatics.SpeechmaticsASR
           language_map: { en: { language: en } }

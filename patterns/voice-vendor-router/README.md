@@ -71,7 +71,8 @@ delegates to Rasa's own factories. `voicerouter/providers/` adds the rest.
 
 | Vendor | Role | Dotted path | Key | Status |
 |---|---|---|---|---|
-| Deepgram | ASR + TTS | `deepgram` *(built-in)* | `DEEPGRAM_API_KEY` | **live-verified** |
+| Deepgram | Nova ASR + TTS | `deepgram` *(built-in)* | `DEEPGRAM_API_KEY` | **live-verified** |
+| Deepgram | Flux ASR | `deepgram_flux` *(built-in)* | `DEEPGRAM_API_KEY` | Built in to Rasa Pro 3.22.3 |
 | Rime | TTS | `rime` *(built-in)* | `RIME_API_KEY` | **live-verified** |
 | OpenAI | TTS | `voicerouter.providers.openai.OpenAITTS` | `OPENAI_API_KEY` | **live-verified** |
 | Speechmatics | TTS | `voicerouter.providers.speechmatics.SpeechmaticsTTS` | `SPEECHMATICS_API_KEY` | **live-verified** |

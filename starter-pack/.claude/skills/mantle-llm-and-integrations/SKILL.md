@@ -93,7 +93,7 @@ channels:
   inspector:
     enabled: true
     asr:
-      name: deepgram
+      name: deepgram_flux
       language_map: {en: {model: flux-general-en}}
     tts:
       name: deepgram
