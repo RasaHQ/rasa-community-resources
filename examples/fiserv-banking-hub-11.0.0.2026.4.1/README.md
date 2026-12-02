@@ -227,7 +227,7 @@ Fiserv may publish a corrected release. This example then needs a reviewed updat
 - **What it reads:** `bh_demo/contract.py` builds request and response checks from four of Fiserv's release files.
 - **Known error in the release:** the transaction definition, `AcctTrnService` 11.0.0 (see [What is happening](#what-is-happening)).
 - **Older sample labels:** `Avail` and `Total` come from Fiserv's official Premier sample collection R2026.3.3, not from this release.
-- **Runtime:** rasa-pro 3.22.3, Python 3.12.
+- **Runtime:** rasa-pro 3.21.0.dev5, Python 3.12.  <!-- rasa-version-ignore: measured on this release -->
 
 The exact files and their hashes are in [VENDOR-FILES.md](VENDOR-FILES.md), and what changed over time is in [CHANGELOG.md](CHANGELOG.md).
 

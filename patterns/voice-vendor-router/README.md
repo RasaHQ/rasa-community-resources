@@ -700,7 +700,7 @@ surface Rasa actually uses is simpler and less fragile.
 The risk in that trade is a Rasa release using something new and the router
 failing mid-call. So the surface is **derived from the installed Rasa** rather
 than written down. It covers four kinds of use, because method calls alone are
-not enough: on rasa-pro 3.22.3 a check of calls alone passed while every
+not enough: on rasa-pro 3.21.0.dev5 a check of calls alone passed while every  <!-- rasa-version-ignore: measured on this release -->
 routed call died, first on `async with asr_engine, tts_engine:` (no
 `__aenter__`) and then on `asr_engine.config` (no attribute).
 

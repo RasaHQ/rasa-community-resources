@@ -248,7 +248,7 @@ The transfer reply controls have source tests. A fresh end-to-end run of this re
 |---|---|
 | Author | Rasa Community contributors |
 | Assessment date | November 12, 2026 |
-| Environment | `rasa-pro 3.22.3`, Python 3.12; development build |
+| Environment | `rasa-pro 3.21.0.dev5`, Python 3.12; development build |  <!-- rasa-version-ignore: measured on this release -->
 | Source, mock, and snapshot controls | Tested; real SDK snapshot loads all eight bindings (the seven tools plus the Rasa-side verify trigger) without the live source directory |
 | Typed native conversation | Recorded fixture checks; separate from cold trained-archive qualification |
 | Cold trained archive | Qualification still outstanding |

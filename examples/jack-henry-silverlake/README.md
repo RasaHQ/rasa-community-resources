@@ -310,7 +310,7 @@ The transfer reply controls have source tests. A fresh end-to-end run of this re
 |---|---|
 | Author | Rasa Community contributors |
 | Assessment date | November 12, 2026 |
-| Environment | `rasa-pro 3.22.3`, Python 3.12; development build |
+| Environment | `rasa-pro 3.21.0.dev5`, Python 3.12; development build |  <!-- rasa-version-ignore: measured on this release -->
 | Source and schema checks | Source tests using the published schemas |
 | Conversation check | Live text check in a Codespace using a real model through the REST channel |
 | Request and response validation | SOAP bodies validated against the pinned jXchange definitions |

@@ -126,9 +126,9 @@ Run `make` with no arguments for the full grouped help screen.
 | `make clean` | Remove models / caches / local db |
 | `make clean-all` | Also remove `.venv` (full reset) |
 
-## Notes for Rasa 3.22.3
+## Notes for Rasa 3.21.0.dev5  <!-- rasa-version-ignore: measured on this release -->
 
-- Package: `rasa-pro==3.22.3` (pre-release; `uv` prereleases enabled)
+- Package: `rasa-pro==3.21.0.dev5` (pre-release; `uv` prereleases enabled)  <!-- rasa-version-ignore: measured on this release -->
 - Scaffold a fresh Mantle project with `rasa init --engine mantle`
   (there is no `--template voice`)
 - LLM is `gpt-5.2`; do not set `temperature` (GPT-5 reasoning models only
