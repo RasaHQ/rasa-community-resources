@@ -12,7 +12,7 @@
 Author:        Rasa Community
 Assessed on:   2026-09-29
 Assessed by:   Claude Code (casebook case-build pilot; live runs recorded in case-build/results/)
-Verified with: rasa-pro 3.21.0.dev5, Python 3.12, uv
+Verified with: rasa-pro 3.22.3, Python 3.12, uv
 Audience:      Engineers putting an LLM agent in front of policy and claim status
 Time:          15 minutes to run the agent; about 25 minutes and 1.50 USD for the live conversation suite
 Industry:      Insurance

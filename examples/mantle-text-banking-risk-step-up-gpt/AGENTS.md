@@ -3,7 +3,7 @@
 This directory is a **Rasa Mantle** agent built for one casebook case,
 `banking-risk-step-up`. Northgate Bank is a fictional bank.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gpt-5.5-2026-04-23` through the `openai`
+Pin: `rasa-pro==3.22.3`. LLM: `gpt-5.5-2026-04-23` through the `openai`
 provider, `reasoning_effort: low`. Channels: `rest`, `socketio`, `inspector`.
 
 ## Layout

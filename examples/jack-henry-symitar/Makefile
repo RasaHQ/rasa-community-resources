@@ -1,6 +1,6 @@
 .PHONY: install run check-inputs contract-test validate test reset-fixture models models-check
 install:
-	uv sync --prerelease=allow --locked
+	uv sync --locked
 run:
 	uv run --locked python run_demo.py
 check-inputs:

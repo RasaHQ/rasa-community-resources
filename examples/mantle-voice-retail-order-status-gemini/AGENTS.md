@@ -4,7 +4,7 @@ This directory is a **Rasa Mantle** voice agent built for one casebook case,
 `retail-order-status`. Willow Shop is a fictional retailer and Larkspur
 Parcel a fictional carrier.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gemini-3.8-flash` through the `gemini`
+Pin: `rasa-pro==3.22.3`. LLM: `gemini-3.8-flash` through the `gemini`
 provider (LiteLLM). Speech: Deepgram Flux (`flux-general-en`) in, Rime Mist v3
 (speaker `lagoon`) out. Channels: `browser_audio` (raw WebSocket) and
 `inspector`.

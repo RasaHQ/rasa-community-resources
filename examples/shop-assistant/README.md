@@ -22,7 +22,7 @@ flowchart LR
 Author: Rasa Community contributors  
 Assessed on: 2026-11-16  
 Assessed by: Offline shop and consent checks; native processor and MCP protocol checks  
-Verified with: rasa-pro 3.21.0.dev5 (synthetic controls; live order walkthrough incomplete)  
+Verified with: rasa-pro 3.21.0.dev5 (synthetic controls; live order walkthrough incomplete)    <!-- rasa-version-ignore: measured on this release -->
 Industry: Retail  
 You learn: How to review a Telegram basket, record it in Sheets and send a shipping message.  
 Catalog name: Telegram shop assistant  

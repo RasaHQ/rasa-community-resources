@@ -12,7 +12,7 @@
 Author:        Rasa Community
 Assessed on:   2026-10-04
 Assessed by:   Codex (tutorial source and publication-boundary review)
-Verified with: Python 3.12; uv.lock pins rasa-pro 3.21.0.dev5
+Verified with: Python 3.12; uv.lock pins rasa-pro 3.22.3
 Industry:      General
 You learn:     How a Rasa voice agent sends a refill request only after identity, selection and confirmation checks.
 Catalog name:  Clinic refill voice agent built with Rasa

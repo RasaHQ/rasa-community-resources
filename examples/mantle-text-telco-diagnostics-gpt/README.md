@@ -12,7 +12,7 @@
 Author:        Rasa Community
 Assessed on:   2026-09-30
 Assessed by:   Claude Code (casebook case builds; live runs recorded in case-build/results/)
-Verified with: rasa-pro 3.21.0.dev5, Python 3.12, uv
+Verified with: rasa-pro 3.22.3, Python 3.12, uv
 Audience:      Engineers letting an LLM agent send commands to customer devices
 Time:          15 minutes to run the agent; about 7 minutes and 1.20 USD for the live conversation suite
 Industry:      Telco

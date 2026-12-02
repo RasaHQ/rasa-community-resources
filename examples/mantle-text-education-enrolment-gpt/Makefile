@@ -12,7 +12,7 @@ help: ## Show targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
 
 install: ## Install the pinned rasa-pro into .venv
-	uv sync --prerelease=allow
+	uv sync
 
 env: ## Create .env from .env.example (never overwrites)
 	@test -f .env && echo ".env exists; left untouched" || (cp .env.example .env && echo "created .env; fill RASA_LICENSE and OPENAI_API_KEY")

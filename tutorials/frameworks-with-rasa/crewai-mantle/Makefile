@@ -4,7 +4,7 @@ RASA := .venv/bin/rasa
 
 .PHONY: install validate train run test
 install:
-	uv sync --prerelease=allow --locked
+	uv sync --locked
 validate:
 	$(PYTHON) -c 'from pathlib import Path; from rasa.mantle.validation import collect_project_findings; findings=collect_project_findings(Path(".")); print(findings); assert not findings'
 train:

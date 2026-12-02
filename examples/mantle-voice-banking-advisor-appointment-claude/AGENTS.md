@@ -4,7 +4,7 @@ This directory is a **Rasa Mantle** voice agent built for one casebook case,
 `banking-advisor-appointment`. Northgate Bank is a fictional UK bank; its
 branches, teams, customer and diary are invented.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `claude-sonnet-5-5` through the
+Pin: `rasa-pro==3.22.3`. LLM: `claude-sonnet-5-5` through the
 `anthropic` provider (LiteLLM). Speech: Deepgram Flux (`flux-general-en`) in,
 Rime Coda (speaker `vashti`) out. Channels: `browser_audio` (raw WebSocket)
 and `inspector`.

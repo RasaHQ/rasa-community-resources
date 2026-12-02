@@ -5,7 +5,7 @@ description = "Northgate Bank dispute-intake voice agent on Claude Sonnet 5.5 wi
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
-    "rasa-pro==3.21.0.dev5",
+    "rasa-pro==3.22.3",
     # Speechmatics speech-to-text is not built into Rasa. The adapter is the
     # companion's voice-vendor-router package, used as a plain engine class
     # (voicerouter.providers.speechmatics.SpeechmaticsASR), not through RoutedASR.
@@ -22,5 +22,4 @@ required-secrets = ["ANTHROPIC_API_KEY", "SPEECHMATICS_API_KEY", "RIME_API_KEY"]
 voice-vendor-router = { path = "../../patterns/voice-vendor-router", editable = true }
 
 [tool.uv]
-prerelease = "allow"
 package = false

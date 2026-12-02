@@ -4,7 +4,7 @@ This directory is a **Rasa Mantle** voice agent built for one casebook case,
 `banking-collections`. Northgate Bank is a fictional bank. The caller and the
 agent speak US Spanish.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gemini-3.8-flash` through the `gemini`
+Pin: `rasa-pro==3.22.3`. LLM: `gemini-3.8-flash` through the `gemini`
 provider (LiteLLM). Speech: Deepgram Flux Multilingual (`flux-general-multi`,
 `language_hint=es`) in, Rime Coda (speaker `nieve`, `lang=spa`) out, through
 `engines/rime_idle.py`. Channels: `browser_audio` (raw WebSocket) and

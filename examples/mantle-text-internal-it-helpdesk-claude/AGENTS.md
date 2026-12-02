@@ -3,7 +3,7 @@
 This directory is a **Rasa Mantle** agent built for one casebook case,
 `internal-it-helpdesk`. Orchard Works is a fictional company.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `claude-sonnet-5-5` through the
+Pin: `rasa-pro==3.22.3`. LLM: `claude-sonnet-5-5` through the
 `anthropic` provider, no reasoning setting, prompt caching on the system
 message. Channels: `rest`, `socketio`, `inspector`. The case's target channel
 is Slack; it runs in web chat until Slack app credentials exist.

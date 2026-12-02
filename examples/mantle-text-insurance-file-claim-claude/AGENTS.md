@@ -3,7 +3,7 @@
 This directory is a **Rasa Mantle** agent built for one casebook case,
 `insurance-file-claim`. HarborCover is a fictional insurer.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `claude-sonnet-5-5` through the
+Pin: `rasa-pro==3.22.3`. LLM: `claude-sonnet-5-5` through the
 `anthropic` provider, no reasoning setting, prompt caching on the system
 message. Channels: `rest`, `socketio`, `inspector`. Target channel: Microsoft
 Teams (`botframework`), not enabled until a bot registration exists.

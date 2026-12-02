@@ -7,9 +7,6 @@ resolution-markers = [
     "sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
-[options]
-prerelease-mode = "allow"
-
 [[package]]
 name = "a2a-sdk"
 version = "1.1.5"
@@ -707,11 +704,11 @@ wheels = [
 
 [[package]]
 name = "filelock"
-version = "3.32.7"
+version = "4.3.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/0f/59/e19834834cb01a32febfbb0f8a23a9088088f5d45991824ff2bc3b5e8acb/filelock-3.32.7.tar.gz", hash = "sha256:37b8a3d9811b0f9aef7e5ec5c71bb320de52df51e6ca9bcd6f5ad81187660da7", size = 225154, upload-time = "2026-09-16T00:24:20.907Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b2/de/99f4266dc2b97503fe35af46d4bf54ea4d434bc322992103145c9de7da95/filelock-4.3.2.tar.gz", hash = "sha256:4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3", size = 744182, upload-time = "2026-11-27T22:58:32.45Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/15/df/31098c5aeb4d966b553641472bd55fcf5fdfac953549894b8a765ba44e91/filelock-3.32.7-py3-none-any.whl", hash = "sha256:65ff0d0190ea42038b32bda4b77834fb05be2cad4c5b9b01aa4dfb3614536e52", size = 100157, upload-time = "2026-09-16T00:24:19.543Z" },
+    { url = "https://files.pythonhosted.org/packages/d7/4f/6429bb372197194e65bb33885cd112c7008c2b9cf7496285874aa274e506/filelock-4.3.2-py3-none-any.whl", hash = "sha256:02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b", size = 244905, upload-time = "2026-11-27T22:58:31.01Z" },
 ]
 
 [[package]]
@@ -1382,11 +1379,12 @@ wheels = [
 
 [[package]]
 name = "litellm"
-version = "1.105.3"
+version = "1.108.13"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "boto3" },
+    { name = "certifi" },
     { name = "click" },
     { name = "fastuuid" },
     { name = "filelock" },
@@ -1403,16 +1401,17 @@ dependencies = [
     { name = "pyyaml" },
     { name = "tiktoken" },
     { name = "tokenizers" },
+    { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/12/31/6eefd247794363cb7a025adb6ab3aa80a20b167eebc96e88a996b50257f6/litellm-1.105.3.tar.gz", hash = "sha256:023964ef29ae92deaddd3b42e7510c8d6c61ca5df4911df035aa0cce8bad3174", size = 20364261, upload-time = "2026-10-21T09:57:08.748Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9c/76/78314eb0a6cceb219f3f23bcf3480dc6d8d8fec55de09cc8652bc1880d46/litellm-1.108.13.tar.gz", hash = "sha256:32fe34f81ffe57195fe22cc2499ff4ef75393d5ef721b97babb01084d91c71dc", size = 21546469, upload-time = "2026-11-20T04:00:21.486Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/9e/344801ddb7d3dee950a88a011204fa63a65683c78c0e433cee478a896f10/litellm-1.105.3-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:2e0e89f48990f6262beeaa23a654d1b5870d5e7345cecd99f43f76828de0f713", size = 38120295, upload-time = "2026-10-21T09:56:46.147Z" },
-    { url = "https://files.pythonhosted.org/packages/4b/e7/df3118a3ca85478c653ef6aadea51c6de934fd250db47c07f206122b93bf/litellm-1.105.3-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:b0715e5c783e887ffcf05b7cb8b352d24c98e27f91f4ff4ebbd7a8aa29d5f1f9", size = 36480796, upload-time = "2026-10-21T09:56:49.769Z" },
-    { url = "https://files.pythonhosted.org/packages/96/0e/8561f1eb56d5ea5c0eddfe395e436935acdf059cc78c92ce4e41972fe46f/litellm-1.105.3-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:20e8861af014368d89629fe78b491494dea0ce1eb0e74221cf990d0a63fbccb9", size = 37803605, upload-time = "2026-10-21T09:56:52.687Z" },
-    { url = "https://files.pythonhosted.org/packages/3c/e9/9190c8743ac31f1f455e0155dc9e631d032b263db66844f89e429fdfc7e9/litellm-1.105.3-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:4f233ce05fff836bfd533f9e11ffbddd289034a4b54b376b1a8aec43759ec67c", size = 38825741, upload-time = "2026-10-21T09:56:56.027Z" },
-    { url = "https://files.pythonhosted.org/packages/03/8d/855024a50a952e8084fe2d21b35928eabcf5ed0d13fd8df24260ae16add1/litellm-1.105.3-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:4c2544974217b98153efd0cb7a170b224001a2380f5a914d6a02f916d79d85e0", size = 37924021, upload-time = "2026-10-21T09:56:59.452Z" },
-    { url = "https://files.pythonhosted.org/packages/9b/95/edabb0192be41cbf7d1afadfeec1eec21a81ac105d3501ec116a4a0f4893/litellm-1.105.3-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:50f4ec15a9dd113baeb7770f5b8724b5ecb544b4979c952448ab09f0b5648b1d", size = 38958459, upload-time = "2026-10-21T09:57:02.783Z" },
-    { url = "https://files.pythonhosted.org/packages/ae/11/c19de9115289cde07d2032b92a0a37f787cf70c9a6156a38e41ac1c15438/litellm-1.105.3-cp310-abi3-win_amd64.whl", hash = "sha256:e5e887164ada14698969ca576fc8164e312aec08069935324535f3ed736e17d4", size = 39825659, upload-time = "2026-10-21T09:57:06.088Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/cc/8bacc3fd43d3810fe79325d45bd8d4df912c2948e7f29c8c641bcce2b49f/litellm-1.108.13-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:5db905d5a8bd1ac26ec1f7039f95d301c483bee34a42e525e82fd5f8120e06d3", size = 36611335, upload-time = "2026-11-20T03:59:55.652Z" },
+    { url = "https://files.pythonhosted.org/packages/85/8f/8043a1915ae96b3692a42d978cd03c9129716416857ef427953c4ce74028/litellm-1.108.13-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:0d58d7911343a2f57d9920bcfa57c68ef1e248352f3361aa0ee977ce80bb8d5d", size = 35913333, upload-time = "2026-11-20T03:59:59.428Z" },
+    { url = "https://files.pythonhosted.org/packages/7a/38/8b11d61395e1695203998d7c5a08c1c38c47d9c6a24a0010184e4ac882cc/litellm-1.108.13-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:17421429a4c35c472b192321fd84888c9169cecab85737008e3f268af3df8c78", size = 36430423, upload-time = "2026-11-20T04:00:03.311Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/cb/1bb9917fb70e5fcad52c14cef7e869accdaf7b0cc0a81dca9af665d2ee63/litellm-1.108.13-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:9fd4f132695f5ade56ce2d22d7b9828f87d05c84841a43e3a02ecd93b5f55c39", size = 37148381, upload-time = "2026-11-20T04:00:06.817Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/f4/e88b8bf20a29a531303b37394842d1e1236765ae8ebce3a6bab4dc801ad7/litellm-1.108.13-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:17c2d3511b6709fbf7c0d0910ed921ff4b61c7787efa0bea9a64db84908fbb09", size = 36607995, upload-time = "2026-11-20T04:00:10.42Z" },
+    { url = "https://files.pythonhosted.org/packages/45/c6/76e2f10e95093857e2f69c1c2aee78c96229fe8c77648ebd7c1fca222d2a/litellm-1.108.13-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:99bc38ef6e2d0313210a030f2ca9a9455f84747ad32cc158cef2c99d7ef80cc6", size = 37265472, upload-time = "2026-11-20T04:00:14.132Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/27/ab384f72f679fdca4b493438a5d6e1d42b21d5058befbbd9adf08a7bef20/litellm-1.108.13-cp310-abi3-win_amd64.whl", hash = "sha256:98a7b0f739890343387c0451c9d84c1756891876bb2900b2396839a916861a6b", size = 38048733, upload-time = "2026-11-20T04:00:17.894Z" },
 ]
 
 [[package]]
@@ -2430,7 +2429,7 @@ wheels = [
 
 [[package]]
 name = "rasa-pro"
-version = "3.22.0rc1"
+version = "3.22.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "a2a-sdk" },
@@ -2458,6 +2457,7 @@ dependencies = [
     { name = "duoname" },
     { name = "faiss-cpu" },
     { name = "fastapi" },
+    { name = "filelock" },
     { name = "google-auth" },
     { name = "google-cloud-storage" },
     { name = "griffe" },
@@ -2534,16 +2534,17 @@ dependencies = [
     { name = "werkzeug" },
     { name = "wheel" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/85/52/fe385037504012322afd556a93ebd30ffc3db53850c6e01a28366fc8fe34/rasa_pro-3.22.0rc1.tar.gz", hash = "sha256:6acc41c09ec00e413b247660e2ec788e7de83c76405a9ffa0656c092642658e4", size = 12779589, upload-time = "2026-11-17T17:10:17.321Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ba/b7/0eac8c852174595ab8705b8cd48b918e9664f1d36d8afc047182acb10bb7/rasa_pro-3.22.3.tar.gz", hash = "sha256:0d6c92a50c1178c44a485c252bd9059d8b474d2b44717f3b37da7d3e24fdf6a9", size = 12784002, upload-time = "2026-12-01T16:35:10.593Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/15/31/87bb1773197817e5f1095fc1408d7818169b136608b2db2f4a2b7b2e58b6/rasa_pro-3.22.0rc1-py3-none-any.whl", hash = "sha256:b05acc14b16a038f76fde95e06a22704be750aa10cbf2998a70fa5927db3dbcf", size = 23897135, upload-time = "2026-11-17T17:10:12.442Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/e6/8b4def9f3b4865a837b7799da84c5def5cddfd74ea41392501988c41fd78/rasa_pro-3.22.3-py3-none-any.whl", hash = "sha256:50d3ccb55adac3887096a4b8f869f1775e6c65fe9da0be6285b76ffc7973b38d", size = 25722736, upload-time = "2026-12-01T16:35:06.475Z" },
 ]
 
 [[package]]
 name = "rasa-sdk"
-version = "3.22.0rc1"
+version = "3.22.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "certifi" },
     { name = "coloredlogs" },
     { name = "grpcio" },
     { name = "grpcio-health-checking" },
@@ -2559,9 +2560,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/46/50/ee6d4fe2c15fd320b643fa0b23ed399226abc41b45cc5715c25e25b3e4cc/rasa_sdk-3.22.0rc1.tar.gz", hash = "sha256:abc23c93210f20080810d5d37bc56ee272a919f01d3595b6a09c7880aca0acbc", size = 65104, upload-time = "2026-11-17T13:30:00.972Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7f/e0/ae1c91df55e189fb9a2400cd378bcaa1285c40bb7758487d3314ed6a8ebf/rasa_sdk-3.22.1.tar.gz", hash = "sha256:8aa1cf8b5244c502836be39258af895907c186de1ac503a6b7d04a5f078798ba", size = 65246, upload-time = "2026-11-25T11:26:56.666Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7a/b3/3f7619223ae768ba212ecb0935ece19b74255a67824109f308bf217f6099/rasa_sdk-3.22.0rc1-py3-none-any.whl", hash = "sha256:4a40a03b5e229fe61860a42b80ed93a0c339083396697df65e7f895c59d38ea7", size = 74658, upload-time = "2026-11-17T13:29:59.546Z" },
+    { url = "https://files.pythonhosted.org/packages/51/86/1ea7c8976004940e771f3d0119ca70dee4bc5ad8fe76f3f2045ab4ef0142/rasa_sdk-3.22.1-py3-none-any.whl", hash = "sha256:00fb23edbea809023f633a0646c41358fa90957e318e769171c312c559182b08", size = 74701, upload-time = "2026-11-25T11:26:55.533Z" },
 ]
 
 [[package]]
@@ -2893,7 +2894,7 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.27,<1" },
     { name = "mcp", specifier = ">=1.28.1,<2" },
     { name = "python-dotenv", specifier = ">=1,<2" },
-    { name = "rasa-pro", specifier = "==3.22.0rc1" },
+    { name = "rasa-pro", specifier = "==3.22.3" },
     { name = "uvicorn", specifier = ">=0.30,<1" },
     { name = "xmlschema", specifier = ">=3.4,<5" },
     { name = "xsdata", specifier = "==26.10" },

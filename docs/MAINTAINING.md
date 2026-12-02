@@ -79,7 +79,7 @@ Every resource directory opens its `README.md` with a block like this:
 Author:        Rod Rivera
 Assessed on:   2026-08-13
 Assessed by:   Rod Rivera
-Verified with: rasa-pro 3.21.0.dev5, Python 3.11+, uv
+Verified with: rasa-pro 3.22.3, Python 3.11+, uv
 Audience:      Practitioners building voice agents with Rasa Skills
 Time:          75–90 minutes
 ```
@@ -148,8 +148,8 @@ make check-all     # sync + assert version + validate_project
 make test-all      # also rasa train when RASA_LICENSE is available
 ```
 
-Override the target with `make migrate VERSION=3.21.0.dev5`, preview it first with
-`make migrate-dry VERSION=3.21.0.dev5`, or jump to the newest stable release with
+Override the target with `make migrate VERSION=3.22.3`, preview it first with
+`make migrate-dry VERSION=3.22.3`, or jump to the newest stable release with
 `make latest`. Full maintainer and local-user notes:
 [`docs/MIGRATING.md`](MIGRATING.md).
 

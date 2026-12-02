@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "aiohttp>=3.9",
-    "websockets>=15",
+    "websockets==13.1",
     "pydantic>=2.10,<3",
     "structlog>=24",
     "audioop-lts>=0.2.1; python_version >= '3.13'",
@@ -44,11 +44,10 @@ local-asr = [
 [dependency-groups]
 # The runnable Rasa example keeps its existing default installation.
 # Installing this library as a dependency does not install this group.
-rasa = ["rasa-pro==3.21.0.dev5"]
+rasa = ["rasa-pro==3.22.3"]
 
 [tool.uv]
 default-groups = ["rasa"]
-prerelease = "allow"
 
 [build-system]
 requires = ["hatchling"]

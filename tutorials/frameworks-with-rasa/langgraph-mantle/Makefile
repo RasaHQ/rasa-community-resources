@@ -1,6 +1,6 @@
 .PHONY: install validate train run test
 install:
-	uv sync --prerelease=allow --locked --python 3.12
+	uv sync --locked --python 3.12
 validate:
 	uv run --locked python -c "from pathlib import Path; from rasa.mantle.validation import validate_project; validate_project(Path('.'))"
 train:

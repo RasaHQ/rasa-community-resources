@@ -4,7 +4,7 @@ This directory is a **Rasa Mantle** agent built for one casebook case,
 `healthcare-intake`. Cedar Clinic is a fictional clinic, and the two payers
 are invented.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gemini-3.1-pro-preview` through the
+Pin: `rasa-pro==3.22.3`. LLM: `gemini-3.1-pro-preview` through the
 `gemini` provider (LiteLLM), no reasoning setting. Channels: `rest`,
 `socketio`, `inspector`. Scope: administrative intake only, no clinical
 advice.
