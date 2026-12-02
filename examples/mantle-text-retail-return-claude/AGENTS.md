@@ -3,7 +3,7 @@
 This directory is a **Rasa Mantle** agent built for one casebook case,
 `retail-return`. Willow Shop is a fictional retailer.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `claude-sonnet-5-5` through the
+Pin: `rasa-pro==3.22.3`. LLM: `claude-sonnet-5-5` through the
 `anthropic` provider, no reasoning or caching setting. Channels: `rest`,
 `socketio`, `inspector`.
 

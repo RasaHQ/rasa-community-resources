@@ -4,7 +4,7 @@ This directory is a **Rasa Mantle** agent built for one casebook case,
 `telco-retention`. Juniper Mobile is a fictional mobile and broadband
 provider.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gpt-5.5-2026-04-23` through the `openai`
+Pin: `rasa-pro==3.22.3`. LLM: `gpt-5.5-2026-04-23` through the `openai`
 provider, `reasoning_effort: low`. Channels: `rest`, `socketio`, `inspector`.
 The case's target channel is Telegram; `integrations.yml` shows the
 `telegram` block to add once a bot token exists.

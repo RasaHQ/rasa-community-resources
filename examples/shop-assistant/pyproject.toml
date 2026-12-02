@@ -3,9 +3,9 @@ name = "shop-native-assistant"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "rasa-pro==3.21.0.dev5",
-    "mcp>=1.28.1,<1.31.0",
-    "pydantic==2.13.5",
+    "rasa-pro==3.22.3",
+    "mcp==1.30.0",
+    "pydantic==2.14.0",
     "zeocore==0.53.5",
     "zeo-integrations @ git+https://github.com/zeroemployeeorg/zeointegrations.git@3a5c24db7111935b44e6fe6752ef57e1404debbc",
 ]
@@ -13,10 +13,9 @@ dependencies = [
 [dependency-groups]
 # Catalog discovery runs every test module in this locked native environment.
 # The sign-in controls exercise the same SDK installed by the consent project.
-dev = ["google-auth-oauthlib>=1.2,<2"]
+dev = ["google-auth-oauthlib==1.5.0"]
 
 [tool.uv]
-prerelease = "allow"
 package = false
 
 [tool.rasa-catalog]

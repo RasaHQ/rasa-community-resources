@@ -5,7 +5,7 @@ import sqlite3
 import stat
 
 
-def open_state(path: Path):
+def prepare_state_file(path: Path) -> Path:
     path = path.absolute()
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     directory = path.parent.stat(follow_symlinks=False)
@@ -22,6 +22,11 @@ def open_state(path: Path):
     if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_uid != os.getuid()
             or stat.S_IMODE(info.st_mode) != 0o600):
         raise PermissionError("Use a private regular state file")
+    return path
+
+
+def open_state(path: Path):
+    path = prepare_state_file(path)
     database = sqlite3.connect(path, isolation_level=None, check_same_thread=False, timeout=2)
     database.execute("PRAGMA synchronous=FULL")
     return database

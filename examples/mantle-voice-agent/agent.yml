@@ -33,12 +33,13 @@ rules:
 # `requires:` instead, which kept it out of routing until authentication; the
 # engine no longer accepts that key.
 orchestrator:
+  model_group: orchestrator
   preconditions:
     authenticated:
       satisfied_when: session.project.authenticated
       resolve_with: authenticate
 
-references:
+knowledge_answering:
   instructions: |
     Answer from retrieved FAQ snippets only. Keep answers short for voice.
     If snippets do not contain the answer, say you do not have that information

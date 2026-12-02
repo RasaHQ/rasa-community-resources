@@ -40,7 +40,7 @@ Run these commands from `patterns/mcp-confirmation-gate` in the repository.
 Use Python 3.12 and uv. Keep one environment for both variants:
 
 ```bash
-uv sync --prerelease=allow --locked
+uv sync --locked
 RASA_TELEMETRY_ENABLED=false PYTHON_DOTENV_DISABLED=true \
   OPENAI_API_KEY=placeholder-not-a-real-key \
   uv run --locked python -m unittest discover -s tests -v

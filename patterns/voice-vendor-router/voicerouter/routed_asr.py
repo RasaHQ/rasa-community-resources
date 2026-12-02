@@ -117,6 +117,10 @@ class RoutedASR:
     def name(cls) -> str:
         return "voicerouter"
 
+    def vendor_metadata(self) -> dict[str, Any]:
+        metadata = getattr(self._active.engine, "vendor_metadata", None)
+        return metadata() if metadata is not None else {}
+
     @property
     def current_language_config(self) -> Any:
         return self._active.engine.current_language_config

@@ -20,8 +20,9 @@ rules:
   - "When the shopper names a different device, record it again; earlier results no longer apply."
   - "Never say a product is in stock unless a recommend_product result in this conversation shows current stock."
 
-prompts:
+tool_timeout: 10
+
+orchestrator:
+  model_group: orchestrator
   text_rules: |
     Plain sentences. At most one short list. No markdown headings.
-
-tool_timeout: 10

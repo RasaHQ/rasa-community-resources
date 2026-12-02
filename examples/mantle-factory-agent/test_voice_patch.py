@@ -4,6 +4,7 @@ import json
 import os
 import sys
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 from pathlib import Path
 
@@ -11,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import voice_patch  # noqa: E402
 from websockets.protocol import State  # noqa: E402
 
-from rasa.core.channels.voice_stream.asr.asr_event import NewTranscript, UserIsSpeaking  # noqa: E402
-from rasa.core.channels.voice_stream.asr.deepgram.engine import DeepgramASR  # noqa: E402
+from rasa.api.voice.asr.v1.events import NewTranscript, UserIsSpeaking  # noqa: E402
+from rasa.api.voice.asr.v1.deepgram import DeepgramFluxASR  # noqa: E402
 from rasa.core.channels.voice_stream.audio_bytes import L16_48KHZ, RasaAudioBytes  # noqa: E402
 
 voice_patch.install()
@@ -24,7 +25,7 @@ def turn(event, text=""):
 
 def engine():
     with patch.dict(os.environ, {"DEEPGRAM_API_KEY": "offline-test-placeholder"}):
-        return DeepgramASR.from_config_dict(
+        return DeepgramFluxASR.from_config_dict(
             {"language_map": {"en": {"model": "flux-general-en"}}}, L16_48KHZ, "en"
         )
 
@@ -32,6 +33,7 @@ def engine():
 class FakeSocket:
     def __init__(self, frames=(), state=State.OPEN, close_at_end=True):
         self.frames, self.state, self.sent, self.close_at_end = list(frames), state, [], close_at_end
+        self.protocol = SimpleNamespace(close_rcvd=None)
 
     def __aiter__(self):
         return self._gen()
@@ -68,36 +70,12 @@ class VoicePatchTests(unittest.TestCase):
         event = asr.engine_event_to_asr_event(turn("EndOfTurn", "yes that one"))
         self.assertEqual(event, NewTranscript(text="yes that one"))
 
-    def test_end_of_turn_with_updates_still_uses_the_accumulated_text(self):
+    def test_end_of_turn_with_updates_uses_final_text(self):
         asr = engine()
         asr.engine_event_to_asr_event(turn("StartOfTurn"))
         self.assertIsInstance(asr.engine_event_to_asr_event(turn("Update", "which flights")), UserIsSpeaking)
         event = asr.engine_event_to_asr_event(turn("EndOfTurn", "which flights are in the air"))
-        self.assertEqual(event, NewTranscript(text="which flights"))
-
-    def test_empty_end_of_turn_is_still_nothing(self):
-        asr = engine()
-        self.assertIsNone(asr.engine_event_to_asr_event(turn("EndOfTurn", "")))
-
-    def test_three_turns_across_a_remote_close_all_arrive(self):
-        asr = engine()
-        sockets = [
-            FakeSocket([turn("StartOfTurn"), turn("Update", "which flights"), turn("EndOfTurn", "which flights")]),
-            FakeSocket([turn("StartOfTurn"), turn("EndOfTurn", "yes that one")]),  # no Update, new socket
-            FakeSocket([turn("StartOfTurn"), turn("Update", "the first one"), turn("EndOfTurn", "the first one")]),
-        ]
-        asr.asr_socket = sockets[0]
-        opened = []
-
-        async def reopen():
-            opened.append(1)
-            return sockets[len(opened)] if len(opened) < len(sockets) else FakeSocket([])
-
-        asr.open_websocket_connection = reopen
-        events = asyncio.run(collect(asr))
-        texts = [e.text for e in events if isinstance(e, NewTranscript)]
-        self.assertEqual(texts, ["which flights", "yes that one", "the first one"])
-        self.assertGreaterEqual(len(opened), 2)  # the hang-ups between turns, then bounded retries
+        self.assertEqual(event, NewTranscript(text="which flights are in the air"))
 
     def test_a_deliberate_close_does_not_reconnect(self):
         asr = engine()
@@ -127,19 +105,6 @@ class VoicePatchTests(unittest.TestCase):
 
         asr.open_websocket_connection = boom
         self.assertEqual(asyncio.run(collect(asr)), [NewTranscript(text="ok")])
-
-    def test_reconnects_are_bounded(self):
-        asr = engine()
-        asr.asr_socket = FakeSocket([])
-        count = []
-
-        async def reopen():
-            count.append(1)
-            return FakeSocket([])
-
-        asr.open_websocket_connection = reopen
-        asyncio.run(collect(asr))
-        self.assertEqual(len(count), voice_patch.MAX_RECONNECTS)
 
     def test_flux_gets_silence_after_an_idle_gap_and_not_before(self):
         asr = engine()

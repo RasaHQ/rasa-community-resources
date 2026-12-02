@@ -41,7 +41,7 @@ class InstructionParityTests(unittest.TestCase):
         agent = yaml.safe_load((PROJECT / "agent.yml").read_text())
         self.assertEqual(_squash(agent["agent"]["persona"]), _squash(instructions.PERSONA))
         self.assertEqual(agent["rules"], instructions.RULES)
-        self.assertEqual(_squash(agent["prompts"]["voice_rules"]), _squash(instructions.VOICE_RULES))
+        self.assertEqual(_squash(agent["orchestrator"]["voice_rules"]), _squash(instructions.VOICE_RULES))
 
     def test_greeting_confirmation_and_denial_are_the_shared_words(self):
         project = yaml.safe_load((PROJECT / "responses.yml").read_text())["responses"]

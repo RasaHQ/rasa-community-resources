@@ -119,9 +119,9 @@ class NativeTransportTests(unittest.IsolatedAsyncioTestCase):
         # A drained audio queue does not imply that SDK response processing ended.
         # Exercise its actual handler with no NLI model, without speech/network calls.
         from rasa.core.config.channel_loading import resolve_channels_config
-        from rasa.core.channels.voice_stream.call_state import CallState, InterruptionConfig, _call_state
+        from rasa.core.channels.voice_stream.call_state import CallState, _call_state
         from rasa.core.voice.event_composition.handlers.barge_in.barge_in_handler import BargeInHandler
-        from rasa.core.voice.event_composition.handlers.barge_in import backchannel
+        from rasa.core.voice.interruptions import InterruptionConfig
         from rasa.core.voice.event_composition.events.input_events import FinalTranscriptInputEvent
         from rasa.core.voice.event_composition.events import BargeInInteractionEvent
         from launcher import prepare_runtime
@@ -130,15 +130,13 @@ class NativeTransportTests(unittest.IsolatedAsyncioTestCase):
             inspector=resolve_channels_config(project_root=run).channels['inspector']
             for text in ('yes','no','cancel'):
                 with self.subTest(text=text):
-                    state=CallState(is_rasa_processing=True,is_bot_audio_active=False,
-                        interruption_config=InterruptionConfig(**inspector.get('interruptions',{'enabled':True})))
+                    state=CallState(is_rasa_processing=True,is_bot_audio_active=False)
+                    interruptions = InterruptionConfig(**inspector["interruptions"], backchannel_classifier=False)
                     token=_call_state.set(state)
                     try:
                         queue=SimpleNamespace(conversation_id='fictional-short-input',put=unittest.mock.AsyncMock())
-                        with patch.object(backchannel,'loaded_model',return_value=None):
-                            handler=BargeInHandler(queue,bot_text_provider=lambda:None)
-                            await handler.handle(FinalTranscriptInputEvent(text=text))
-                        self.assertTrue(state.barge_in_accepted)
+                        handler=BargeInHandler(queue,bot_text_provider=lambda:None, interruption_config=interruptions)
+                        await handler.handle(FinalTranscriptInputEvent(text=text))
                         self.assertIsInstance(queue.put.call_args.args[0],BargeInInteractionEvent)
                     finally:
                         _call_state.reset(token)

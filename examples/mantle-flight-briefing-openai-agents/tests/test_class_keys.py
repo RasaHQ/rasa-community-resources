@@ -196,13 +196,18 @@ class ClassKeys(unittest.TestCase):
     def test_installed_engine_resolves_both_provider_groups_without_key_files(self):
         from rasa.core.agent import Agent
         from rasa.mantle.model_archive.bootstrap import resolve_integration_llm_config
+        from rasa.mantle.config.agent_spec import agent_spec_from_config
+        from rasa.shared.utils.yaml import read_config_file
+
+        source = read_config_file(ROOT / 'project/agent.yml')
         text = (ROOT / 'project/integrations.yml').read_text()
         for provider, name in class_doctor.KEYS.items():
             with self.subTest(provider=provider), tempfile.TemporaryDirectory() as tmp:
                 p = Path(tmp)
-                (p / 'integrations.yml').write_text(text.replace('model_group: openai', 'model_group: ' + provider))
+                (p / 'integrations.yml').write_text(text)
+                spec = agent_spec_from_config({**source, 'orchestrator': {'model_group': provider}})
                 with patch.dict(os.environ, {name: fake_key(provider)}, clear=True):
-                    config = resolve_integration_llm_config(p)
+                    config = resolve_integration_llm_config(spec, p)
                 self.assertEqual(config['models'][0]['provider'], provider)
                 self.assertNotIn(fake_key(provider), (p / 'integrations.yml').read_text())
 
@@ -256,7 +261,7 @@ class ClassKeys(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)
             (p / '.env').write_text('OPENAI_API_KEY=' + key + '\n')
-            script = "import os; os.environ['LITELLM_MODE']='PRODUCTION'; import litellm; from rasa.core.agent import Agent; assert 'OPENAI_API_KEY' not in os.environ; print('DOTENV_NOT_IMPORTED')"
+            script = "import os; os.environ['LITELLM_MODE']='PRODUCTION'; os.environ['PYTHON_DOTENV_DISABLED']='1'; import litellm; from rasa.core.agent import Agent; assert 'OPENAI_API_KEY' not in os.environ; print('DOTENV_NOT_IMPORTED')"
             env = {k: v for k, v in os.environ.items() if k not in class_doctor.KEYS.values()}
             result = subprocess.run([sys.executable, '-c', script], cwd=p, env=env,
                                     capture_output=True, text=True, timeout=60)

@@ -8,7 +8,7 @@ WebSocket channel. Rasa supplies the channel through its runtime. The other
 tutorial implementations supply compatible server endpoints so the same page
 and runner can connect to each implementation.
 
-This describes rasa-pro 3.21.0.dev5
+This describes rasa-pro 3.22.3
 (`rasa/core/channels/voice_stream/browser_audio.py` and `voice_channel.py`
 in the pinned runtime) and the corresponding tutorial adapter contract.
 

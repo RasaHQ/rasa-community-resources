@@ -15,7 +15,7 @@ from .assistant import Assistant
 from .conversation import Conversation
 from .mcp_client import ShopClient
 from .settings import Settings
-from .state import open_state
+from .state import prepare_state_file
 from .startup import failure_hint
 from .telegram_poll import POLL_TYPES, poll_updates
 
@@ -68,9 +68,8 @@ async def run():
     if not server_python.is_file():
         raise ValueError("Install the locked server environment first")
     # Create and validate private state before acquiring the process lock.
-    check = open_state(settings.state_directory / "run.sqlite3")
-    check.close()
-    lock = os.open(settings.state_directory / "run.sqlite3", os.O_RDWR | os.O_NOFOLLOW)
+    state = prepare_state_file(settings.state_directory / "run.sqlite3")
+    lock = os.open(state, os.O_RDWR | os.O_NOFOLLOW)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         stop = asyncio.Event()

@@ -16,7 +16,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 from .activity import clear_activity
-from .state import open_state
+from .state import prepare_state_file
 
 HELP = {
     'RASA_PRO_LICENSE': 'Get a free Developer Edition license at https://rasa.com/developer-edition and save the full license.',
@@ -64,9 +64,7 @@ def doctor(environ=None, output=None):
 @contextmanager
 def discovery_lock(directory):
     """Hold the same private SQLite lock as the launcher, even on first use."""
-    path = Path(directory) / 'run.sqlite3'
-    check = open_state(path)
-    check.close()
+    path = prepare_state_file(Path(directory) / 'run.sqlite3')
     descriptor = os.open(path, os.O_RDWR | os.O_NOFOLLOW)
     try:
         fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)

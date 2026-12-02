@@ -79,12 +79,13 @@ class TestScanner(unittest.TestCase):
 class TestInstalledRasa(unittest.TestCase):
     """What the pinned wheel actually uses, including the uses that broke calls."""
 
-    def test_the_uses_that_broke_routed_calls_are_found(self):
+    def test_runtime_speech_surface_combines_tracing_and_the_lifecycle_floor(self):
         asr = contract.required_surface("asr")
         tts = contract.required_surface("tts")
         self.assertIn(contract.ASYNC_CONTEXT_MANAGER, asr.protocols)
         self.assertIn(contract.ASYNC_CONTEXT_MANAGER, tts.protocols)
         self.assertIn("config", asr.reads)
+        self.assertIn("vendor_metadata", asr.calls)
         self.assertIn("streaming_input", tts.reads)
         self.assertLessEqual({"stream_state", "stop_streaming_output_audio_chunks"}, tts.writes)
         self.assertIn("current_language_config", tts.reads)

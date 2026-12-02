@@ -1,6 +1,6 @@
 .PHONY: install test snapshot check review
 install:
-	uv sync --prerelease=allow --locked
+	uv sync --locked
 
 test:
 	uv run --locked python -m unittest discover -s tests -v

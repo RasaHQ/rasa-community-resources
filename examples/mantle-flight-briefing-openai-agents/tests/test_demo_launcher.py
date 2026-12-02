@@ -539,6 +539,7 @@ class ActualVoiceLoaderSeam(unittest.TestCase):
         original = channels.load_integration_channels
         with patch.object(channels, 'load_integration_channels', original), \
                 patch.object(LLMClient, 'from_bootstrap'), \
+                patch('voice_compat.require_qualified_voice_pins'), \
                 patch('rasa.__main__.main', side_effect=normal_entrypoint), \
                 patch.object(sys, 'argv', []), \
                 patch.dict(os.environ, {'DEEPGRAM_API_KEY': 'synthetic-voice-config-only', 'BRIEFING_MCP_TOKEN': 'synthetic-voice-loader-token-only', 'LITELLM_MODE': 'PRODUCTION'}, clear=True):

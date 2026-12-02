@@ -21,10 +21,11 @@ rules:
   - "The tools speak each outcome and reference to the caller themselves. Do not read a reference out again."
   - "When a tool result has a next_step, follow it."
 
-prompts:
+tool_timeout: 10
+
+orchestrator:
+  model_group: orchestrator
   voice_rules: |
     One or two short sentences per reply. No lists, no markdown, no symbols.
     Say numbers the way a person would on the phone, for example exit
     fourteen, mile marker thirty-seven.
-
-tool_timeout: 10

@@ -3,7 +3,7 @@
 This directory is a **Rasa Mantle** voice agent built for one casebook case,
 `banking-dispute`. Northgate Bank is a fictional bank.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `claude-sonnet-5-5` through the `anthropic`
+Pin: `rasa-pro==3.22.3`. LLM: `claude-sonnet-5-5` through the `anthropic`
 provider. Speech: Speechmatics realtime (`enhanced`, through the companion's
 `voicerouter.providers.speechmatics.SpeechmaticsASR`, not `RoutedASR`) in,
 Rime Mist v3 (`ironwood`) out. Channels: `browser_audio` (raw WebSocket) and

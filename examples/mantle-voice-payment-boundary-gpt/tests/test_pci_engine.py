@@ -20,8 +20,8 @@ sys.path.insert(0, str(PROJECT))
 try:
     os.environ.setdefault("DEEPGRAM_API_KEY", "offline-test")
     from engines import deepgram_pci
-    from rasa.core.channels.voice_stream.asr.asr_event import NewTranscript, UserIsSpeaking
-    from rasa.core.channels.voice_stream.asr.deepgram import DeepgramASR
+    from rasa.api.voice.asr.v1.events import NewTranscript, UserIsSpeaking
+    from rasa.api.voice.asr.v1.deepgram import DeepgramFluxASR
     from rasa.core.channels.voice_stream.audio_bytes import L16_16KHZ
 except ImportError:  # plain python3 without the project's venv
     deepgram_pci = None
@@ -50,8 +50,8 @@ class RedactingEngineTests(unittest.TestCase):
 
     def test_is_the_built_in_flux_engine(self):
         engine = self.engine()
-        self.assertIsInstance(engine, DeepgramASR)
-        self.assertEqual(engine.name(), "deepgram")
+        self.assertIsInstance(engine, DeepgramFluxASR)
+        self.assertEqual(engine.name(), "deepgram_flux")
         self.assertEqual(engine.config.version, "v2")
 
     def test_creating_it_marks_the_recorder_excluded(self):

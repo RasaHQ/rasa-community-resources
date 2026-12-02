@@ -20,15 +20,16 @@ rules:
   - "When a tool result has a next_step, follow it."
   - "Never say whether an order number belongs to someone else."
 
-prompts:
-  voice_rules: |
-    One or two short sentences per reply. No lists, no markdown, no symbols.
-    Say order numbers letter by letter and digit by digit, for example W S,
-    one zero five one seven. Say amounts in dollars and cents.
-
 # The payment tools send the caller their receipt through ToolContext.send.
 # On a voice call that send waits until the receipt has been spoken, and
 # Mantle counts the wait against tool_timeout: at the default 10 s a spoken
 # receipt of about 300 characters timed the tool out after it had acted (the
 # Northgate collections build). 30 s leaves room.
 tool_timeout: 30
+
+orchestrator:
+  model_group: orchestrator
+  voice_rules: |
+    One or two short sentences per reply. No lists, no markdown, no symbols.
+    Say order numbers letter by letter and digit by digit, for example W S,
+    one zero five one seven. Say amounts in dollars and cents.

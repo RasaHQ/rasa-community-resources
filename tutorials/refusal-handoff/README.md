@@ -11,7 +11,7 @@
 **Author:** Rod Rivera
 **Assessed on:** 2026-10-15; recorded conversations from 2026-10-13
 **Assessed by:** Native compiler, activation-classifier, tool-invoker and saved-trace controls
-**Verified with:** rasa-pro 3.21.0.dev5, Python 3.12; current checks are offline
+**Verified with:** rasa-pro 3.22.3, Python 3.12; current checks are offline
 **Audience:** Engineers writing and testing an agent's refusal branch
 **Time:** About 20 minutes for the offline exercise; allow extra time for model trials
 **Industry:** General
@@ -38,7 +38,7 @@ you want to run the native compiler and tool-invoker checks.
 You need Python 3.12, uv and make. From this directory:
 
 ```bash
-uv sync --prerelease=allow --locked --python 3.12
+uv sync --locked --python 3.12
 make native-test
 ```
 

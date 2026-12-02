@@ -3,7 +3,7 @@
 This directory is a **Rasa Mantle** agent built for one casebook case,
 `insurance-policy-status`. HarborCover is a fictional insurer.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gemini-3.1-pro-preview` through the
+Pin: `rasa-pro==3.22.3`. LLM: `gemini-3.1-pro-preview` through the
 `gemini` provider (LiteLLM). Channels: `rest`, `socketio`, `inspector`.
 
 ## Layout

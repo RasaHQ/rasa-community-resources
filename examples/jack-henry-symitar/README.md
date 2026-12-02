@@ -30,7 +30,7 @@ You can follow the walkthrough without knowing banking APIs or the tools used he
 Author:        Rasa Community contributors
 Assessed on:   2026-11-12
 Assessed by:   Contract, state and transport checks; native voice qualification recorded separately
-Verified with: rasa-pro 3.21.0.dev5, Python 3.12
+Verified with: rasa-pro 3.22.3, Python 3.12
 Record status: Development branch; see the PR for current native qualification
 Industry:      Banking
 You learn:     How to connect a voice assistant to banking tools and never resend a transfer whose outcome is unclear.
@@ -248,7 +248,7 @@ The transfer reply controls have source tests. A fresh end-to-end run of this re
 |---|---|
 | Author | Rasa Community contributors |
 | Assessment date | November 12, 2026 |
-| Environment | `rasa-pro 3.21.0.dev5`, Python 3.12; development build |
+| Environment | `rasa-pro 3.22.3`, Python 3.12; development build |
 | Source, mock, and snapshot controls | Tested; real SDK snapshot loads all eight bindings (the seven tools plus the Rasa-side verify trigger) without the live source directory |
 | Typed native conversation | Recorded fixture checks; separate from cold trained-archive qualification |
 | Cold trained archive | Qualification still outstanding |

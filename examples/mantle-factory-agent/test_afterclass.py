@@ -27,7 +27,10 @@ class CopyAndLoggingTests(unittest.TestCase):
                     self.assertTrue((work/'keep.txt').is_file())
                     self.assertEqual(list(work.rglob('.env*')),[])
                     return 2,'',''
-                with patch.object(factory_gate,'_pack',return_value=pack),patch.object(factory_gate,'_run',side_effect=command):
+                with patch.object(factory_gate, '_pack', return_value=pack), \
+                     patch.object(factory_gate, '_isolation') as isolation, \
+                     patch.object(factory_gate, '_run', side_effect=command):
+                    isolation.return_value.first_blocking.return_value = object()
                     factory_gate.run_factory('good',mode=mode,evidence_root=root/'evidence',env_file=keyfile)
                 self.assertEqual(len(copied),1)
     def test_log_write_or_flush_failure_does_not_stop_draining(self):
@@ -39,8 +42,12 @@ class CopyAndLoggingTests(unittest.TestCase):
                 self.assertEqual(child.stdout.read(),b'')
                 self.assertEqual(log.write.call_count,1)
 
+from project import gate_response
+
 spec=importlib.util.spec_from_file_location('factory_authoritative_hooks',Path(__file__).parent/'project/hooks.py')
-hooks=importlib.util.module_from_spec(spec);spec.loader.exec_module(hooks)
+hooks=importlib.util.module_from_spec(spec)
+with patch.dict("sys.modules", {"gate_response": gate_response}):
+    spec.loader.exec_module(hooks)
 from rasa.mantle.hooks import IncomingMessagePayload, ModelResponsePayload, ToolResultPayload
 
 class AuthoritativeReplyTests(unittest.IsolatedAsyncioTestCase):

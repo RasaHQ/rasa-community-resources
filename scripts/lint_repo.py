@@ -68,6 +68,27 @@ ENGINE_NAME = REQUIRED_ENGINE_MODULE.rstrip("/").replace("/", ".")
 # prerelease pin in a lock is normal rather than a leftover.
 PRERELEASE_DEP_ALLOWLIST = {"opentelemetry-semantic-conventions"}
 
+# Rasa SDK 3.22.1 requires the OpenTelemetry 1.45 exporter line.
+# Its stable exporters pin these companion releases. Strands also uses
+# the matching OpenTelemetry instrumentation release.
+OPENTELEMETRY_COMPANIONS = {
+    (name, version)
+    for name in (
+        "opentelemetry-exporter-http-transport",
+        "opentelemetry-exporter-otlp-common",
+        "opentelemetry-instrumentation",
+        "opentelemetry-instrumentation-threading",
+    )
+    for version in ("0.66b1", "0.66b3")
+}
+
+# These isolated workers explicitly require the bundled native Agents wheel.
+# They do not install the catalog Rasa Pro runtime.
+NATIVE_AGENT_WORKERS = {
+    "examples/mantle-flight-briefing-openai-agents/live-worker/uv.lock",
+    "workshops/software-factories-masterclass/book/ready/ch00/demo/live-worker/uv.lock",
+}
+
 SEVERITY_ERROR = "error"
 SEVERITY_WARNING = "warning"
 
@@ -286,6 +307,10 @@ def check_lock_prereleases(expected: str) -> list[Finding]:
         for match in package_re.finditer(_read(lock)):
             name, version = match.group("name"), match.group("version")
             if name in PRERELEASE_DEP_ALLOWLIST or name == "rasa-pro":
+                continue
+            if (name, version) in OPENTELEMETRY_COMPANIONS:
+                continue
+            if (name, version) == ("zeocore", "0.27.3.dev20") and _rel(lock) in NATIVE_AGENT_WORKERS:
                 continue
             if is_prerelease(version):
                 findings.append(
@@ -691,7 +716,9 @@ TOP_LEVEL_AGENT_KEYS = (
     "rules",
     "prompts",
     "conversation",
-    "references",
+    "knowledge_answering",
+    "skill_retrieval",
+    "fillers",
     "before_end",
     # Added in 3.20.0.dev6. Caught by the agent_spec contract test rather than
     # by anyone reading release notes, which is what that test is for.

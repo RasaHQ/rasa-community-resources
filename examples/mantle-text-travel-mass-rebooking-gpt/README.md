@@ -12,7 +12,7 @@
 Author:        Rasa Community
 Assessed on:   2026-09-30
 Assessed by:   Claude Code (casebook case builds; live runs recorded in case-build/results/)
-Verified with: rasa-pro 3.21.0.dev5, Python 3.12, uv
+Verified with: rasa-pro 3.22.3, Python 3.12, uv
 Audience:      Engineers putting an LLM agent in front of scarce inventory during a disruption
 Time:          15 minutes to run the agent; about 8 minutes and 2.10 USD for the live conversation suite
 Industry:      Travel

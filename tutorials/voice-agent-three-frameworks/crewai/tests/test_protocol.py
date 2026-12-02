@@ -20,10 +20,9 @@ class ProtocolTests(unittest.TestCase):
         cid = "proto-1"
         cedar.CONVERSATIONS[cid] = cedar.Conversation(cid, llm=ScriptedModel(["Hello. How can I help?"]))
 
-        async def no_asr(self):
-            raise RuntimeError("offline")
-
-        with mock.patch.object(server, "TTS", FakeTTS()), mock.patch.object(server.SpeechmaticsASR, "open", no_asr):
+        with mock.patch.object(server, "TTS", FakeTTS()), mock.patch.object(
+            server, "create_asr", side_effect=RuntimeError("offline")
+        ):
             client = TestClient(server.app)
             self.assertEqual(client.get("/health").status_code, 200)
             with client.websocket_connect(server.WS_PATH, headers={"X-Rasa-Sender-Id": cid}) as ws:

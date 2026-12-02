@@ -76,6 +76,10 @@ class MantleHookQualification(unittest.IsolatedAsyncioTestCase):
         from rasa.core.channels.channel import CollectingOutputChannel
         from rasa.shared.core.trackers import DialogueStateTracker
         from rasa.mantle.model_archive.bootstrap import ModelBootstrap
+        from rasa.mantle.config.agent_spec import agent_spec_from_config
+        from rasa.shared.utils.yaml import read_config_file
+
+        agent = agent_spec_from_config(read_config_file(ROOT / 'project/agent.yml'))
         from rasa.mantle.state.tracker_handle import make_tracker_handle
         from rasa.mantle.state.turn import IncomingTurn
         from rasa.mantle.orchestration.turn_context import MessageTurnContext
@@ -83,7 +87,7 @@ class MantleHookQualification(unittest.IsolatedAsyncioTestCase):
         started = await self.jobs.briefing(self.owner, action='start', request='Replay DEMO101')
         await self.jobs._jobs[started['job_id']].task
         value = await self.jobs.briefing(self.owner, action='get', job_id=started['job_id'])
-        bootstrap = ModelBootstrap(llm={}, hooks=self.registry)
+        bootstrap = ModelBootstrap(agent=agent, llm={}, hooks=self.registry)
         tracker = DialogueStateTracker('conversation-a', [])
         handle = make_tracker_handle(tracker, bootstrap)
         output = CollectingOutputChannel()

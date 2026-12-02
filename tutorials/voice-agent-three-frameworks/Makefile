@@ -16,7 +16,7 @@ test-spec: ## The spec's checks, guard invariant, LLM meter and spec file
 	python3 -m unittest discover -s shared/spec/tests -v
 
 test-speech: ## cedar_speech: Speechmatics messages, reply handling, audio (offline)
-	cd shared/speech && uv run --python 3.12 python -m unittest tests.test_offline -v
+	cd shared/speech && uv run --python 3.12 python -m unittest discover -s tests -p test_offline.py -v
 
 test-speech-deepgram: ## cedar_speech_deepgram: query, turn joining, TTS messages, the launcher (offline)
 	cd shared/speech && uv run --python 3.12 python -m unittest discover -s ../speech-deepgram/tests -v

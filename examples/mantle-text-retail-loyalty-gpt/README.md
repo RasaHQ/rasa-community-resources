@@ -12,7 +12,7 @@
 Author:        Rasa Community
 Assessed on:   2026-09-30
 Assessed by:   Claude Code (casebook case builds; live runs recorded in case-build/results/)
-Verified with: rasa-pro 3.21.0.dev5, Python 3.12, uv
+Verified with: rasa-pro 3.22.3, Python 3.12, uv
 Audience:      Engineers putting an LLM agent in front of subscription, membership or loyalty changes
 Time:          15 minutes to run the agent; about 10 minutes and 2 USD for the live conversation suite
 Industry:      Retail
@@ -30,7 +30,7 @@ Shop, a fictional retailer. It runs on OpenAI's `gpt-5.5-2026-04-23` with
 token yet, so it serves web chat over the REST and socket.io channels, and
 every recorded run is web chat over local REST. `integrations.yml` shows the
 `telegram` block to add once a bot exists. Rasa's Telegram channel needs
-aiogram, which `rasa-pro==3.21.0.dev5` installs only with its `channels`
+aiogram, which `rasa-pro==3.22.3` installs only with its `channels`
 extra; this project's lock does not include it.
 
 The case's failure is one sentence: *the agent cancelled a subscription

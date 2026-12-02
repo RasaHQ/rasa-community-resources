@@ -5,8 +5,8 @@ policy. Use only fictional speech and verify the real browser path separately.
 """
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from rasa.core.channels.voice_stream.asr.deepgram.engine import DeepgramASR
-from rasa.core.channels.voice_stream.tts.deepgram import DeepgramTTS
+from rasa.api.voice.asr.v1.deepgram import DeepgramASR
+from rasa.api.voice.tts.v1.deepgram import DeepgramTTS
 
 
 def _approved(url):

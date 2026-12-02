@@ -30,8 +30,8 @@ class VoiceConfig(unittest.TestCase):
 
     @unittest.skipUnless(find_spec('rasa') is not None, 'Mantle project interpreter required')
     def test_actual_engine_accepts_flux_v2_configuration_without_opening_a_connection(self):
-        from rasa.core.channels.voice_stream.asr.deepgram.config import DEEPGRAM_CONFIG_ADAPTER
+        from rasa.api.voice.asr.v1.deepgram import DeepgramFluxASRConfig
         asr = voice_channels({'DEEPGRAM_API_KEY': 'synthetic-only'})['inspector']['asr']
-        parsed = DEEPGRAM_CONFIG_ADAPTER.validate_python({k: v for k, v in asr.items() if k != 'name'})
+        parsed = DeepgramFluxASRConfig.model_validate({k: v for k, v in asr.items() if k != 'name'})
         self.assertEqual(parsed.version, 'v2')
         self.assertEqual(parsed.language_map['en'].model, 'flux-general-en')

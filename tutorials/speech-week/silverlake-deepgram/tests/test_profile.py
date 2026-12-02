@@ -51,7 +51,7 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(data["tts"]["provider"], "deepgram")
         InspectorInputChannel.from_credentials(data)
 
-    def test_native_agent_spec_uses_required_rc1_orchestrator(self):
+    def test_native_agent_spec_uses_stable_orchestrator(self):
         import yaml
         from rasa.mantle.config.agent_spec import agent_spec_from_config
         config = yaml.safe_load((HERE / "agent.yml").read_text())
@@ -62,11 +62,11 @@ class ProfileTests(unittest.TestCase):
     def test_exact_runtime_and_source_lock(self):
         import importlib.metadata
         import tomllib
-        self.assertEqual(importlib.metadata.version("rasa-pro"), "3.22.0rc1")
+        self.assertEqual(importlib.metadata.version("rasa-pro"), "3.22.3")
         locked = tomllib.loads((HERE / "uv.lock").read_text())
         rasa = next(p for p in locked["package"] if p["name"] == "rasa-pro")
-        self.assertEqual(rasa["version"], "3.22.0rc1")
-        self.assertEqual(rasa["wheels"][0]["hash"], "sha256:b05acc14b16a038f76fde95e06a22704be750aa10cbf2998a70fa5927db3dbcf")
+        self.assertEqual(rasa["version"], "3.22.3")
+        self.assertEqual(rasa["wheels"][0]["hash"], "sha256:50d3ccb55adac3887096a4b8f869f1775e6c65fe9da0be6285b76ffc7973b38d")
 
 
 if __name__ == "__main__":

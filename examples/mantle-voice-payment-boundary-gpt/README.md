@@ -12,7 +12,7 @@
 Author:        Rasa Community
 Assessed on:   2026-09-30
 Assessed by:   Claude Code (casebook case builds; live runs recorded in case-build/results/)
-Verified with: rasa-pro 3.21.0.dev5, Python 3.12, uv
+Verified with: rasa-pro 3.22.3, Python 3.12, uv
 Audience:      Engineers putting payments behind a Rasa voice agent
 Time:          15 minutes to run the agent; about 25 minutes and 2.65 USD for the live call suite
 Industry:      Retail
@@ -266,7 +266,7 @@ cache (104,448 of 448,957).
    the transcript kept all of them clean (0 of 16 records, 0 model-request
    messages in the rescan).
 2. **Mantle's `incoming_message` and `outgoing_text` hook points never run on
-   rasa-pro 3.21.0.dev5.** They are declared, exported and validated
+   rasa-pro 3.22.3.** They are declared, exported and validated
    (`rasa.mantle.hooks`: `on_incoming_message`, `modify_incoming_message`,
    `on_outgoing_text`, `modify_outgoing_text`), but no code path dispatches
    them: outside `rasa/mantle/hooks/` nothing references either point. In
@@ -306,7 +306,7 @@ cache (104,448 of 448,957).
 ## The voice stack
 
 - **Speech-to-text:** Deepgram `flux-general-en` through
-  `engines.deepgram_pci.DeepgramRedactingCardDetails` (Rasa's `DeepgramASR`
+  `engines.deepgram_pci.DeepgramRedactingCardDetails` (Rasa's `DeepgramFluxASR`
   with `engine_event_to_asr_event` wrapped), `eot_threshold: 0.7`,
   `eot_timeout_ms: 5000`, as in the Northgate block-card build.
 - **Text-to-speech:** Rime `mistv3`, speaker `lagoon`, the Willow Shop voice

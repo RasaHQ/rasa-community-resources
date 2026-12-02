@@ -3,7 +3,7 @@
 This directory is a **Rasa Mantle** voice agent built for one casebook case,
 `banking-block-card`. Northgate Bank is a fictional bank.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gpt-5.5-2026-04-23` through the `openai`
+Pin: `rasa-pro==3.22.3`. LLM: `gpt-5.5-2026-04-23` through the `openai`
 provider. Speech: Deepgram Flux (`flux-general-en`) in, Deepgram Aura-2
 (`aura-2-andromeda-en`) out. Channels: `browser_audio` (raw WebSocket) and
 `inspector`.

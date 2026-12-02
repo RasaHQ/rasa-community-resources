@@ -12,7 +12,7 @@
 Author:        Rasa Community
 Assessed on:   2026-09-29
 Assessed by:   Claude Code (casebook case-build pilot; live runs recorded in case-build/results/)
-Verified with: rasa-pro 3.21.0.dev5, Python 3.12, uv
+Verified with: rasa-pro 3.22.3, Python 3.12, uv
 Audience:      Engineers putting an LLM voice agent in front of card disputes
 Time:          15 minutes to run the agent; about 25 minutes and 1.92 USD for the live call suite
 Industry:      Banking
@@ -322,7 +322,7 @@ run again with no change. Neither crashed. One passed; the other failed on
 
 1. **The companion's Speechmatics adapter could not open a socket on the
    pinned Rasa.** It called `websockets.connect(..., extra_headers=...)`, and
-   rasa-pro 3.21.0.dev5 resolves websockets 15.0.1, where that raises
+   rasa-pro 3.22.3 resolves websockets 15.0.1, where that raises
    `TypeError: BaseEventLoop.create_connection() got an unexpected keyword
    argument 'extra_headers'` (logged as `browser_audio.handle_message.error`).
    The call closed before the greeting. It now uses

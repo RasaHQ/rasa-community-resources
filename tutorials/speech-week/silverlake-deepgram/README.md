@@ -16,8 +16,8 @@ No SDK patch is applied.
 Author:        Rasa Community contributors
 Assessed on:   19 November 2026
 Assessed by:   Native Inspector synthetic caller and local mock journal
-Verified with: rasa-pro 3.22.0rc1, four recognized turns and one accepted mock operation
-Installation:  rasa-pro 3.22.0rc1, Python 3.12
+Verified with: rasa-pro 3.22.3, four recognized turns and one accepted mock operation
+Installation:  rasa-pro 3.22.3, Python 3.12
 Audience:      Developers building banking voice assistants
 Time:          Setup time has not been measured for this profile
 Industry:      Banking
@@ -38,8 +38,6 @@ After changing secrets, stop and restart the Codespace. Never print their values
 
 <!-- codespaces:start -->
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/RasaHQ/rasa-community-resources?ref=main&devcontainer_path=.devcontainer/tutorials-speech-week-silverlake-deepgram/devcontainer.json)
-
-This release-candidate profile uses its own locked Rasa version; the rest of the catalog is unchanged.
 
 - **You need:** the free Rasa Developer Edition license and the keys it names: required `RASA_PRO_LICENSE`, `OPENAI_API_KEY`, `DEEPGRAM_API_KEY`, saved once as personal Codespaces secrets ([how](../../../README.md#run-any-resource-in-a-github-codespace)). Use this button rather than the Codespaces picker, so you get this resource's setup.
 - **First command:** `make run`. The terminal opens in this folder, and the creation log ends with `READY`.

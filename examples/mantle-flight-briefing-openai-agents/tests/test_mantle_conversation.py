@@ -36,6 +36,10 @@ class ScriptedMantleConversation(unittest.IsolatedAsyncioTestCase):
         from rasa.mantle.config.integrations import MCPServerSpec
         from rasa.mantle.hooks.loader import load_hooks
         from rasa.mantle.model_archive.bootstrap import ModelBootstrap
+        from rasa.mantle.config.agent_spec import agent_spec_from_config
+        from rasa.shared.utils.yaml import read_config_file
+
+        agent = agent_spec_from_config(read_config_file(ROOT / 'project/agent.yml'))
         from rasa.mantle.orchestration.skill_executor import SkillExecutor
         from rasa.mantle.orchestration.turn_context import MessageTurnContext
         from rasa.mantle.prompts.constructor import PromptConstructor
@@ -101,7 +105,7 @@ class ScriptedMantleConversation(unittest.IsolatedAsyncioTestCase):
                             runtime.mcp_tool_schemas = {'briefing': {'briefing': AgentToolSchema(
                                 name=tool.name, description=tool.description or '',
                                 parameters=tool.inputSchema, strict=False)}}
-                            bootstrap = ModelBootstrap(llm={'model': 'fixture-only'}, skill_catalog=catalog, hooks=hooks)
+                            bootstrap = ModelBootstrap(agent=agent, llm={'model': 'fixture-only'}, skill_catalog=catalog, hooks=hooks)
                             tracker = DialogueStateTracker('fixture-conversation-a', [])
                             handle = make_tracker_handle(tracker, bootstrap)
                             output = CollectingOutputChannel()

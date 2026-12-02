@@ -5,7 +5,7 @@
   only: messages sent, messages still holding card details, and messages
   carrying the "[card details removed]" placeholder. It is the evidence that
   card digits did or did not reach the model vendor.
-- ``on_turn_started``, ``on_incoming_message`` and ``on_outgoing_text`` log
+- ``on_turn_started``, ``on_incoming_message`` and ``on_outgoing_message`` log
   that they ran. Mantle declares the last two as hook points, and an
   ``incoming_message`` modifier would be the natural place to strip card
   details from what the caller said, but on rasa-pro 3.21.0.dev5 no code path
@@ -25,11 +25,11 @@ from lib.pci import PLACEHOLDER, contains_payment_secret
 from rasa.mantle.hooks import (
     IncomingMessagePayload,
     ModelRequestPayload,
-    OutgoingTextPayload,
+    OutgoingMessagePayload,
     TurnStartedPayload,
     on_incoming_message,
     on_model_request,
-    on_outgoing_text,
+    on_outgoing_message,
     on_turn_started,
 )
 
@@ -72,6 +72,6 @@ async def incoming_message(payload: IncomingMessagePayload) -> None:
              card_details=contains_payment_secret(payload.text))
 
 
-@on_outgoing_text()
-async def outgoing_text(payload: OutgoingTextPayload) -> None:
+@on_outgoing_message()
+async def outgoing_text(payload: OutgoingMessagePayload) -> None:
     log.info("willowshop.outgoing_text_hook", sender_id=payload.sender_id, is_voice=payload.is_voice)

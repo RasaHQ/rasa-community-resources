@@ -18,7 +18,7 @@ Author:        Rasa Community contributors
 Assessed on:   12 November 2026, text conversation only (development build)
 Assessed by:   Source tests with the real contract, and a live text check in a Codespace
 Verified with: Real OpenAPI validators and loopback mock, the pinned Fiserv ZIP, a real model over the REST text channel; spoken run and latency still open
-Installation:  rasa-pro 3.21.0.dev5, Python 3.12
+Installation:  rasa-pro 3.22.3, Python 3.12
 Audience:      Developers building banking voice assistants
 Time:          Not yet measured
 Industry:      Banking
@@ -318,7 +318,7 @@ The transfer reply controls have source tests. A fresh end-to-end run of this re
 |---|---|
 | Author | Rasa Community contributors |
 | Assessment date | November 12, 2026 |
-| Environment | `rasa-pro 3.21.0.dev5`, Python 3.12; development build |
+| Environment | `rasa-pro 3.22.3`, Python 3.12; development build |
 | Source and contract checks | Source tests with the real contract, OpenAPI validators, pinned Fiserv ZIP, and loopback mock |
 | Conversation check | Live text check in a Codespace with a real model through the REST channel |
 | Spoken conversation | Recorded microphone-and-speech-output run still outstanding |

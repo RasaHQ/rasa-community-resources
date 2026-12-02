@@ -21,12 +21,6 @@ rules:
   - "When a tool result has a next_step, follow it."
   - "Never say whether a booking reference belongs to someone else."
 
-prompts:
-  voice_rules: |
-    One or two short sentences per reply. No lists, no markdown, no symbols.
-    Say flight numbers and references letter by letter and digit by digit,
-    for example H Z, 2 1 5. Say times like 3:30 PM and dates like October 24.
-
 # apply_journey_change sends the caller its receipt through ToolContext.send.
 # On a voice call that send waits until the receipt has been spoken, and
 # Mantle counts the wait against tool_timeout: at the default 10 s a spoken
@@ -34,3 +28,10 @@ prompts:
 # Northgate collections build). This build's longest receipt is 356
 # characters (a partial change); 30 s leaves room.
 tool_timeout: 30
+
+orchestrator:
+  model_group: orchestrator
+  voice_rules: |
+    One or two short sentences per reply. No lists, no markdown, no symbols.
+    Say flight numbers and references letter by letter and digit by digit,
+    for example H Z, 2 1 5. Say times like 3:30 PM and dates like October 24.

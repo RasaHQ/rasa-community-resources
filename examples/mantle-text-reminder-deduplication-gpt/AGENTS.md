@@ -5,7 +5,7 @@ This directory is a **Rasa Mantle** agent built for one casebook case,
 target channel is Twilio SMS; the build runs in web chat until the programme
 has a Twilio account.
 
-Pin: `rasa-pro==3.21.0.dev5`. LLM: `gpt-5.5-2026-04-23` through the `openai`
+Pin: `rasa-pro==3.22.3`. LLM: `gpt-5.5-2026-04-23` through the `openai`
 provider, `reasoning_effort: low`. Channels: `rest`, `socketio`, `inspector`
 (the `twilio` block to add is in `integrations.yml`).
 

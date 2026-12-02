@@ -1,29 +1,9 @@
 """Deterministic tool selection; never creates a provider client."""
-import json
 import os
 
+from project.gate_response import gate_record
+
 CARD_KIND = 'image'
-
-
-def gate_record(value):
-    if isinstance(value, str):
-        try:
-            value = json.loads(value)
-        except ValueError:
-            return None
-    if isinstance(value, dict):
-        if value.get('verdict') in ('ACCEPT', 'REJECT', 'NOT_READY'):
-            return value
-        for key in ('structuredContent', 'content', 'text', 'value'):
-            result = gate_record(value.get(key))
-            if result:
-                return result
-    if isinstance(value, list):
-        for item in value:
-            result = gate_record(item)
-            if result:
-                return result
-    return None
 
 
 def verdict_text(result):

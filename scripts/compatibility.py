@@ -13,7 +13,7 @@ import subprocess
 import sys
 import tomllib
 from rasa_projects import REPO_ROOT, discover_projects, read_expected_version, read_training_secrets
-from check_project import _load_dotenv
+from check_project import _load_dotenv, _uses_references
 
 
 def fingerprint(root, prefix=''):
@@ -108,7 +108,7 @@ def main():
         if not run(rel, command):
             continue
         checks=['locked-install','installed-version','mantle-import','project-validation']
-        if args.train: checks.append(f'licensed-training (references embedded with {args.local_embeddings})' if args.local_embeddings and (project.path/'agent.yml').is_file() and ((project.path/'references').is_dir() or 'references:' in (project.path/'agent.yml').read_text()) else 'licensed-training')
+        if args.train: checks.append(f'licensed-training (references embedded with {args.local_embeddings})' if args.local_embeddings and _uses_references(project.path) else 'licensed-training')
         workers=[]
         if (project.path/'tests').is_dir():
             worker_ready = True
