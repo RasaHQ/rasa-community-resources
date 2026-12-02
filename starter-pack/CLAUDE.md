@@ -6,10 +6,7 @@ misleadingly reported by the engine, verified against rasa-pro `3.20.0.dev6`.
 
 ## Version doctrine (read before touching pyproject.toml)
 
-- The Mantle engine ships **only on the `3.20.0.dev` pre-release line**. The
-  newest stable `rasa-pro` has **no engine package**. Never "upgrade to latest
-  stable"; pin `rasa-pro==3.22.3` (or the current dev release) and keep
-  `[tool.uv] prerelease = "allow"`.
+- Pin `rasa-pro==3.22.3`. This stable release includes Mantle. Commit `uv.lock`.
 - `requires-python = ">=3.11,<3.13"`. A lower floor fails `uv lock` with a
   resolver error that never mentions Python.
 - Engine imports live in `lib/engine.py` and nowhere else. The engine package

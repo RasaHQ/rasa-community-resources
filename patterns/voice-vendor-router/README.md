@@ -96,8 +96,8 @@ delegates to Rasa's own factories. `voicerouter/providers/` adds the rest.
 on 2026-09-29:
 
 - The first version opened its socket with the legacy
-  `websockets.connect(..., extra_headers=...)`. rasa-pro 3.22.3 resolves
-  websockets 15.0.1, where that raises `TypeError` on every call, so the agent
+  `websockets.connect(..., extra_headers=...)`. The recorded Rasa Pro 3.21.0.dev5
+  run resolved websockets 15.0.1. That raised `TypeError` on every call, so the agent
   never heard the caller. It now uses `websockets.asyncio.client.connect` with
   `additional_headers`, as Rasa's own engines do. The AssemblyAI adapter
   still has the legacy call (it is config-only, never run).

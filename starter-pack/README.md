@@ -225,9 +225,7 @@ what each check protects you from:
 - **skill-prose** — You referenced a memory value in a way that won't be
   filled in — the user would literally see `session.project.name` as text.
 - **engine-version-pin** — Your project points at a Rasa version that
-  doesn't contain the Mantle engine at all. ⚠️ This is the big one:
-  **the newest "stable" Rasa has no Mantle inside** — you need a
-  `3.20.0.dev` version, even though "dev" sounds scarier than "stable".
+  does not contain the Mantle engine. The starter pack uses `rasa-pro==3.22.3`.
 - **secret-hygiene** — An API key or password is about to be saved into git
   history (which is very hard to un-do, and public if you ever share the
   repo). Move it into `.env`, which git is told to ignore.
@@ -247,9 +245,8 @@ usually means shipping a bug you won't see until much later. If you're sure
 it's wrong, bypass and say why in your commit message.
 
 **The checker says my Rasa version is wrong, but I picked the newest one!**
-That's the trap. The Mantle engine currently ships **only in pre-release
-("dev") versions**. The newest stable release literally does not contain the
-engine. Pin `rasa-pro==3.22.3` — the skills do this for you.
+The starter pack uses the verified `rasa-pro==3.22.3` pin. This stable
+release includes Mantle.
 
 **`make install` fails with a confusing message about versions.**
 Nine times out of ten this is the Python floor: Mantle needs Python 3.11+,
@@ -273,7 +270,6 @@ scans for keys accidentally pasted anywhere else. Just never edit
 Assembled 2026-09-02 from `RasaHQ/rasa-community-resources` at rasa-pro
 `3.20.0.dev6`. Every rule was distilled from that catalog's shipped
 projects and its own checker — each one encodes a failure a real project
-actually hit. When Mantle reaches a stable release, the version advice
-above is the part to re-check first.
+actually hit. Check the pinned version before adopting another release.
 
 Happy building! 🛠️

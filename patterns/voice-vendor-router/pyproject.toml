@@ -47,6 +47,13 @@ rasa = ["rasa-pro==3.22.3"]
 
 [tool.uv]
 default-groups = ["rasa"]
+# Pin this standalone Rasa environment. Consumers resolve their own locks.
+constraint-dependencies = [
+    "aiohttp==3.14.5",
+    "websockets==13.1",
+    "pydantic==2.14.4",
+    "structlog==26.1.0",
+]
 
 [build-system]
 requires = ["hatchling"]
