@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help run text test config-test download doctor
+.PHONY: help run text test config-test config-fixture confirmation-test reply-variants-test release-rules-test download doctor
 help:
 	@echo "Select this project with the workspace helper. Download the pinned public Jack Henry archive in examples/jack-henry-silverlake first. run uses Deepgram Nova 3 and Aura 2; text is a developer check, not voice acceptance."
 run: download
@@ -15,6 +15,18 @@ config-test:
 	LITELLM_LOCAL_MODEL_COST_MAP=True RASA_TELEMETRY_ENABLED=false uv run --locked python -B config-validation/settings_and_reconnect.py
 	LITELLM_LOCAL_MODEL_COST_MAP=True RASA_TELEMETRY_ENABLED=false uv run --locked python -B config-validation/credential_reference.py
 	LITELLM_LOCAL_MODEL_COST_MAP=True RASA_TELEMETRY_ENABLED=false uv run --locked python -B config-validation/group_structure.py
+
+config-fixture:
+	@cd config-validation && shasum -a 256 -c quickstart-2ef42c9f.sha256
+
+confirmation-test: config-fixture
+	LITELLM_LOCAL_MODEL_COST_MAP=True RASA_TELEMETRY_ENABLED=false uv run --locked python -B config-validation/confirmation_gate.py config-validation/quickstart-2ef42c9f.tgz
+
+reply-variants-test: config-fixture
+	LITELLM_LOCAL_MODEL_COST_MAP=True RASA_TELEMETRY_ENABLED=false uv run --locked python -B config-validation/reply_variants.py config-validation/quickstart-2ef42c9f.tgz
+
+release-rules-test:
+	LITELLM_LOCAL_MODEL_COST_MAP=True RASA_TELEMETRY_ENABLED=false uv run --locked python -B config-validation/release_rules.py
 
 # Reuse only the existing bank's public-download task; do not install its env.
 download:
