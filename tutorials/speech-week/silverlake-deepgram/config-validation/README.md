@@ -14,3 +14,16 @@ Each check compares direct model-group validation with findings from the whole
 Mantle project. It copies the fixture into a temporary directory, writes one
 test case at a time and exits with status 1 on an unexpected result. These
 checks validate configuration. They make no calls to a speech service.
+
+## Check confirmation rules, reply variants, and release rules
+
+| Run from the tutorial directory | What the check exercises |
+| --- | --- |
+| `make confirmation-test` | The project checker reads confirmation rules in a skill and checks the response names they use. |
+| `make reply-variants-test` | The project checker reads response variants and reports which entries it rejects. |
+| `make release-rules-test` | The acceptance-test reader parses release rules and reports the input it rejects. |
+
+The first two commands verify the supplied quickstart archive and change a
+temporary copy for each case. The last command writes its own test files.
+Use the tutorial's locked dependencies for all three commands. The cases
+use synthetic values and run without live provider calls.
