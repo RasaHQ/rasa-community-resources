@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help run text test config-test config-fixture confirmation-test reply-variants-test release-rules-test speech-key-test preflight-test download doctor
+.PHONY: help run text test config-test config-fixture confirmation-test reply-variants-test release-rules-test speech-key-test preflight-test language-map-test download doctor
 help:
 	@echo "Select this project with the workspace helper. Download the pinned public Jack Henry archive in examples/jack-henry-silverlake first. run uses Deepgram Nova 3 and Aura 2; text is a developer check, not voice acceptance."
 run: download
@@ -30,6 +30,9 @@ release-rules-test:
 
 speech-key-test: config-fixture
 	uv run --locked sh -c 'exec env -i PATH="$$PATH" HOME="$$HOME" python -B config-validation/probe17.py config-validation/quickstart-2ef42c9f.tgz'
+
+language-map-test: config-fixture
+	uv run --locked sh -c 'exec env -i PATH="$$PATH" HOME="$$HOME" python -B config-validation/probe13.py config-validation/quickstart-2ef42c9f.tgz'
 
 preflight-test:
 	python3 -B config-validation/test_preflight.py

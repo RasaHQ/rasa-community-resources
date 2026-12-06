@@ -45,3 +45,10 @@ python3 config-validation/preflight.py DEEPGRAM_API_KEY ANTHROPIC_API_KEY
 The script exits with status 1 and prints each missing or blank variable name
 to stderr. When every variable has a value, it exits with status 0 and prints
 nothing.
+
+## Check speech language maps
+
+Run `make language-map-test` to check which language map entries Nova, Flux,
+and text to speech accept. The probe checks each entry with the speech group
+resolver and with Mantle project validation. It runs offline with synthetic
+key values.
