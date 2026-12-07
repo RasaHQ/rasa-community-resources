@@ -1,0 +1,17 @@
+[project]
+name = "mantle-text-crm-telegram-sheets"
+version = "0.1.0"
+description = "A small CRM agent on Rasa Mantle: Telegram chat, Google Sheets storage, confirmed writes and follow-up reminders"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "rasa-pro[channels]==3.22.3",
+    "zeo-integrations[sheets]==0.1.0.post34",
+]
+
+[tool.rasa-catalog]
+required-secrets = ["OPENAI_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_WEBHOOK_SECRET", "GOOGLE_SERVICE_ACCOUNT_JSON"]
+
+[tool.uv]
+prerelease = "allow"
+package = false

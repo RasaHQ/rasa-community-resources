@@ -1,0 +1,17 @@
+model_groups:
+  - id: orchestrator
+    models:
+      - provider: openai
+        model: gpt-5.5-2026-04-23
+        api_key: ${OPENAI_API_KEY}
+        reasoning_effort: low
+
+# Telegram is the only channel on purpose. The webhook is reachable from the
+# internet, and REST, socket.io and the Inspector let a caller choose the
+# sender id, which is what the CRM allowlist checks.
+channels:
+  telegram:
+    access_token: ${TELEGRAM_BOT_TOKEN}
+    verify: ${TELEGRAM_BOT_USERNAME}
+    webhook_url: ${TELEGRAM_WEBHOOK_URL}
+    secret_token: ${TELEGRAM_WEBHOOK_SECRET}
