@@ -1,3 +1,133 @@
-# Larkspur CRM
+# Larkspur CRM: a Telegram agent that keeps a Google Sheet
 
-Work in progress.
+```
+Author:        Rasa Community maintainers
+Assessed on:   2026-12-07
+Assessed by:   Rasa Community maintainers (offline checks only)
+Verified with: rasa-pro 3.22.3, Python 3.12, uv
+Audience:      Developers connecting a Rasa Mantle agent to a chat app and a spreadsheet
+Time:          45 minutes, mostly creating the bot and the Google key
+```
+
+> **Not yet run live.** The offline tests pass and Mantle accepts the project.
+> Nobody has run it against a model, Telegram or Google yet, so there are no
+> screenshots. Treat the setup steps as untested until this note is gone.
+
+Message a Telegram bot to keep a small CRM for Larkspur Supplies, a fictional
+wholesaler:
+
+- "Add Ada Okafor from Fernhill Foods."
+- "What do we know about Fernhill?"
+- "Move the pilot deal to proposal."
+- "Remind me on Friday to send Ada the quote."
+
+The agent shows you each change and saves it only after you say yes.
+
+## What you need
+
+- Python 3.12 and [uv](https://docs.astral.sh/uv/).
+- [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/),
+  so Telegram can reach your machine. If you have another HTTPS address that
+  forwards to port 5005, set `PUBLIC_URL` to it instead.
+- A Rasa licence and an OpenAI API key. Model calls are billed.
+- A Telegram bot: message `@BotFather`, send `/newbot`, and copy the token.
+- A Google service account key: in Google Cloud, enable the Sheets API, create
+  a service account and download a JSON key.
+- An empty Google spreadsheet.
+
+## Set up
+
+Copy each value, then run its line. `make secret` reads the value from your
+clipboard, so it never appears in your shell history. On Linux, replace
+`pbpaste` with `xclip -o -selection clipboard`.
+
+```sh
+make install
+pbpaste | make secret NAME=RASA_LICENSE
+pbpaste | make secret NAME=OPENAI_API_KEY
+pbpaste | make secret NAME=TELEGRAM_BOT_TOKEN
+```
+
+Load the Google key from the file you downloaded (change the path). The command
+prints an email address. Share your spreadsheet with it as Editor.
+
+```sh
+make secret NAME=GOOGLE_SERVICE_ACCOUNT_JSON < ~/Downloads/service-account.json
+```
+
+Copy the spreadsheet's address from your browser, then create its tabs:
+
+```sh
+pbpaste | make secret NAME=CRM_SPREADSHEET_ID
+make sheet-init
+```
+
+Send your bot any message in Telegram, then allow your chat:
+
+```sh
+make telegram-setup
+```
+
+## Run
+
+```sh
+make build
+make run
+```
+
+Wait for `Ready`, then message the bot.
+
+Send due follow-ups with:
+
+```sh
+make remind
+```
+
+Run that on a schedule, for example once each morning from cron. Dates are UTC.
+
+## Who can see the data
+
+Only the chats listed in `TELEGRAM_ALLOWED_CHAT_IDS` can read or change the
+CRM. Everyone else who finds your bot gets no records. The tools check this in
+code. Group chats are never allowed, because every member would see the data.
+
+Telegram is the only channel enabled in `integrations.yml`. Keep it that way
+while the tunnel is open: Rasa's REST and web chat channels let a caller pick
+any sender id, including yours.
+
+Anyone with access to the spreadsheet can read it, and what you type in the
+chat goes to Telegram and the model provider. Use made-up data while you try it.
+
+Secrets live in `.env`, which git ignores. Variables already set in your
+environment take priority, so a secret manager can supply them instead.
+
+## When something goes wrong
+
+- **A save fails.** The agent says it is not confirmed. Check the sheet before
+  asking again.
+- **A reminder is `uncertain`.** The send may or may not have arrived. It is
+  never repeated automatically. Check the chat, then set the row's status to
+  `sent` or `open`.
+- **Someone edited the row first.** The agent writes nothing and asks you to
+  prepare the change again.
+
+Pending confirmations live in the running process. Restarting the agent drops
+them, and nothing is written. Run one copy of the agent per spreadsheet.
+
+## Check your changes
+
+```sh
+make verify
+```
+
+The tests use a fake sheet and a fake send, and need no credentials.
+
+## How it connects
+
+| Part | What does the work |
+|---|---|
+| Telegram messages and replies | Rasa's `telegram` channel, with a webhook secret |
+| Reminders | `TelegramClient` from [`zeo-integrations`](https://pypi.org/project/zeo-integrations/) |
+| Google Sheets | `GoogleSheetsService` from `zeo-integrations` |
+| CRM rules | `lib/crm.py`, plain Python |
+| Conversation | `skills/` and `tools/` |
