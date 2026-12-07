@@ -30,6 +30,15 @@ class GeneratedFilesTests(unittest.TestCase):
         self.assertNotIn("forward", entry["before_first"])
         self.assertTrue(entry["secrets"]["GOOGLE_TOKEN_JSON"])
 
+    def test_crm_sets_up_before_run_and_uses_the_forwarded_port(self):
+        project = next(project for project in discover_projects("catalog")
+                       if project.rel == "examples/mantle-text-crm-telegram-sheets")
+        self.assertEqual(g.manifest(project)["first"], "make sheet-init")
+        readme = (project.path / "README.md").read_text(encoding="utf-8")
+        section = readme.split("\n## Run in a Codespace\n", 1)[1].split("\n## ", 1)[0]
+        steps = ["make telegram-setup", "make build", "PUBLIC_URL=", "make run"]
+        self.assertEqual(sorted(steps, key=section.index), steps)
+
     def test_nothing_is_missing_or_stale(self):
         stale = [path for path, content in g.plan()
                  if not path.is_file() or path.read_text(encoding="utf-8") != content]

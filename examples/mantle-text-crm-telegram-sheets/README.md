@@ -4,8 +4,9 @@
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/RasaHQ/rasa-community-resources?ref=main&devcontainer_path=.devcontainer/examples-mantle-text-crm-telegram-sheets/devcontainer.json)
 
 - **You need:** the free Rasa Developer Edition license and the keys it names: required `RASA_LICENSE`, `OPENAI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `GOOGLE_SERVICE_ACCOUNT_JSON`, `CRM_SPREADSHEET_ID`, saved once as personal Codespaces secrets ([how](../../README.md#run-any-resource-in-a-github-codespace)). Use this button rather than the Codespaces picker, so you get this resource's setup.
-- **First command:** `make run`. The terminal opens in this folder, and the creation log ends with `READY`.
-- **You should see:** the server starts on port 5005.
+- **Before the first command:** Share your blank spreadsheet with the service account's `client_email` address, as Editor.
+- **First command:** `make sheet-init`. The terminal opens in this folder, and the creation log ends with `READY`.
+- **You should see:** `ready` beside each of the four tabs. Then follow [Run in a Codespace](#run-in-a-codespace).
 <!-- codespaces:end -->
 
 ```
@@ -95,6 +96,24 @@ make remind
 ```
 
 Run that on a schedule, for example once each morning from cron. Dates are UTC.
+
+## Run in a Codespace
+
+Your Codespaces secrets replace the `make secret` lines. Save
+`CRM_SPREADSHEET_ID` as the identifier alone: the part of the spreadsheet's
+address between `/d/` and the next `/`.
+
+After `make sheet-init`, send your bot any message in Telegram, then run:
+
+```sh
+make telegram-setup
+make build
+PUBLIC_URL="https://$CODESPACE_NAME-5005.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN" make run
+```
+
+When `make run` is waiting or prints `Ready`, open the **Ports** tab and set
+port 5005 to **Public**, so Telegram can reach it. Anyone with that address can
+reach the server, so stop it and set the port back to **Private** when you finish.
 
 ## Who can see the data
 

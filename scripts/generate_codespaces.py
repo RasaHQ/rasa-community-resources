@@ -342,6 +342,14 @@ def manifest(project) -> dict:
                      "GOOGLE_CLIENT_SECRETS_JSON": True, "GOOGLE_TOKEN_JSON": True,
                      "SHOP_SHEET_ID": True, "SHOP_OPERATOR_CHAT_ID": True},
         )
+    if project.rel == "examples/mantle-text-crm-telegram-sheets":
+        # `make run` needs the sheet tabs, Telegram setup and a model first, and
+        # the container has no cloudflared. The README gives the forwarded-port route.
+        entry.update(
+            first="make sheet-init",
+            see="`ready` beside each of the four tabs. Then follow [Run in a Codespace](#run-in-a-codespace).",
+            before_first="Share your blank spreadsheet with the service account's `client_email` address, as Editor.",
+        )
     return entry
 
 
