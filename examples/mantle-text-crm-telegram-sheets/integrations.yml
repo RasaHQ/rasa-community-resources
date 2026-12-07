@@ -10,7 +10,8 @@ model_groups:
 # internet, and REST, socket.io and the Inspector let a caller choose the
 # sender id, which is what the CRM allowlist checks.
 channels:
-  telegram:
+  # Rasa's Telegram channel, dropping chats that are not on the allowlist.
+  lib.telegram_channel.AllowlistedTelegramInput:
     access_token: ${TELEGRAM_BOT_TOKEN}
     verify: ${TELEGRAM_BOT_USERNAME}
     webhook_url: ${TELEGRAM_WEBHOOK_URL}

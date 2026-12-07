@@ -98,9 +98,10 @@ Run that on a schedule, for example once each morning from cron. Dates are UTC.
 
 ## Who can see the data
 
-Only the chats listed in `TELEGRAM_ALLOWED_CHAT_IDS` can read or change the
-CRM. Everyone else who finds your bot gets no records. The tools check this in
-code. Group chats are never allowed, because every member would see the data.
+Only the chats listed in `TELEGRAM_ALLOWED_CHAT_IDS` can use the bot. Messages
+from anyone else are dropped before they reach the model, so they get no reply
+and cost you nothing in model calls. The CRM tools check the list again. Group
+chats are never allowed, because every member would see the data.
 
 Telegram is the only channel enabled in `integrations.yml`. Keep it that way
 while the tunnel is open: Rasa's REST and web chat channels let a caller pick
@@ -137,7 +138,7 @@ The tests use a fake sheet and a fake send, and need no credentials.
 
 | Part | What does the work |
 |---|---|
-| Telegram messages and replies | Rasa's `telegram` channel, with a webhook secret |
+| Telegram messages and replies | Rasa's `telegram` channel with a webhook secret, wrapped by `lib/telegram_channel.py` |
 | Reminders | `TelegramClient` from [`zeo-integrations`](https://pypi.org/project/zeo-integrations/) |
 | Google Sheets | `GoogleSheetsService` from `zeo-integrations` |
 | CRM rules | `lib/crm.py`, plain Python |
