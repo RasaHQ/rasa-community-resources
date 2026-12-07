@@ -7,6 +7,7 @@ description: >
   follow-up is done".
 import_tools:
   - look_up_contact
+  - list_due_followups
 tool_constraints:
   - save_change:
       requires: session.update_crm.draft_id
@@ -20,7 +21,9 @@ Make one change at a time.
 
 1. For anything that belongs to a contact, call @tool.look_up_contact first
    and use the ids it returns. If it returns ambiguous, list the candidates
-   and ask which one. Never choose for the user.
+   and ask which one. Never choose for the user. When the user means a
+   follow-up without naming the contact, @tool.list_due_followups returns
+   the due ones with their ids.
 2. Call the matching prepare tool: @tool.prepare_contact,
    @tool.prepare_deal, @tool.prepare_note or @tool.prepare_followup. Work
    out a date such as Friday from the today value that look_up_contact

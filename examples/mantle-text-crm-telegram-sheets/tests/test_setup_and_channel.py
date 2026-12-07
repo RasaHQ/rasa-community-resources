@@ -11,12 +11,13 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT))
 
-from lib import envfile  # noqa: E402
+from lib import envfile, session  # noqa: E402
 
 try:
     from lib.telegram_channel import AllowlistedTelegramInput as TelegramInput
@@ -96,6 +97,23 @@ class ChannelTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {"TELEGRAM_ALLOWED_CHAT_IDS": "1001"}):
             self.assertEqual(asyncio.run(statuses()), [403, 403, 200, 200])
         self.assertEqual(reached, ["1001"])
+
+    @unittest.skipIf(TelegramInput is None, "needs the project environment")
+    def test_an_allowed_telegram_turn_can_use_the_tools(self):
+        """The tools ask the live turn for its channel name and sender."""
+        channel = TelegramInput.from_credentials(
+            {"access_token": "1" * 8 + ":" + "x" * 35, "verify": "bot", "secret_token": "right"}
+        )
+
+        async def replies():
+            return channel.get_output_channel()
+
+        output = asyncio.run(replies())
+        turn = SimpleNamespace(output_channel=output, sender_id="1001")
+        with mock.patch.dict(os.environ, {"TELEGRAM_ALLOWED_CHAT_IDS": "1001"}):
+            with mock.patch("rasa.mantle.orchestration.turn_context.current_turn_context", lambda: turn):
+                self.assertEqual(session.chat_id(), "1001")
+            self.assertIsNone(session.chat_id())  # outside a turn
 
 
 if __name__ == "__main__":
