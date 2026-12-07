@@ -1,5 +1,13 @@
 # Larkspur CRM: a Telegram agent that keeps a Google Sheet
 
+<!-- codespaces:start -->
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/RasaHQ/rasa-community-resources?ref=main&devcontainer_path=.devcontainer/examples-mantle-text-crm-telegram-sheets/devcontainer.json)
+
+- **You need:** the free Rasa Developer Edition license and the keys it names: required `RASA_LICENSE`, `OPENAI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `GOOGLE_SERVICE_ACCOUNT_JSON`, `CRM_SPREADSHEET_ID`, saved once as personal Codespaces secrets ([how](../../README.md#run-any-resource-in-a-github-codespace)). Use this button rather than the Codespaces picker, so you get this resource's setup.
+- **First command:** `make run`. The terminal opens in this folder, and the creation log ends with `READY`.
+- **You should see:** the server starts on port 5005.
+<!-- codespaces:end -->
+
 ```
 Author:        Rasa Community maintainers
 Assessed on:   2026-12-07
@@ -7,6 +15,9 @@ Assessed by:   Rasa Community maintainers (offline checks only)
 Verified with: rasa-pro 3.22.3, Python 3.12, uv
 Audience:      Developers connecting a Rasa Mantle agent to a chat app and a spreadsheet
 Time:          45 minutes, mostly creating the bot and the Google key
+You learn:     How a Mantle agent keeps a CRM in Google Sheets from Telegram, asking before each write.
+Catalog name:  Telegram CRM agent with Google Sheets
+Industry:      General
 ```
 
 > **Not yet run live.** The offline tests pass and Mantle accepts the project.

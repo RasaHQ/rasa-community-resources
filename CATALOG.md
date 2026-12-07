@@ -201,6 +201,7 @@ Finished example agents that are not case builds ([catalog](examples/README.md))
 - [`examples/jack-henry-symitar`](examples/jack-henry-symitar/): Talk to a fictional credit union: a Rasa voice demo with a Jack Henry Symitar mock
 - [`examples/mantle-factory-agent`](examples/mantle-factory-agent/): Mantle factory agent
 - [`examples/mantle-flight-briefing-openai-agents`](examples/mantle-flight-briefing-openai-agents/): Brief me before I fly — work in progress
+- [`examples/mantle-text-crm-telegram-sheets`](examples/mantle-text-crm-telegram-sheets/): Larkspur CRM: a Telegram agent that keeps a Google Sheet
 - [`examples/mantle-voice-agent`](examples/mantle-voice-agent/): Atlas — Voice Travel Agent with Rasa Skills
 - [`examples/mantle-voice-appointment-skills`](examples/mantle-voice-appointment-skills/): Schedora — Voice Appointment Booking with Rasa Mantle
 - [`examples/mantle-voice-banking-skills`](examples/mantle-voice-banking-skills/): Rasa Mantle Voice Banking Skills

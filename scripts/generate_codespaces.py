@@ -45,11 +45,13 @@ KNOWN_SECRETS = {
     "DEEPGRAM_API_KEY": "Deepgram key for speech recognition and spoken replies",
     "RIME_API_KEY": "Rime key for spoken replies",
     "SPEECHMATICS_API_KEY": "Speechmatics key for speech recognition",
-    "TELEGRAM_BOT_TOKEN": "BotFather token for the private Telegram shop bot",
+    "TELEGRAM_BOT_TOKEN": "BotFather token for your private Telegram bot",
     "GOOGLE_CLIENT_SECRETS_JSON": "Complete Google Desktop OAuth client JSON for one-time Sheets consent",
     "GOOGLE_TOKEN_JSON": "Authorized-user JSON from consent; required before Sheet setup and the shop run",
     "SHOP_SHEET_ID": "Identifier of the dedicated blank demo spreadsheet",
     "SHOP_OPERATOR_CHAT_ID": "Positive private Telegram chat ID used by the demo operator",
+    "GOOGLE_SERVICE_ACCOUNT_JSON": "Google service account key JSON with access to your spreadsheet",
+    "CRM_SPREADSHEET_ID": "Identifier of the dedicated CRM spreadsheet",
 }
 # Exact feature version, so a published change to the feature cannot alter a configuration unseen.
 SSHD_FEATURE = "ghcr.io/devcontainers/features/sshd:1.1.0"

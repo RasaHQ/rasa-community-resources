@@ -1,0 +1,42 @@
+{
+  "name": "Rasa resource: examples/mantle-text-crm-telegram-sheets",
+  "build": {
+    "dockerfile": "../resource-base/Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1.1.0": {}
+  },
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/examples/mantle-text-crm-telegram-sheets",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "forwardPorts": [
+    5005
+  ],
+  "portsAttributes": {
+    "5005": {
+      "onAutoForward": "silent"
+    }
+  },
+  "secrets": {
+    "RASA_LICENSE": {
+      "description": "Required. Full Rasa Developer Edition license"
+    },
+    "OPENAI_API_KEY": {
+      "description": "Required. OpenAI project key used for this resource's model calls"
+    },
+    "TELEGRAM_BOT_TOKEN": {
+      "description": "Required. BotFather token for your private Telegram bot"
+    },
+    "GOOGLE_SERVICE_ACCOUNT_JSON": {
+      "description": "Required. Google service account key JSON with access to your spreadsheet"
+    },
+    "CRM_SPREADSHEET_ID": {
+      "description": "Required. Identifier of the dedicated CRM spreadsheet"
+    }
+  },
+  "onCreateCommand": "bash \"$(git rev-parse --show-toplevel)/.devcontainer/resource-base/install.sh\" examples/mantle-text-crm-telegram-sheets",
+  "postCreateCommand": "bash \"$(git rev-parse --show-toplevel)/.devcontainer/resource-base/ready.sh\" examples/mantle-text-crm-telegram-sheets"
+}
