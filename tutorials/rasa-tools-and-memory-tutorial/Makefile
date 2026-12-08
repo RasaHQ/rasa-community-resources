@@ -84,8 +84,8 @@ scopes: ## Print the tool and memory scopes in this project
 	done
 	@echo ''
 
-prompt-checks: check-uv ## Offline prompt size and sign-in checks; no model, key or license needed
-	@set -e; for check in first_message round_trips test_sign_in; do \
+prompt-checks: check-uv ## Offline checks of what the model is given; no model, key or license needed
+	@set -e; for check in test_sign_in round_trips tool_words; do \
 		echo "##### $$check"; \
 		PYTHONDONTWRITEBYTECODE=1 $(UV) run --locked --python 3.12 python prompt-checks/$$check.py; \
 	done

@@ -42,6 +42,12 @@ def two_lookups():
             [call("get_customer_info")], "Dana, your balance is 2,418.55 GBP.")
 
 
+def both_at_once():
+    return ([call("activate", target_id="check_balance")],
+            [call("fetch_balance", account_number="10029384"), call("get_customer_info")],
+            "Dana, your balance is 2,418.55 GBP.")
+
+
 def one_lookup():
     return ([call("activate", target_id="check_balance")],
             [call("fetch_balance", account_number="10029384")],
@@ -49,11 +55,17 @@ def one_lookup():
 
 
 async def main():
-    before = await run("as shipped", [], two_lookups)
-    after = await run("one tool returns the name too", ONE_LOOKUP, one_lookup)
-    saved = before[1] - after[1]
-    print(f"\nsaved: {before[0] - after[0]} call, {saved} tokens ({round(100 * saved / before[1])} percent)")
-    check("one call fewer", before[0] - after[0] == 1)
+    before = await run("two lookups, one after the other", [], two_lookups)
+    together = await run("two lookups asked for together", [], both_at_once)
+    merged = await run("one tool returns the name too", ONE_LOOKUP, one_lookup)
+    print()
+    for label, after in [("asking together", together), ("merging the tools", merged)]:
+        saved = before[1] - after[1]
+        print(f"{label}: saves {before[0] - after[0]} call, {saved} tokens ({round(100 * saved / before[1])} percent)")
+        check(label + " saves one call", before[0] - after[0] == 1)
+    share = round(100 * (before[1] - together[1]) / (before[1] - merged[1]))
+    print(f"asking together gets {share} percent of the merge saving")
+    check("asking together gets at least 85 percent of the merge saving", share >= 85)
     finish()
 
 

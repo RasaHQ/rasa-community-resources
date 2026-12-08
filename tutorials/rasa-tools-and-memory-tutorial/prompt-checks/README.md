@@ -10,9 +10,9 @@ make prompt-checks
 
 | Script | Question |
 | --- | --- |
-| `first_message.py` | What is sent when the user only says "hi", and how large is each part? |
-| `round_trips.py` | How much is sent for one balance question, and what does one fewer tool save? |
 | `test_sign_in.py` | Can a test show that no balance reaches the model before sign-in, and fail when the check is removed? |
+| `round_trips.py` | What do asking for two tools at once and merging them each save? |
+| `tool_words.py` | Which words written in a Python tool reach the model? |
 
 Each script ends with `unexpected results: 0` and exits with status 1 otherwise.
 Token counts use the `o200k_base` encoding on the JSON of what the engine passes
