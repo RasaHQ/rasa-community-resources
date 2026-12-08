@@ -45,7 +45,7 @@ KNOWN_SECRETS = {
     "DEEPGRAM_API_KEY": "Deepgram key for speech recognition and spoken replies",
     "RIME_API_KEY": "Rime key for spoken replies",
     "SPEECHMATICS_API_KEY": "Speechmatics key for speech recognition",
-    "TELEGRAM_BOT_TOKEN": "BotFather token for your private Telegram bot",
+    "TELEGRAM_BOT_TOKEN": "BotFather token for the private Telegram shop bot",
     "GOOGLE_CLIENT_SECRETS_JSON": "Complete Google Desktop OAuth client JSON for one-time Sheets consent",
     "GOOGLE_TOKEN_JSON": "Authorized-user JSON from consent; required before Sheet setup and the shop run",
     "SHOP_SHEET_ID": "Identifier of the dedicated blank demo spreadsheet",
@@ -349,6 +349,7 @@ def manifest(project) -> dict:
             first="make sheet-init",
             see="`ready` beside each of the four tabs. Then follow [Run in a Codespace](#run-in-a-codespace).",
             before_first="Share your blank spreadsheet with the service account's `client_email` address, as Editor.",
+            secret_descriptions={"TELEGRAM_BOT_TOKEN": "BotFather token for your private Telegram bot"},
         )
     return entry
 
@@ -379,7 +380,8 @@ def config(entry: dict) -> str:
         "forwardPorts": entry["ports"],
         "portsAttributes": {str(port): {"onAutoForward": "silent"} for port in entry["ports"]},
         "secrets": {
-            name: {"description": ("Required. " if required else "Optional. ") + KNOWN_SECRETS[name]}
+            name: {"description": ("Required. " if required else "Optional. ")
+                   + entry.get("secret_descriptions", {}).get(name, KNOWN_SECRETS[name])}
             for name, required in entry["secrets"].items()
         },
         "onCreateCommand": install,
