@@ -40,6 +40,19 @@ class AccessTests(unittest.TestCase):
         self.assertIsNone(access.authorize("telegram", "1001", {}))
 
 
+class SetupTests(unittest.TestCase):
+    def test_only_the_private_chat_that_sent_the_code_is_offered(self):
+        def update(chat, kind, text, first):
+            return {"message": {"chat": {"id": chat, "type": kind}, "text": text, "from": {"first_name": first}}}
+
+        updates = [
+            update(1, "private", "hello", "Stranger"),
+            update(2, "private", " a1b2c3 ", "Ada"),
+            update(-3, "group", "a1b2c3", "Group"),
+        ]
+        self.assertEqual(access.chats_that_sent(updates, "a1b2c3"), {"2": "Ada"})
+
+
 class CrmTests(unittest.TestCase):
     def setUp(self):
         self.store = MemoryStore()

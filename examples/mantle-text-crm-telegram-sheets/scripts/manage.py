@@ -83,13 +83,13 @@ def telegram_setup() -> None:
         envfile.store(ENV_FILE, "TELEGRAM_WEBHOOK_SECRET", secrets.token_urlsafe(32))
     # getUpdates is refused while a webhook is set.
     telegram_api("deleteWebhook")
-    chats = {}
-    for update in telegram_api("getUpdates"):
-        message = update.get("message") or {}
-        if message.get("chat", {}).get("type") == "private":
-            chats[str(message["chat"]["id"])] = message.get("from", {}).get("first_name", "?")
+    # Only a chat that sends this code is offered, so a stranger who happens to
+    # have messaged the bot is never listed.
+    code = secrets.token_hex(3)
+    input(f"In Telegram, send your bot this code: {code}\nThen press Enter. ")
+    chats = access.chats_that_sent(telegram_api("getUpdates?offset=-100"), code)
     if not chats:
-        sys.exit("No private message found. Send your bot any message, then run this again.")
+        sys.exit("The code has not arrived. Run this again and send the new code.")
     allowed = set(access.allowed_chat_ids())
     for chat, name in chats.items():
         if chat in allowed or input(f"Allow {name} (chat {chat}) to read and change the CRM? [y/N] ").lower() == "y":

@@ -20,10 +20,9 @@ class StoreError(RuntimeError):
 
 
 def state_dir() -> Path:
-    """Local state: under ``ZEO_ROOT`` when set, otherwise inside the project."""
-    root = os.environ.get("ZEO_ROOT")
-    project = Path(__file__).resolve().parent.parent
-    path = Path(root) / "state" / "larkspur-crm" if root else project / ".state"
+    """Local state: ``CRM_STATE_DIR`` when set, otherwise ``.state`` in the project."""
+    chosen = os.environ.get("CRM_STATE_DIR")
+    path = Path(chosen) if chosen else Path(__file__).resolve().parent.parent / ".state"
     path.mkdir(parents=True, exist_ok=True)
     return path
 

@@ -74,7 +74,8 @@ pbpaste | make secret NAME=CRM_SPREADSHEET_ID
 make sheet-init
 ```
 
-Send your bot any message in Telegram, then allow your chat:
+Allow your chat. The command prints a short code: send it to your bot in
+Telegram, press Enter, then confirm your name.
 
 ```sh
 make telegram-setup
@@ -103,7 +104,8 @@ Your Codespaces secrets replace the `make secret` lines. Save
 `CRM_SPREADSHEET_ID` as the identifier alone: the part of the spreadsheet's
 address between `/d/` and the next `/`.
 
-After `make sheet-init`, send your bot any message in Telegram, then run:
+After `make sheet-init`, run these. `make telegram-setup` prints a code to send
+to your bot.
 
 ```sh
 make telegram-setup
@@ -146,7 +148,8 @@ environment take priority, so a secret manager can supply them instead.
   message arrived, then set the row's status.
 
 The agent and `make remind` take turns writing when they run on one machine with
-the same `ZEO_ROOT` setting. Google Sheets has no conditional write, so an edit
+the same state folder. That is `.state/` in this project, or `CRM_STATE_DIR` if
+you set it. Google Sheets has no conditional write, so an edit
 you make by hand in the same moment as a save can still be overwritten.
 
 Pending confirmations live in the running process. Restarting the agent drops
