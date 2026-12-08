@@ -128,6 +128,12 @@ Telegram is the only channel enabled in `integrations.yml`. Keep it that way
 while the tunnel is open: Rasa's REST and web chat channels let a caller pick
 any sender id, including yours.
 
+While the agent runs, anyone who has its public address can reach it. Messages
+are accepted at `/webhooks/telegram/webhook` only with your webhook secret. The
+Telegram health and `set_webhook` routes need no secret; calling `set_webhook`
+registers your configured address with Telegram again. Rasa's HTTP API is not
+enabled. Stop the agent when you are not using it.
+
 Anyone with access to the spreadsheet can read it, and what you type in the
 chat goes to Telegram and the model provider. Use made-up data while you try it.
 
