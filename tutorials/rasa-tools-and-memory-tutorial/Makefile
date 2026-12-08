@@ -10,7 +10,7 @@ RESET  := $(shell tput -Txterm sgr0 2>/dev/null)
 UV := $(shell command -v uv 2>/dev/null)
 
 .DEFAULT_GOAL := help
-.PHONY: help check-uv env guard-env install validate train chat run scopes clean
+.PHONY: help check-uv env guard-env install validate train chat run scopes prompt-checks clean
 
 help: ## Show this help message
 	@echo ''
@@ -83,6 +83,12 @@ scopes: ## Print the tool and memory scopes in this project
 [print('    private: '+k) for k in (s.get('private') or {})]" 2>/dev/null; \
 	done
 	@echo ''
+
+prompt-checks: check-uv ## Offline prompt size and sign-in checks; no model, key or license needed
+	@set -e; for check in first_message round_trips test_sign_in; do \
+		echo "##### $$check"; \
+		PYTHONDONTWRITEBYTECODE=1 $(UV) run --locked --python 3.12 python prompt-checks/$$check.py; \
+	done
 
 clean: ## Remove models and caches
 	@rm -rf models .rasa
