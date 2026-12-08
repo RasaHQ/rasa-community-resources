@@ -32,7 +32,8 @@ use synthetic values and run without live provider calls.
 
 Run `make speech-key-test` to check how the Deepgram text-to-speech header
 helper resolves environment variables. It also runs Mantle project validation
-with and without a speech group. Both use synthetic values and run offline.
+with and without a speech group. Both use synthetic values and call no
+provider.
 
 Run `make preflight-test` to check how `preflight.py` handles missing, empty
 and whitespace-only values. For your deployment, pass the names of the
@@ -44,21 +45,23 @@ python3 config-validation/preflight.py DEEPGRAM_API_KEY ANTHROPIC_API_KEY
 
 The script exits with status 1 and prints each missing or blank variable name
 to stderr. When every variable has a value, it exits with status 0 and prints
-nothing.
+nothing. Run without any names, it exits with status 2 and checks nothing.
 
 ## Check speech language maps
 
 Run `make language-map-test` to check which language map entries Nova, Flux,
 and text to speech accept. The probe checks each entry with the speech group
-resolver and with Mantle project validation. It runs offline with synthetic
-key values.
+resolver and with Mantle project validation. It uses synthetic key values and
+calls no provider. A `valid` result means the configuration check accepts the
+entry; it does not show that the provider supports that model or language.
 
 ## Check speech tuning settings
 
 Run `make tuning-settings-test` to check which tuning settings Nova, Flux,
 and text to speech accept. The probe checks each case with the speech group
-resolver and with Mantle project validation. It runs offline with synthetic
-key values.
+resolver and with Mantle project validation. It uses synthetic key values and
+calls no provider. A `valid` result means the configuration check accepts the
+setting; it does not show that the provider honors it.
 
 Cases marked `valid` or `refused` are asserted: an unexpected result fails the
 run. Cases marked `observed` print `OBSERVED` and record what the installed
