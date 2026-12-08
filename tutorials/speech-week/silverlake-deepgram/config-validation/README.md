@@ -27,3 +27,21 @@ The first two commands verify the supplied quickstart archive and change a
 temporary copy for each case. The last command writes its own test files.
 Use the tutorial's locked dependencies for all three commands. The cases
 use synthetic values and run without live provider calls.
+
+## Check speech key variables before deployment
+
+Run `make speech-key-test` to check how the Deepgram text-to-speech header
+helper resolves environment variables. It also runs Mantle project validation
+with and without a speech group. Both use synthetic values and run offline.
+
+Run `make preflight-test` to check how `preflight.py` handles missing, empty
+and whitespace-only values. For your deployment, pass the names of the
+variables your configuration uses.
+
+```sh
+python3 config-validation/preflight.py DEEPGRAM_API_KEY ANTHROPIC_API_KEY
+```
+
+The script exits with status 1 and prints each missing or blank variable name
+to stderr. When every variable has a value, it exits with status 0 and prints
+nothing.
