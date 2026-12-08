@@ -155,8 +155,10 @@ environment take priority, so a secret manager can supply them instead.
 
 The agent and `make remind` take turns writing when they run on one machine with
 the same state folder. That is `.state/` in this project, or `CRM_STATE_DIR` if
-you set it. Google Sheets has no conditional write, so an edit
-you make by hand in the same moment as a save can still be overwritten.
+you set it. The folder holds lock files and the tunnel log. The agent creates it
+so that only your user can open it; if you point `CRM_STATE_DIR` at an existing
+folder, check its permissions yourself. Google Sheets has no conditional write,
+so an edit you make by hand in the same moment as a save can still be overwritten.
 
 Pending confirmations live in the running process. Restarting the agent drops
 them, and nothing is written. Run one copy of the agent per spreadsheet.

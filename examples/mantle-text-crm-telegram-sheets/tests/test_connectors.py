@@ -8,9 +8,11 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import datetime as dt
+import fcntl
 import io
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -108,6 +110,38 @@ class SheetsConnectorTests(unittest.TestCase):
         self.assertEqual(store.rows("contacts")[0]["name"], "=1+1")
         self.assertEqual(store.rows("contacts")[0]["company"], "Fernhill")
         self.assertEqual(set(api.options), {"RAW"})
+
+    def test_the_store_the_agent_builds_writes_under_the_lock_in_a_private_folder(self):
+        service = GoogleSheetsService.from_credentials(AnonymousCredentials())
+        api = service.sheets_service = GoogleApi()
+        api.tabs = {tab: [list(columns)] for tab, columns in TABS.items()}
+        held = []
+        write = service.update_values
+
+        def probed(*args, **kwargs):
+            with open(state / "write.lock", "w") as other:
+                try:
+                    fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    held.append(False)
+                except BlockingIOError:
+                    held.append(True)
+            return write(*args, **kwargs)
+
+        service.update_values = probed
+        with tempfile.TemporaryDirectory() as directory:
+            state = Path(directory) / "state"
+            env = {"GOOGLE_SERVICE_ACCOUNT_JSON": "{}", "CRM_SPREADSHEET_ID": "sheet", "CRM_STATE_DIR": str(state)}
+            with mock.patch.dict(os.environ, env), mock.patch(
+                "google.oauth2.service_account.Credentials.from_service_account_info"
+            ), mock.patch.object(GoogleSheetsService, "from_credentials", return_value=service):
+                store = session.sheets_store()
+            self.assertTrue(state.is_dir())
+            draft = crm.prepare(store, "1001", "contacts", {"name": "Ben"})
+            contact = crm.save(store, "1001", draft["draft_id"])["id"]
+            draft = crm.prepare(store, "1001", "contacts", {"company": "Fernhill"}, contact)
+            self.assertEqual(crm.save(store, "1001", draft["draft_id"])["status"], "saved")
+            self.assertEqual(state.stat().st_mode & 0o077, 0)
+        self.assertEqual(held, [True])
 
 
 @unittest.skipIf(GoogleSheetsService is None, "needs the project environment")

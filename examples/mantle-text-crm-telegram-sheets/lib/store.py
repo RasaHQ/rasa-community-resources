@@ -20,10 +20,13 @@ class StoreError(RuntimeError):
 
 
 def state_dir() -> Path:
-    """Local state: ``CRM_STATE_DIR`` when set, otherwise ``.state`` in the project."""
+    """Local state: ``CRM_STATE_DIR`` when set, otherwise ``.state`` in the project.
+
+    A folder created here is closed to other users. An existing one is left as it is.
+    """
     chosen = os.environ.get("CRM_STATE_DIR")
     path = Path(chosen) if chosen else Path(__file__).resolve().parent.parent / ".state"
-    path.mkdir(parents=True, exist_ok=True)
+    path.mkdir(mode=0o700, parents=True, exist_ok=True)
     return path
 
 
