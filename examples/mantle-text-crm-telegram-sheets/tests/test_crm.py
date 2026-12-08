@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import asyncio
 import datetime as dt
+import fcntl
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -134,6 +136,17 @@ class ReminderTests(unittest.TestCase):
         self.assertEqual(self.run_once(), ["uncertain"])
         self.assertEqual(self.sent, [])
 
+    def test_an_edit_made_during_the_send_is_kept(self):
+        async def send(chat_id, text):
+            row = self.store.rows("followups")[0]
+            self.store.update("followups", {**row, "text": "Send the new quote"})
+
+        report = asyncio.run(reminders.send_due(self.store, send, frozenset({CHAT}), TODAY))
+        self.assertEqual([o for _, o in report], ["row_changed"])
+        self.assertEqual(self.store.rows("followups")[0]["text"], "Send the new quote")
+        self.assertEqual(self.run_once(), ["uncertain"])
+        self.assertEqual(self.sent, [])
+
 
 class FakeSheets:
     """The three GoogleSheetsService calls the store uses."""
@@ -169,6 +182,28 @@ class SheetsStoreTests(unittest.TestCase):
         saved(store, "contacts", {"company": "Fernhill"}, contact)
         self.assertEqual(store.rows("contacts")[0]["name"], "=1+1")
         self.assertEqual(service.options, ["RAW", "RAW"])
+
+    def test_a_change_is_checked_and_written_under_the_shared_lock(self):
+        held = []
+
+        class Probed(FakeSheets):
+            def update_values(self, *args, **kwargs):
+                with open(lock_path, "w") as other:
+                    try:
+                        fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        held.append(False)
+                    except BlockingIOError:
+                        held.append(True)
+                return super().update_values(*args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as directory:
+            lock_path = Path(directory) / "write.lock"
+            store = SheetsStore(Probed(), "sheet", lock_path=lock_path)
+            contact = saved(store, "contacts", {"name": "Ben"})
+            before = store.rows("contacts")[0]
+            saved(store, "contacts", {"company": "Fernhill"}, contact)
+            self.assertFalse(store.replace("contacts", before, {**before, "company": "Other"}))
+        self.assertEqual(held, [True])
 
     def test_a_lost_append_response_does_not_add_twice(self):
         service = FakeSheets(lose_append_response=True)

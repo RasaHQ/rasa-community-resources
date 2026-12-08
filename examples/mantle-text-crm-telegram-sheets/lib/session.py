@@ -7,7 +7,7 @@ import os
 from typing import Optional
 
 from lib import access
-from lib.store import SheetsStore
+from lib.store import SheetsStore, state_dir
 
 REFUSED = {"status": "blocked", "reason": "this chat is not allowed to use the CRM"}
 
@@ -30,4 +30,8 @@ def sheets_store() -> SheetsStore:
 
     info = json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"])
     credentials = service_account.Credentials.from_service_account_info(info, scopes=GoogleSheetsService.SCOPES)
-    return SheetsStore(GoogleSheetsService.from_credentials(credentials), os.environ["CRM_SPREADSHEET_ID"])
+    return SheetsStore(
+        GoogleSheetsService.from_credentials(credentials),
+        os.environ["CRM_SPREADSHEET_ID"],
+        lock_path=state_dir() / "write.lock",
+    )

@@ -1,8 +1,8 @@
 """CRM rules. No model, network or Rasa imports, so tests run on bare Python.
 
 A change is prepared first and saved only after the user confirms the summary.
-The draft remembers the row it was based on, so a row edited in the meantime
-is not overwritten.
+The draft remembers the row it was based on, and is refused if the row no
+longer matches. See ``SheetsStore`` for the limit of that check.
 """
 
 from __future__ import annotations
@@ -174,9 +174,6 @@ def save(store, chat_id: str, draft_id: str) -> dict:
     del _drafts[chat_id]
     if draft.before is None:
         store.append(draft.tab, draft.row)
-    else:
-        current = next((r for r in store.rows(draft.tab) if r["id"] == draft.row["id"]), None)
-        if current != draft.before:
-            return _blocked("the record changed after you saw it; nothing was written")
-        store.update(draft.tab, draft.row)
+    elif not store.replace(draft.tab, draft.before, draft.row):
+        return _blocked("the record changed after you saw it; nothing was written")
     return {"status": "saved", "id": draft.row["id"], "summary": draft.summary}

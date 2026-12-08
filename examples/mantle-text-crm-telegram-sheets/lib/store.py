@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+import contextlib
+import fcntl
+import os
+from pathlib import Path
+
 TABS: dict[str, tuple[str, ...]] = {
     "contacts": ("id", "name", "company", "email", "phone", "updated_at"),
     "deals": ("id", "contact_id", "title", "stage", "amount", "updated_at"),
@@ -12,6 +17,15 @@ TABS: dict[str, tuple[str, ...]] = {
 
 class StoreError(RuntimeError):
     """A read or write that did not demonstrably happen."""
+
+
+def state_dir() -> Path:
+    """Local state: under ``ZEO_ROOT`` when set, otherwise inside the project."""
+    root = os.environ.get("ZEO_ROOT")
+    project = Path(__file__).resolve().parent.parent
+    path = Path(root) / "state" / "larkspur-crm" if root else project / ".state"
+    path.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 class MemoryStore:
@@ -31,17 +45,46 @@ class MemoryStore:
                 return
         raise StoreError("row not found")
 
+    def replace(self, tab: str, before: dict[str, str], after: dict[str, str]) -> bool:
+        """Write ``after`` only if the row still reads as ``before``."""
+        if before not in self.rows(tab):
+            return False
+        self.update(tab, after)
+        return True
+
 
 class SheetsStore:
     """One spreadsheet, one tab per record type, a header row on each tab.
 
     ``service`` is a zeo_integrations GoogleSheetsService. Every write is RAW,
     so text such as ``=HYPERLINK(...)`` is stored as text.
+
+    ``lock_path`` makes the agent and the reminder worker on one machine take
+    turns. Sheets has no conditional write, so an edit made by hand between the
+    check and the write can still be overwritten.
     """
 
-    def __init__(self, service, spreadsheet_id: str) -> None:
+    def __init__(self, service, spreadsheet_id: str, lock_path: Path | None = None) -> None:
         self._service = service
         self._id = spreadsheet_id
+        self._lock_path = lock_path
+
+    @contextlib.contextmanager
+    def _locked(self):
+        if self._lock_path is None:
+            yield
+            return
+        with open(self._lock_path, "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            yield
+
+    def replace(self, tab: str, before: dict[str, str], after: dict[str, str]) -> bool:
+        """Write ``after`` only if the row still reads as ``before``."""
+        with self._locked():
+            if before not in self.rows(tab):
+                return False
+            self.update(tab, after)
+            return True
 
     def _values(self, tab: str) -> list[list[str]]:
         result = self._service.get_values(self._id, f"{tab}!A:Z")

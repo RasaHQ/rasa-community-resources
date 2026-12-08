@@ -21,7 +21,7 @@ PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT))
 
 from lib import access, envfile, reminders, session  # noqa: E402
-from lib.store import TABS  # noqa: E402
+from lib.store import TABS, state_dir  # noqa: E402
 
 ENV_FILE = PROJECT / ".env"
 STDIN_NAMES = (
@@ -124,13 +124,6 @@ def sheet_init() -> None:
         print(f"{tab}: ready")
 
 
-def state_dir() -> Path:
-    root = os.environ.get("ZEO_ROOT")
-    path = Path(root) / "state" / "larkspur-crm" if root else PROJECT / ".state"
-    path.mkdir(parents=True, exist_ok=True)
-    return path
-
-
 def remind() -> None:
     """Send what is due, once. Safe to run from cron."""
     load()
@@ -154,8 +147,8 @@ def remind() -> None:
         print(f"{followup}: {outcome}")
     if not report:
         print("Nothing due.")
-    if any(outcome == "uncertain" for _, outcome in report):
-        sys.exit("Check the chat for each uncertain row, then set its status to sent or open in the sheet.")
+    if any(outcome in ("uncertain", "row_changed") for _, outcome in report):
+        sys.exit("Check the chat and the sheet for each uncertain or changed row, then set its status.")
 
 
 def open_tunnel(log: Path) -> tuple[subprocess.Popen, str]:

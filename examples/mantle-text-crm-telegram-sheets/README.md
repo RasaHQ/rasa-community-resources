@@ -141,6 +141,13 @@ environment take priority, so a secret manager can supply them instead.
   `sent` or `open`.
 - **Someone edited the row first.** The agent writes nothing and asks you to
   prepare the change again.
+- **`make remind` reports `row_changed`.** The row was edited while the reminder
+  was being handled, so the worker left your edit alone. Check whether the
+  message arrived, then set the row's status.
+
+The agent and `make remind` take turns writing when they run on one machine with
+the same `ZEO_ROOT` setting. Google Sheets has no conditional write, so an edit
+you make by hand in the same moment as a save can still be overwritten.
 
 Pending confirmations live in the running process. Restarting the agent drops
 them, and nothing is written. Run one copy of the agent per spreadsheet.
