@@ -1,5 +1,7 @@
 """Native Mantle tools for checking and recording a fictional return."""
 
+from datetime import date
+
 from rasa.mantle.tools.decorator import ToolContext, tool
 from rasa.mantle.tools.result import ToolResult
 from rasa.shared.core.events import UserUttered
@@ -11,16 +13,31 @@ def _customer_texts(context: ToolContext) -> list[str]:
     return [event.text or "" for event in context.events if isinstance(event, UserUttered)]
 
 
-@tool(description="Check the customer's current order and stated reason against the Brightside return policy.")
-async def check_return(order_number: str, context: ToolContext, reason: str = "") -> ToolResult:
-    """Check a return.
+def _remember_lookup(
+    context: ToolContext, order_number: str, order_date: date, status: str
+) -> dict:
+    date_text = order_date.isoformat()
+    inside_window = status == "inside_window"
+    context.memory.set("order_date", date_text)
+    context.memory.set("within_return_window", inside_window)
+    return {
+        "status": status,
+        "order_number": order_number,
+        "order_date": date_text,
+        "within_return_window": inside_window,
+        "return_window_days": RETURN_WINDOW_DAYS,
+    }
 
-    Args:
-        order_number: The customer's latest five-digit order number.
-        reason: The customer's reason in their own words, if given.
-    """
+
+@tool(description="Look up the current order and check its 30-day return window.")
+async def action_get_order(
+    order_number: str, context: ToolContext, reason: str = ""
+) -> ToolResult:
+    """Check the latest order number and the reason supplied by the customer."""
     context.memory.set("checked_order", "")
     context.memory.set("checked_reason", "")
+    context.memory.set("order_date", "")
+    context.memory.set("within_return_window", False)
     texts = _customer_texts(context)
     if not order_number or order_number != latest_order(texts):
         return ToolResult(llm_response={"status": "order_number_required"})
@@ -28,22 +45,18 @@ async def check_return(order_number: str, context: ToolContext, reason: str = ""
     if order_date is None:
         return ToolResult(llm_response={"status": "unknown_order"})
 
-    status = check_window(order_date)
-    if status == "inside_window":
+    result = _remember_lookup(context, order_number, order_date, check_window(order_date))
+    if result["within_return_window"]:
         if not customer_gave_reason(reason, texts):
-            return ToolResult(llm_response={"status": "reason_required"})
-        context.memory.set("checked_reason", reason.strip())
-        context.memory.set("checked_order", order_number)
-    return ToolResult(llm_response={
-        "status": status,
-        "order_number": order_number,
-        "order_date": order_date.isoformat(),
-        "return_window_days": RETURN_WINDOW_DAYS,
-    })
+            result["status"] = "reason_required"
+        else:
+            context.memory.set("checked_order", order_number)
+            context.memory.set("checked_reason", reason.strip())
+    return ToolResult(llm_response=result)
 
 
-@tool(description="Record a fictional return after the engine confirms it with the customer.")
-async def book_return(order_number: str, context: ToolContext) -> ToolResult:
+@tool(description="Record a fictional return after the customer confirms.")
+async def action_create_return(order_number: str, context: ToolContext) -> ToolResult:
     """Record the customer-confirmed return.
 
     Args:
