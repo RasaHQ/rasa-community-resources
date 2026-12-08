@@ -59,3 +59,8 @@ Run `make tuning-settings-test` to check which tuning settings Nova, Flux,
 and text to speech accept. The probe checks each case with the speech group
 resolver and with Mantle project validation. It runs offline with synthetic
 key values.
+
+Cases marked `valid` or `refused` are asserted: an unexpected result fails the
+run. Cases marked `observed` print `OBSERVED` and record what the installed
+release does without asserting an outcome. An error other than a speech group
+refusal prints `ERROR` and fails the run in either kind of case.

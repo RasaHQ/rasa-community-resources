@@ -2,11 +2,13 @@
 # Each case is a speech model group written into the Mantle quickstart's integrations.yml and run through
 #  (a) rasa.mantle.config.speech_model_group.resolve_speech_model_group (direct), and
 #  (b) rasa.mantle.validation.collect_project_findings on the whole project, with the channel naming the group.
-# Grading: a valid case needs direct VALID and the baseline finding count with no finding naming the group;
+# Grading: a valid case needs direct VALID and exactly the baseline findings, compared as a multiset;
 # a refused case needs direct REFUSED with BOTH the expected field name and reason in the message and, in the project, at least one finding naming
 # the group whose message carries the fragment. The number and codes of project findings are printed per case
-# (not assumed). Environment values are assigned, never inherited.
+# (not assumed). Observed cases print OBSERVED and assert no outcome. In every case an exception other than
+# the speech group refusal is printed as ERROR and fails the run. Environment values are assigned, never inherited.
 import os, sys, shutil, tarfile, tempfile, warnings, platform, hashlib, importlib.metadata as m
+from collections import Counter
 from pathlib import Path
 import yaml
 
@@ -65,7 +67,8 @@ def run_project(gid, group, slot):
 
 
 (proj / "integrations.yml").write_text(yaml.safe_dump(base))
-N0 = len(collect_project_findings(proj))
+BASELINE = Counter(str(x) for x in collect_project_findings(proj))
+N0 = sum(BASELINE.values())
 print("baseline findings without any speech group:", N0)
 bad = 0
 for i, (label, slot, models, kind, frag) in enumerate(cases):
@@ -75,21 +78,28 @@ for i, (label, slot, models, kind, frag) in enumerate(cases):
         resolve_speech_model_group(gid, [group], slot=slot)
         direct, msg = "VALID", ""
     except Exception as e:
-        direct, msg = "REFUSED", str(e).replace("\n", " / ")
+        msg = str(e).replace("\n", " / ")
+        direct = "REFUSED" if f"cannot be used as {slot}" in msg else "ERROR"
+        if direct == "ERROR":
+            msg = f"{type(e).__name__}: {msg}"
     try:
         f = run_project(gid, group, slot)
         mine = [str(x) for x in f if f"'{gid}'" in str(x)]
+        found = Counter(str(x) for x in f)
         total, err = len(f), None
     except Exception as e:
-        mine, total, err = [], -1, f"{type(e).__name__}: {e}".replace("\n", " / ")
+        found, mine, total, err = Counter(), [], -1, f"{type(e).__name__}: {e}".replace("\n", " / ")
+    broken = direct == "ERROR" or err is not None
     if kind == "valid":
-        ok = direct == "VALID" and err is None and total == N0 and not mine
+        ok = direct == "VALID" and err is None and found == BASELINE
     elif kind == "refused":
         ok = (direct == "REFUSED" and all(x in msg for x in frag) and err is None and len(mine) >= 1 and any(all(x in s for x in frag) for s in mine))
     else:
         ok = True
+    ok = ok and not broken
     bad += 0 if ok else 1
-    print(f"[{'ok' if ok else 'UNEXPECTED'}] {label} ({kind}) | direct {direct} | total {total} (baseline {N0}) | {msg}")
+    status = "ERROR" if broken else "OBSERVED" if kind == "observed" else "ok" if ok else "UNEXPECTED"
+    print(f"[{status}] {label} ({kind}) | direct {direct} | total {total} (baseline {N0}) | {msg}")
     for s in mine:
         print("    project finding naming group:", s)
     if err:
