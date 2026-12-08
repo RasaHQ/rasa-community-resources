@@ -52,3 +52,10 @@ Run `make language-map-test` to check which language map entries Nova, Flux,
 and text to speech accept. The probe checks each entry with the speech group
 resolver and with Mantle project validation. It runs offline with synthetic
 key values.
+
+## Check speech tuning settings
+
+Run `make tuning-settings-test` to check which tuning settings Nova, Flux,
+and text to speech accept. The probe checks each case with the speech group
+resolver and with Mantle project validation. It runs offline with synthetic
+key values.
