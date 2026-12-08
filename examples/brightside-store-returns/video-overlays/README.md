@@ -1,7 +1,7 @@
 # Code excerpts shown in the video
 
-These files are shortened pieces of the Brightside returns example, laid out to
-be read on screen. They are not programs: none of them runs on its own, and
+These files are shortened or reflowed pieces of the Brightside returns example,
+laid out to be read on screen. They are not programs: none of them runs on its own, and
 changing them changes nothing in the agent. To run or edit the example, start
 from [its README](../README.md).
 
