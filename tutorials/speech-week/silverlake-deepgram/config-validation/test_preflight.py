@@ -41,3 +41,11 @@ for case, variables, env, missing in CASES:
     ):
         sys.exit(f"{case}: preflight exit status or output differed")
     print(json.dumps(row))
+
+# Naming no variables would otherwise pass without checking anything. This is
+# asserted without a row, so the printed cases stay the ones above.
+bare = subprocess.run(
+    [sys.executable, "-B", str(PREFLIGHT)], env={}, capture_output=True, text=True, check=False
+)
+if bare.returncode != 2 or bare.stdout or not bare.stderr.startswith("usage:"):
+    sys.exit("no-names: preflight should refuse to run without variable names")

@@ -29,13 +29,13 @@ release-rules-test:
 	LITELLM_LOCAL_MODEL_COST_MAP=True RASA_TELEMETRY_ENABLED=false uv run --locked python -B config-validation/release_rules.py
 
 speech-key-test: config-fixture
-	uv run --locked sh -c 'exec env -i PATH="$$PATH" HOME="$$HOME" python -B config-validation/probe17.py config-validation/quickstart-2ef42c9f.tgz'
+	uv run --locked sh -c 'exec env -i PATH="$$PATH" HOME="$$HOME" LITELLM_LOCAL_MODEL_COST_MAP=True RASA_TELEMETRY_ENABLED=false python -B config-validation/probe17.py config-validation/quickstart-2ef42c9f.tgz'
 
 language-map-test: config-fixture
-	uv run --locked sh -c 'exec env -i PATH="$$PATH" HOME="$$HOME" python -B config-validation/probe13.py config-validation/quickstart-2ef42c9f.tgz'
+	uv run --locked sh -c 'exec env -i PATH="$$PATH" HOME="$$HOME" LITELLM_LOCAL_MODEL_COST_MAP=True RASA_TELEMETRY_ENABLED=false python -B config-validation/probe13.py config-validation/quickstart-2ef42c9f.tgz'
 
 tuning-settings-test: config-fixture
-	uv run --locked sh -c 'exec env -i PATH="$$PATH" HOME="$$HOME" python -B config-validation/probe12.py config-validation/quickstart-2ef42c9f.tgz'
+	uv run --locked sh -c 'exec env -i PATH="$$PATH" HOME="$$HOME" LITELLM_LOCAL_MODEL_COST_MAP=True RASA_TELEMETRY_ENABLED=false python -B config-validation/probe12.py config-validation/quickstart-2ef42c9f.tgz'
 
 preflight-test:
 	python3 -B config-validation/test_preflight.py
